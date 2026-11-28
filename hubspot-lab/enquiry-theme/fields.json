@@ -1,0 +1,43 @@
+[
+  {
+    "name": "brand",
+    "label": "Brand colours",
+    "type": "group",
+    "children": [
+      { "name": "primary", "label": "Primary (buttons, links)", "type": "color", "default": { "color": "#0a6560", "opacity": 100 } },
+      { "name": "primary_dark", "label": "Primary, hover and dark bands", "type": "color", "default": { "color": "#073f3c", "opacity": 100 } },
+      { "name": "accent", "label": "Accent (call to action on dark)", "type": "color", "default": { "color": "#f4b942", "opacity": 100 } },
+      { "name": "ink", "label": "Text", "type": "color", "default": { "color": "#14232f", "opacity": 100 } },
+      { "name": "muted", "label": "Secondary text", "type": "color", "default": { "color": "#46545f", "opacity": 100 } },
+      { "name": "surface", "label": "Tinted section background", "type": "color", "default": { "color": "#eef5f4", "opacity": 100 } }
+    ]
+  },
+  {
+    "name": "typography",
+    "label": "Typography",
+    "type": "group",
+    "children": [
+      {
+        "name": "stack",
+        "label": "Font stack (system fonts, no web font request)",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          ["system", "System UI (fastest)"],
+          ["humanist", "Humanist (Seravek, Gill Sans, Trebuchet)"],
+          ["serif", "Serif headings (Georgia) with system body"]
+        ],
+        "default": "system"
+      }
+    ]
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "type": "group",
+    "children": [
+      { "name": "max_width", "label": "Content width in px", "type": "number", "min": 800, "max": 1400, "default": 1120 },
+      { "name": "radius", "label": "Corner radius in px", "type": "number", "min": 0, "max": 32, "default": 14 }
+    ]
+  }
+]

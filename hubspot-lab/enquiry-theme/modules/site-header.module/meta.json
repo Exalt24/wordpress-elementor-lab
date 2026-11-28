@@ -1,0 +1,13 @@
+{
+  "label": "Site header",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Brand, menu and one call to action. Turn the menu off for a landing page header.",
+  "host_template_types": ["PAGE", "BLOG_LISTING", "BLOG_POST"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,11 @@
+{
+  "label": "Enquiry theme",
+  "preview_path": "../templates/home.html",
+  "screenshot_path": "../images/theme-screenshot.png",
+  "enable_domain_stylesheet": false,
+  "version": "1.0.0",
+  "author": {
+    "name": "Exalt24",
+    "url": "https://github.com/Exalt24/wordpress-elementor-lab"
+  }
+}
