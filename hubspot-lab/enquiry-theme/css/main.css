@@ -110,28 +110,27 @@ a:hover { color: var(--c-primary-dark); }
 .site-footer__grid { display: grid; gap: 28px; }
 .site-footer__small { margin-top: 28px; padding-top: 18px; border-top: 1px solid #36505e; color: #c3d0d6; font-size: .875rem; }
 
-/* HubSpot forms: the embed brings its own markup, so the theme restyles its classes */
-.hs-form fieldset { max-width: none !important; }
-.hs-form .hs-form-field { margin-bottom: 14px; }
-.hs-form label { display: block; font-weight: 600; margin-bottom: 4px; color: inherit; font-size: .9375rem; }
-.hs-form .hs-form-required { color: inherit; margin-left: 2px; }
-.hs-form input[type="text"], .hs-form input[type="email"], .hs-form input[type="tel"], .hs-form select, .hs-form textarea {
-  width: 100% !important; min-height: 48px; padding: 10px 14px; font: inherit; color: var(--c-ink);
-  background: var(--c-white); border: 2px solid #8a9aa4; border-radius: 10px;
+/* HubSpot forms: the form editor's current embed renders hsfc- classes in the page itself, so the theme restyles those.
+   The embed sets inline colours and widths, hence the !important on the few properties it fights over. */
+.hsfc-Renderer, .hsfc-Form { font-family: var(--font-body) !important; color: var(--c-ink); }
+.hsfc-Row { margin-bottom: 14px !important; gap: 14px; }
+.hsfc-FieldLabel { display: block; font-weight: 600 !important; margin-bottom: 4px; color: var(--c-ink) !important; font-size: .9375rem !important; }
+.hsfc-FieldLabel__RequiredIndicator { color: #8f1d1d !important; }
+.hsfc-TextInput, .hsfc-DropdownInput, .hsfc-Textarea {
+  width: 100% !important; min-height: 48px; padding: 10px 14px !important; font: inherit !important; color: var(--c-ink) !important;
+  background: var(--c-white) !important; border: 2px solid #6f808b !important; border-radius: 10px !important;
 }
-.hs-form textarea { min-height: 110px; }
-.hs-form input:focus-visible, .hs-form select:focus-visible, .hs-form textarea:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; border-color: var(--c-ink); }
-.hs-form .hs-error-msgs { list-style: none; margin: 6px 0 0; padding: 0; }
-.hs-form .hs-error-msg, .hs-form .hs-main-font-element.hs-error-msg { color: #8f1d1d; font-weight: 600; font-size: .875rem; }
-.band--dark .hs-form .hs-error-msg { color: #ffd6d6; }
-.hs-form .hs-button, .hs-form input[type="submit"] {
-  min-height: 52px; padding: 12px 28px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 800;
-  background: var(--c-accent); color: var(--c-ink); width: 100%;
+.hsfc-TextInput:focus, .hsfc-TextInput:focus-visible { outline: 3px solid var(--c-accent) !important; outline-offset: 2px; border-color: var(--c-ink) !important; }
+.hsfc-ErrorAlert { color: #8f1d1d !important; font-weight: 600; font-size: .875rem !important; }
+.hsfc-Button, .hsfc-Form button[type="submit"] {
+  min-height: 52px; padding: 12px 28px !important; border: 0 !important; border-radius: 999px !important; cursor: pointer; font: inherit !important; font-weight: 800 !important;
+  background: var(--c-accent) !important; color: var(--c-ink) !important; width: 100%;
 }
-.hs-form .hs-button:hover, .hs-form input[type="submit"]:hover { background: #ffd070; }
-.hs-form .legal-consent-container, .hs-form .hs-richtext { font-size: .8125rem; }
-.hs-form ul.inputs-list { list-style: none; margin: 0; padding: 0; }
-.submitted-message { font-size: 1.125rem; font-weight: 600; }
+.hsfc-Button:hover, .hsfc-Form button[type="submit"]:hover { background: #ffd070 !important; }
+.hsfc-Button:focus-visible { outline: 3px solid var(--c-ink) !important; outline-offset: 3px; }
+.hsfc-RichText { font-size: .9375rem; color: var(--c-muted); }
+.hsfc-NavigationRow__Buttons { width: 100%; }
+.submitted-message, .hsfc-PostSubmit { font-size: 1.125rem; font-weight: 600; }
 
 @media (min-width: 768px) {
   :root { --gutter: 32px; --space-section: 80px; }
@@ -147,3 +146,14 @@ a:hover { color: var(--c-primary-dark); }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+.site-footer address { font-style: normal; }
+/* Tap targets: 44 px minimum height for the brand link and the footer links (the contrast_check run measured 32 and 20 px) */
+.brand { min-height: 44px; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer li { margin-bottom: 0; }
+/* Phone width: the brand and the call button must share one line at 390 px, so the header button is compact and never wraps */
+.site-header .btn { white-space: nowrap; min-height: 44px; padding: 8px 16px; font-size: .9375rem; }
+.site-header .brand span { white-space: nowrap; }
+.site-nav .btn { min-height: 48px; font-size: 1rem; }
+@media (max-width: 479px) { .call-num { display: none; } }
+.call-num { margin-left: .35em; }

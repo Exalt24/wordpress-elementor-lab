@@ -1,0 +1,32 @@
+{# Preset icon paths, all drawn on a 24 by 24 grid with a 2 px round stroke. #}
+{% set icons = {
+  "calendar": "M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+  "clipboard": "M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h4",
+  "heart": "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+  "clock": "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  "shield": "M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z M9 12l2 2 4-4",
+  "phone": "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"
+} %}
+<section class="features section band--{{ module.tone }}"{% if module.anchor_id %} id="{{ module.anchor_id }}"{% endif %} aria-labelledby="features-title-{{ name }}">
+  <div class="container">
+    <div class="features__head">
+      {% if module.eyebrow %}<p class="eyebrow">{{ module.eyebrow }}</p>{% endif %}
+      <h2 id="features-title-{{ name }}">{{ module.heading }}</h2>
+      {% if module.intro %}<p class="lede">{{ module.intro }}</p>{% endif %}
+    </div>
+    <ul class="features__grid features__grid--{{ module.columns }}">
+      {% for item in module.items %}
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="{{ icons[item.icon] }}"/></svg>
+          </span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+          {% if item.link_label and item.link.url.href %}
+            <p><a href="{{ item.link.url.href }}"{% if item.link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.link_label }}<span class="visually-hidden">: {{ item.title }}</span></a></p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

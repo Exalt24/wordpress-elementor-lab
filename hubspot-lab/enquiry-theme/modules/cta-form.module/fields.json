@@ -1,0 +1,21 @@
+[
+  { "name": "anchor_id", "label": "Anchor id (buttons link to #this)", "type": "text", "default": "book" },
+  { "name": "heading", "label": "Heading", "type": "text", "default": "Book your first assessment" },
+  { "name": "intro", "label": "Intro", "type": "text", "default": "Tell us where it hurts and when suits you. A real person replies within one working day." },
+  {
+    "name": "steps",
+    "label": "What happens next",
+    "type": "group",
+    "occurrence": { "min": 0, "max": 5, "default": 3 },
+    "children": [
+      { "name": "text", "label": "Step", "type": "text", "default": "We call you to confirm a time" }
+    ],
+    "default": [
+      { "text": "We reply within one working day" },
+      { "text": "We confirm a time that suits you" },
+      { "text": "You meet your physio and leave with a written plan" }
+    ]
+  },
+  { "name": "form", "label": "Form", "type": "form", "default": { "form_id": "d86fd085-8816-4207-8a49-f5e7d279564c", "response_type": "inline", "message": "Thanks, we have your details and will be in touch within one working day." } },
+  { "name": "tone", "label": "Background", "type": "choice", "display": "select", "choices": [["dark", "Dark"], ["surface", "Tinted"], ["light", "Light"]], "default": "dark" }
+]

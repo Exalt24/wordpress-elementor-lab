@@ -1,0 +1,32 @@
+<section class="faq section" id="{{ module.anchor_id }}" aria-labelledby="faq-title-{{ name }}">
+  <div class="container faq__wrap">
+    {% if module.eyebrow %}<p class="eyebrow">{{ module.eyebrow }}</p>{% endif %}
+    <h2 id="faq-title-{{ name }}">{{ module.heading }}</h2>
+    <div class="faq__list" data-faq>
+      {% for item in module.items %}
+        {% set open = module.first_open and loop.first %}
+        <div class="faq__item">
+          <h3 class="faq__q">
+            <button type="button" class="faq__button" id="faq-{{ name }}-q{{ loop.index }}" aria-expanded="true" aria-controls="faq-{{ name }}-a{{ loop.index }}">
+              <span>{{ item.question }}</span>
+              <svg class="faq__chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-{{ name }}-a{{ loop.index }}" role="region" aria-labelledby="faq-{{ name }}-q{{ loop.index }}" data-open="{{ open ? 'true' : 'false' }}">
+            {{ item.answer }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{# FAQPage structured data, written from the same items as the visible accordion. #}
+{% set faq_entities = [] %}
+{% for item in module.items %}
+  {% do faq_entities.append({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.answer|striptags|trim }
+  }) %}
+{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_entities}|tojson }}</script>

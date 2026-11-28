@@ -1,0 +1,27 @@
+{% set rows = hubdb_table_rows(module.table_name, "orderBy=sort_order") %}
+<section class="services section" aria-labelledby="services-title-{{ name }}">
+  <div class="container">
+    <div class="services__head">
+      {% if module.eyebrow %}<p class="eyebrow">{{ module.eyebrow }}</p>{% endif %}
+      <h2 id="services-title-{{ name }}">{{ module.heading }}</h2>
+      {% if module.intro %}<p class="lede">{{ module.intro }}</p>{% endif %}
+    </div>
+    {% if rows %}
+      <ul class="services__grid">
+        {% for row in rows %}
+          <li class="service">
+            <h3>{{ row.title }}</h3>
+            <p>{{ row.summary }}</p>
+            <dl class="service__meta">
+              <div><dt>Length</dt><dd>{{ row.duration }}</dd></div>
+              <div><dt>Gap after rebate</dt><dd>{{ row.gap_fee }}</dd></div>
+            </dl>
+            <a class="btn btn--ghost" href="{{ module.cta_link.url.href }}?service={{ row.slug|urlencode }}">{{ module.cta_label }}<span class="visually-hidden">: {{ row.title }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ module.empty_message }}</p>
+    {% endif %}
+  </div>
+</section>

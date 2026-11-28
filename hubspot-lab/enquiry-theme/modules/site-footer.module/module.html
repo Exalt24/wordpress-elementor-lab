@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <h2>{{ module.business_name }}</h2>
+        <p>{{ module.tagline }}</p>
+      </div>
+      <div>
+        <h2>Visit or call</h2>
+        <address>
+          {{ module.street }}<br>
+          {{ module.locality }} {{ module.region }} {{ module.postcode }}<br>
+          <a href="tel:{{ module.phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">{{ module.phone }}</a>
+        </address>
+        <p>{{ module.hours }}</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+          {% for item in module.links %}
+            <li><a href="{{ item.link.url.href }}">{{ item.text }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__small">{{ module.notice }}</p>
+  </div>
+</footer>
+{# Organisation data for search engines, built from the same fields as the visible footer so the two cannot disagree. #}
+{% set org = {
+  "@context": "https://schema.org",
+  "@type": "Physiotherapy",
+  "name": module.business_name,
+  "description": module.tagline,
+  "url": request.scheme ~ "://" ~ request.domain ~ "/",
+  "telephone": module.phone,
+  "openingHours": module.hours,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": module.street,
+    "addressLocality": module.locality,
+    "addressRegion": module.region,
+    "postalCode": module.postcode,
+    "addressCountry": "AU"
+  }
+} %}
+<script type="application/ld+json">{{ org|tojson }}</script>

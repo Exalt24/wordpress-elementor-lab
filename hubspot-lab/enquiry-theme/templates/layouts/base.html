@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <title>{{ content.html_title }}</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if content.meta_description %}<meta name="description" content="{{ content.meta_description|escape_attr }}">{% endif %}
   {% if site_settings.favicon_src %}<link rel="shortcut icon" href="{{ site_settings.favicon_src }}">{% endif %}
-  {# Canonical and Open Graph tags are written by standard_header_includes from the page's own settings. #}
+  {# standard_header_includes writes the viewport, canonical and Open Graph tags from the page's own settings, so they are not repeated here. #}
   {{ standard_header_includes }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Northbank Physio">
   <link rel="stylesheet" href="{{ get_asset_url('../../css/main.css') }}">
 </head>
 <body class="{{ builtin_body_classes }}">

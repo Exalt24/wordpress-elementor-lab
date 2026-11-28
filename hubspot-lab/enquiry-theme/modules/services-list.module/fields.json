@@ -1,0 +1,9 @@
+[
+  { "name": "table_name", "label": "HubDB table name", "type": "text", "default": "northbank_services" },
+  { "name": "eyebrow", "label": "Eyebrow", "type": "text", "default": "What we treat" },
+  { "name": "heading", "label": "Heading", "type": "text", "default": "Services" },
+  { "name": "intro", "label": "Intro", "type": "text", "default": "Every first visit is 45 minutes and includes your written plan." },
+  { "name": "cta_label", "label": "Button label on each card", "type": "text", "default": "Book this" },
+  { "name": "cta_link", "label": "Button link", "type": "link", "default": { "url": { "content_id": null, "href": "/book", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+  { "name": "empty_message", "label": "Message when the table has no rows", "type": "text", "default": "Our services list is being updated. Call the clinic and we will help." }
+]

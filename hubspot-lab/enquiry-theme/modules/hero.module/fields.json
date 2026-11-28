@@ -1,0 +1,28 @@
+[
+  { "name": "eyebrow", "label": "Eyebrow", "type": "text", "default": "Physiotherapy in Brisbane's inner north" },
+  { "name": "heading_level", "label": "Heading level (one h1 per page)", "type": "choice", "display": "select", "choices": [["h1", "h1"], ["h2", "h2"]], "default": "h1" },
+  { "name": "headline", "label": "Headline", "type": "text", "default": "Back to the things you love, without the guesswork" },
+  { "name": "intro", "label": "Intro", "type": "text", "default": "One physio from your first visit to your last, a written plan you can follow at home, and appointments this week." },
+  { "name": "primary_label", "label": "Primary button label", "type": "text", "default": "Book an assessment" },
+  { "name": "primary_link", "label": "Primary button link", "type": "link", "default": { "url": { "content_id": null, "href": "#book", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+  { "name": "secondary_label", "label": "Secondary button label", "type": "text", "default": "" },
+  { "name": "secondary_link", "label": "Secondary button link", "type": "link", "default": { "url": { "content_id": null, "href": "/services", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+  {
+    "name": "points",
+    "label": "Reassurance points",
+    "type": "group",
+    "occurrence": { "min": 0, "max": 4, "default": 3 },
+    "children": [
+      { "name": "text", "label": "Text", "type": "text", "default": "Appointments this week" }
+    ],
+    "default": [
+      { "text": "Appointments this week" },
+      { "text": "Health fund rebates on the spot" },
+      { "text": "No referral needed" }
+    ]
+  },
+  { "name": "show_image", "label": "Show the image column", "type": "boolean", "display": "toggle", "default": true },
+  { "name": "image", "label": "Image", "type": "image", "responsive": true, "show_loading": true, "default": { "size_type": "auto", "src": "", "alt": "", "loading": "disabled" } },
+  { "name": "image_alt_fallback", "label": "Alt text for the theme illustration (empty means decorative)", "type": "text", "default": "" },
+  { "name": "tone", "label": "Background", "type": "choice", "display": "select", "choices": [["light", "Light"], ["surface", "Tinted"], ["dark", "Dark"]], "default": "surface" }
+]

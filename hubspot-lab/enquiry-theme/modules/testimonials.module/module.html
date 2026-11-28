@@ -1,0 +1,17 @@
+<section class="quotes section band--surface" id="{{ module.anchor_id }}" aria-labelledby="quotes-title-{{ name }}">
+  <div class="container">
+    {% if module.eyebrow %}<p class="eyebrow">{{ module.eyebrow }}</p>{% endif %}
+    <h2 id="quotes-title-{{ name }}">{{ module.heading }}</h2>
+    <ul class="quotes__list">
+      {% for item in module.items %}
+        <li>
+          <figure class="quote">
+            <blockquote><p>{{ item.quote }}</p></blockquote>
+            <figcaption><strong>{{ item.author }}</strong>{% if item.detail %}<span>{{ item.detail }}</span>{% endif %}</figcaption>
+          </figure>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if module.sample_note %}<p class="quotes__note">{{ module.sample_note }}</p>{% endif %}
+  </div>
+</section>

@@ -63,6 +63,12 @@ jobs:
         run: |
           node --check genesis-lab/mu-plugins/lab-core-assets/cases-filter.js
           node --check genesis-lab/scripts/check_filter.cjs
+      - name: HubSpot theme, structure checks and deliberate breakage
+        run: python hubspot-lab/tests/test_theme.py
+      - name: HubSpot lab, browser script syntax
+        run: |
+          node --check hubspot-lab/scripts/a11y_check.cjs
+          node --check hubspot-lab/scripts/submit_test_form.cjs
       - name: Moodle lab, offline tests (the live cases need the container and are skipped here)
         run: python moodle-lab/tests/test_moodle_cases.py offline
       - name: Moodle lab, deliberate breakage check on the diagnosis code

@@ -1,0 +1,34 @@
+{% set level = module.heading_level == "h2" ? "h2" : "h1" %}
+<section class="hero section band--{{ module.tone }}{% if not module.show_image %} hero--text-only{% endif %}" aria-labelledby="hero-title-{{ name }}">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {% if module.eyebrow %}<p class="eyebrow">{{ module.eyebrow }}</p>{% endif %}
+      <{{ level }} id="hero-title-{{ name }}" class="hero__title">{{ module.headline }}</{{ level }}>
+      <p class="lede">{{ module.intro }}</p>
+      <div class="hero__actions">
+        {% if module.primary_label %}
+          <a class="btn{% if module.tone == 'dark' %} btn--accent{% endif %}" href="{{ module.primary_link.url.href }}">{{ module.primary_label }}</a>
+        {% endif %}
+        {% if module.secondary_label %}
+          <a class="btn btn--ghost" href="{{ module.secondary_link.url.href }}">{{ module.secondary_label }}</a>
+        {% endif %}
+      </div>
+      {% if module.points %}
+        <ul class="hero__points">
+          {% for point in module.points %}<li>{{ point.text }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {% if module.show_image %}
+    <div class="hero__media">
+      {% if module.image.src %}
+        <img src="{{ module.image.src }}" alt="{{ module.image.alt|escape_attr }}"
+             {% if module.image.width %}width="{{ module.image.width }}" height="{{ module.image.height }}"{% endif %}
+             fetchpriority="high" decoding="async">
+      {% else %}
+        <img src="{{ get_asset_url('../../images/hero.svg') }}" alt="{{ module.image_alt_fallback|escape_attr }}" width="560" height="460" fetchpriority="high" decoding="async">
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>

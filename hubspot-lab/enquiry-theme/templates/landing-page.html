@@ -1,0 +1,44 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Landing page (lead capture)
+  description: No menu. A focused hero, the booking form straight after it, then proof and questions.
+-->
+{% extends "./layouts/base.html" %}
+
+{# A landing page has one job, so the full menu is swapped for the brand and a phone link. #}
+{% block header %}
+  {% global_partial path="./partials/header-minimal.html" %}
+{% endblock header %}
+
+{% block body %}
+  {% dnd_area "landing_content" label="Landing page sections" %}
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/hero"
+        eyebrow="Same week appointments"
+        headline="See a physio this week, with a plan you can follow at home"
+        intro="Book in two minutes. We call to confirm a time, you come in for 45 minutes, and you leave knowing what to do next."
+        primary_label="Book an assessment"
+        secondary_label="" %}
+        {% module_attribute "show_image" is_json=True %}false{% end_module_attribute %}
+        {% module_attribute "points" is_json=True %}[{"text": "Health fund rebates on the spot"}, {"text": "No referral needed"}]{% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/cta-form"
+        heading="Book your first assessment"
+        tone="dark" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/testimonials" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/faq" %}
+        {% module_attribute "first_open" is_json=True %}true{% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock body %}

@@ -1,0 +1,23 @@
+[
+  { "name": "brand_name", "label": "Brand name", "type": "text", "default": "Northbank Physio" },
+  { "name": "brand_link", "label": "Brand link", "type": "link", "default": { "url": { "content_id": null, "href": "/", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+  { "name": "show_menu", "label": "Show the menu", "type": "boolean", "display": "toggle", "default": true },
+  {
+    "name": "links",
+    "label": "Menu links",
+    "type": "group",
+    "occurrence": { "min": 0, "max": 6, "default": 3 },
+    "children": [
+      { "name": "text", "label": "Label", "type": "text", "default": "Services" },
+      { "name": "link", "label": "Link", "type": "link", "default": { "url": { "content_id": null, "href": "/services", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ],
+    "default": [
+      { "text": "Services", "link": { "url": { "content_id": null, "href": "/services", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "text": "Patient stories", "link": { "url": { "content_id": null, "href": "/#stories", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "text": "Questions", "link": { "url": { "content_id": null, "href": "/#faq", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ]
+  },
+  { "name": "cta_label", "label": "Call to action label", "type": "text", "default": "Book an assessment" },
+  { "name": "cta_link", "label": "Call to action link", "type": "link", "default": { "url": { "content_id": null, "href": "/book", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+  { "name": "phone", "label": "Phone (shown on landing page header)", "type": "text", "default": "(07) 5550 0142" }
+]

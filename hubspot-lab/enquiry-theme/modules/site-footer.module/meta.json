@@ -1,0 +1,13 @@
+{
+  "label": "Site footer",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Business details, two link lists and the sample content notice. The business details also feed the organisation JSON-LD, so there is one place to edit them.",
+  "host_template_types": ["PAGE", "BLOG_LISTING", "BLOG_POST"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,32 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Services listing (HubDB)
+  description: A text only page heading, a card list read from a HubDB table, and the booking form.
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+  {% dnd_area "services_content" label="Services page sections" %}
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/hero"
+        eyebrow="Services"
+        headline="Physiotherapy in Brisbane's inner north"
+        intro="Pick the one closest to what you are dealing with. If you are not sure, book an assessment and we will sort it out in the room."
+        primary_label=""
+        secondary_label=""
+        tone="surface" %}
+        {% module_attribute "show_image" is_json=True %}false{% end_module_attribute %}
+        {% module_attribute "points" is_json=True %}[]{% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/services-list" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/cta-form" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock body %}

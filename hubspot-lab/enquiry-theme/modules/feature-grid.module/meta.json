@@ -1,0 +1,13 @@
+{
+  "label": "Feature grid",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "A heading and two to six cards, each with a preset icon, a title, text and an optional link. The column count is a field, and the grid collapses to one column on a phone.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

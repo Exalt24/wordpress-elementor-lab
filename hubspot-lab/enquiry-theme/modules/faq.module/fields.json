@@ -1,0 +1,22 @@
+[
+  { "name": "anchor_id", "label": "Anchor id", "type": "text", "default": "faq" },
+  { "name": "eyebrow", "label": "Eyebrow", "type": "text", "default": "Questions" },
+  { "name": "heading", "label": "Heading", "type": "text", "default": "Before you book" },
+  { "name": "first_open", "label": "Open the first answer by default", "type": "boolean", "display": "toggle", "default": false },
+  {
+    "name": "items",
+    "label": "Questions",
+    "type": "group",
+    "occurrence": { "min": 1, "max": 12, "default": 4 },
+    "children": [
+      { "name": "question", "label": "Question", "type": "text", "default": "Question" },
+      { "name": "answer", "label": "Answer", "type": "richtext", "default": "<p>Answer</p>" }
+    ],
+    "default": [
+      { "question": "Do I need a referral from my GP?", "answer": "<p>No. You can book directly. If you have a care plan from your GP, bring it and we will use it for your rebate.</p>" },
+      { "question": "How long is the first appointment?", "answer": "<p>45 minutes. About half is questions and a physical assessment, the rest is treatment and your written plan.</p>" },
+      { "question": "Can I claim on my health fund?", "answer": "<p>Yes, if your cover includes physiotherapy. We have HICAPS on site, so you only pay the gap at the desk.</p>" },
+      { "question": "What should I wear?", "answer": "<p>Something you can move in. For a knee or hip, shorts. For a shoulder or neck, a top you can take off a sleeve of.</p>" }
+    ]
+  }
+]

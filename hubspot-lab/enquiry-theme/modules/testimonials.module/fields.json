@@ -1,0 +1,22 @@
+[
+  { "name": "anchor_id", "label": "Anchor id", "type": "text", "default": "stories" },
+  { "name": "eyebrow", "label": "Eyebrow", "type": "text", "default": "Patient stories" },
+  { "name": "heading", "label": "Heading", "type": "text", "default": "What people say after their first month" },
+  { "name": "sample_note", "label": "Sample content note (clear it for real testimonials)", "type": "text", "default": "Sample testimonials, invented for this demo." },
+  {
+    "name": "items",
+    "label": "Testimonials",
+    "type": "group",
+    "occurrence": { "min": 1, "max": 6, "default": 3 },
+    "children": [
+      { "name": "quote", "label": "Quote", "type": "text", "default": "I stopped planning my day around my knee." },
+      { "name": "author", "label": "Name", "type": "text", "default": "Priya S." },
+      { "name": "detail", "label": "Detail", "type": "text", "default": "Netball, knee rehab" }
+    ],
+    "default": [
+      { "quote": "I stopped planning my day around my knee. By week three I was back on the court and the exercises took ten minutes.", "author": "Priya S.", "detail": "Netball, knee rehab" },
+      { "quote": "The written plan was the difference. I knew what to do on the days between appointments, and why.", "author": "Marcus T.", "detail": "Desk job, lower back" },
+      { "quote": "Booking was one form and a phone call. I was in a chair with a physio three days later.", "author": "Helen R.", "detail": "Runner, hamstring" }
+    ]
+  }
+]

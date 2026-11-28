@@ -1,0 +1,11 @@
+.cta__grid { display: grid; gap: 32px; align-items: start; }
+.cta__steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
+.cta__steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+.cta__steps li::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-accent); color: var(--c-ink); display: inline-flex; align-items: center; justify-content: center; font-size: .875rem; font-weight: 800; }
+.band--light .cta__steps li::before, .band--surface .cta__steps li::before { background: var(--c-primary); color: var(--c-white); }
+.cta__form { background: var(--c-white); color: var(--c-ink); border-radius: calc(var(--radius) * 1.5); padding: 24px; box-shadow: 0 10px 30px rgba(7, 63, 60, .18); }
+.band--light .cta__form { border: 1px solid var(--c-line); box-shadow: none; }
+@media (min-width: 768px) {
+  .cta__grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .cta__form { padding: 32px; }
+}

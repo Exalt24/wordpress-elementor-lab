@@ -1,0 +1,24 @@
+{
+  "name": "northbank_services",
+  "label": "Northbank services (invented sample)",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "columns": [
+    { "name": "sort_order", "label": "Sort order", "type": "NUMBER" },
+    { "name": "title", "label": "Title", "type": "TEXT" },
+    { "name": "slug", "label": "Slug", "type": "TEXT" },
+    { "name": "summary", "label": "Summary", "type": "TEXT" },
+    { "name": "duration", "label": "Length", "type": "TEXT" },
+    { "name": "gap_fee", "label": "Gap after rebate", "type": "TEXT" }
+  ],
+  "rows": [
+    { "values": { "sort_order": 1, "title": "First assessment", "slug": "first-assessment", "summary": "A full assessment, hands on treatment and your written plan. The right start for anything new.", "duration": "45 minutes", "gap_fee": "from $45" } },
+    { "values": { "sort_order": 2, "title": "Back and neck pain", "slug": "back-and-neck", "summary": "Desk, driving and lifting problems: what is going on, what to stop doing and what to do instead.", "duration": "30 minutes", "gap_fee": "from $35" } },
+    { "values": { "sort_order": 3, "title": "Sports injuries", "slug": "sports-injuries", "summary": "Sprains, strains and overuse injuries, with a return to play plan that fits your season.", "duration": "30 minutes", "gap_fee": "from $35" } },
+    { "values": { "sort_order": 4, "title": "Knee and hip rehab", "slug": "knee-and-hip", "summary": "Before and after surgery or after a flare up: strength and movement in the order your joint can take it.", "duration": "30 minutes", "gap_fee": "from $35" } },
+    { "values": { "sort_order": 5, "title": "Shoulder problems", "slug": "shoulder", "summary": "Rotator cuff, frozen shoulder and the stiff shoulder from too much laptop.", "duration": "30 minutes", "gap_fee": "from $35" } },
+    { "values": { "sort_order": 6, "title": "Telehealth follow up", "slug": "telehealth", "summary": "A video check in to adjust your plan between clinic visits, for existing patients.", "duration": "20 minutes", "gap_fee": "from $25" } }
+  ]
+}

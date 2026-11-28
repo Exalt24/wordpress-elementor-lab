@@ -1,0 +1,13 @@
+{
+  "label": "Services list (HubDB)",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Reads the rows of a published HubDB table and lists them as cards: edit a row in the HubDB table and the page changes with no code or publish step. The table name is a field.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

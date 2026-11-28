@@ -1,0 +1,31 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Home page
+  description: Hero, how we work, patient stories, questions and a short booking form.
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+  {% dnd_area "main_content" label="Home page sections" %}
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/hero" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/feature-grid" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/testimonials" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/faq" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+
+    {% dnd_section %}{% dnd_column %}{% dnd_row %}
+      {% dnd_module path="../modules/cta-form" %}{% end_dnd_module %}
+    {% end_dnd_row %}{% end_dnd_column %}{% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock body %}

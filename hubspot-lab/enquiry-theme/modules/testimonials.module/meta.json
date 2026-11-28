@@ -1,0 +1,13 @@
+{
+  "label": "Testimonials",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Quotes with a name and a short descriptor. Three default quotes are invented sample content and are marked as such on the page.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

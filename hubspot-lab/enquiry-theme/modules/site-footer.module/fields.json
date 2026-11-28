@@ -1,0 +1,26 @@
+[
+  { "name": "business_name", "label": "Business name", "type": "text", "default": "Northbank Physio" },
+  { "name": "tagline", "label": "One line description", "type": "text", "default": "Physiotherapy for people who would rather be moving than waiting." },
+  { "name": "street", "label": "Street address", "type": "text", "default": "12 Example Street" },
+  { "name": "locality", "label": "Suburb", "type": "text", "default": "Brisbane" },
+  { "name": "region", "label": "State", "type": "text", "default": "QLD" },
+  { "name": "postcode", "label": "Postcode", "type": "text", "default": "4000" },
+  { "name": "phone", "label": "Phone", "type": "text", "default": "(07) 5550 0142" },
+  { "name": "hours", "label": "Opening hours", "type": "text", "default": "Monday to Friday 7am to 6pm, Saturday 8am to 12pm" },
+  {
+    "name": "links",
+    "label": "Footer links",
+    "type": "group",
+    "occurrence": { "min": 0, "max": 8, "default": 3 },
+    "children": [
+      { "name": "text", "label": "Label", "type": "text", "default": "Services" },
+      { "name": "link", "label": "Link", "type": "link", "default": { "url": { "content_id": null, "href": "/services", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ],
+    "default": [
+      { "text": "Services", "link": { "url": { "content_id": null, "href": "/services", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "text": "Book an assessment", "link": { "url": { "content_id": null, "href": "/book", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "text": "Home", "link": { "url": { "content_id": null, "href": "/", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ]
+  },
+  { "name": "notice", "label": "Small print", "type": "text", "default": "Northbank Physio is an invented sample business used to demonstrate a HubSpot theme. The address, phone number and testimonials are made up." }
+]

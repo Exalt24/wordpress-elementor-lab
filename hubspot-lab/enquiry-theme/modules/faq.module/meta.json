@@ -1,0 +1,13 @@
+{
+  "label": "FAQ accordion",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Questions and answers as an accessible accordion (buttons with aria-expanded, keyboard operable). The same questions are written out as FAQPage JSON-LD, so the visible text and the structured data cannot drift apart.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

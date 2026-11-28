@@ -1,0 +1,26 @@
+{% set path = request.path %}
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="brand" href="{{ module.brand_link.url.href }}">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#0a6560"/><path d="M8 22V10l8 8 8-8v12" fill="none" stroke="#f4b942" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>{{ module.brand_name }}</span>
+    </a>
+    {% if module.show_menu %}
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          {% for item in module.links %}
+            {% set href = item.link.url.href %}
+            <li><a href="{{ href }}"{% if href == path %} aria-current="page"{% endif %}{% if item.link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.text }}</a></li>
+          {% endfor %}
+          {% if module.cta_label %}
+            <li><a class="btn" href="{{ module.cta_link.url.href }}">{{ module.cta_label }}</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% elif module.phone %}
+      {# On a phone only the word Call shows, so the brand and the button fit on one line; the accessible name still carries the number. #}
+      <a class="btn btn--ghost" aria-label="Call {{ module.phone }}" href="tel:{{ module.phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">Call<span class="call-num"> {{ module.phone }}</span></a>
+    {% endif %}
+  </div>
+</header>

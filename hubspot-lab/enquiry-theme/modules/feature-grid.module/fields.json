@@ -1,0 +1,26 @@
+[
+  { "name": "anchor_id", "label": "Anchor id", "type": "text", "default": "" },
+  { "name": "eyebrow", "label": "Eyebrow", "type": "text", "default": "How we work" },
+  { "name": "heading", "label": "Heading", "type": "text", "default": "Fewer visits, a clearer plan" },
+  { "name": "intro", "label": "Intro", "type": "text", "default": "Most people need fewer appointments than they expect when the plan is clear and they know what to do between visits." },
+  { "name": "columns", "label": "Columns on a wide screen", "type": "choice", "display": "select", "choices": [["2", "2"], ["3", "3"], ["4", "4"]], "default": "3" },
+  { "name": "tone", "label": "Background", "type": "choice", "display": "select", "choices": [["light", "Light"], ["surface", "Tinted"]], "default": "light" },
+  {
+    "name": "items",
+    "label": "Cards",
+    "type": "group",
+    "occurrence": { "min": 2, "max": 6, "default": 3 },
+    "children": [
+      { "name": "icon", "label": "Icon", "type": "choice", "display": "select", "choices": [["calendar", "Calendar"], ["clipboard", "Clipboard"], ["heart", "Heart"], ["clock", "Clock"], ["shield", "Shield"], ["phone", "Phone"]], "default": "calendar" },
+      { "name": "title", "label": "Title", "type": "text", "default": "Title" },
+      { "name": "text", "label": "Text", "type": "text", "default": "" },
+      { "name": "link_label", "label": "Link label (optional)", "type": "text", "default": "" },
+      { "name": "link", "label": "Link", "type": "link", "default": { "url": { "content_id": null, "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ],
+    "default": [
+      { "icon": "calendar", "title": "Appointments this week", "text": "We keep a block of the day open for new patients, so you are not waiting a fortnight with the pain.", "link_label": "", "link": { "url": { "content_id": null, "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "icon": "clipboard", "title": "A written plan", "text": "You leave with the exercises, how often, and what to stop doing, in plain words you can stick on the fridge.", "link_label": "", "link": { "url": { "content_id": null, "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } },
+      { "icon": "heart", "title": "One physio throughout", "text": "The person who assesses you is the person who sees you again, so nobody asks you to repeat your story.", "link_label": "", "link": { "url": { "content_id": null, "href": "", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false } }
+    ]
+  }
+]
