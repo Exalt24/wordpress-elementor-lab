@@ -1,0 +1,11 @@
+https://248176622.hs-sites-na2.com/ at 1280 px: axe 0 violations, 29 rules passed, 0 need review
+  keyboard: 39 stops in 40 Tab presses, 0 without a visible outline
+  accordion: first button aria-expanded false -> true after Enter
+https://248176622.hs-sites-na2.com/ at 390 px: axe 0 violations, 29 rules passed, 0 need review
+https://248176622.hs-sites-na2.com/book at 1280 px: axe 0 violations, 28 rules passed, 0 need review
+  keyboard: 38 stops in 40 Tab presses, 0 without a visible outline
+  accordion: first button aria-expanded true -> false after Enter
+https://248176622.hs-sites-na2.com/book at 390 px: axe 0 violations, 28 rules passed, 0 need review
+https://248176622.hs-sites-na2.com/services at 1280 px: axe 0 violations, 30 rules passed, 0 need review
+  keyboard: 39 stops in 40 Tab presses, 0 without a visible outline
+https://248176622.hs-sites-na2.com/services at 390 px: axe 0 violations, 30 rules passed, 0 need review

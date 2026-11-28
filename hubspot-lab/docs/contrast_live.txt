@@ -1,0 +1,36 @@
+
+== https://248176622.hs-sites-na2.com/  1280px
+overflow: scrollWidth 1280 / clientWidth 1280 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 63, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Physiotherapy in Brisbane's inner north"), unknown background: 0
+tap targets: 16 measured, under 44 px high (not in running text): 0, inside running text: 0
+
+== https://248176622.hs-sites-na2.com/  390px
+overflow: scrollWidth 390 / clientWidth 390 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 61, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Physiotherapy in Brisbane's inner north"), unknown background: 0
+tap targets: 13 measured, under 44 px high (not in running text): 0, inside running text: 0
+
+== https://248176622.hs-sites-na2.com/book  1280px
+overflow: scrollWidth 1280 / clientWidth 1280 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 53, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Same week appointments"), unknown background: 0
+tap targets: 13 measured, under 44 px high (not in running text): 0, inside running text: 0
+
+== https://248176622.hs-sites-na2.com/book  390px
+overflow: scrollWidth 390 / clientWidth 390 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 52, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Same week appointments"), unknown background: 0
+tap targets: 13 measured, under 44 px high (not in running text): 0, inside running text: 0
+
+== https://248176622.hs-sites-na2.com/services  1280px
+overflow: scrollWidth 1280 / clientWidth 1280 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 63, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Services"), unknown background: 0
+tap targets: 17 measured, under 44 px high (not in running text): 0, inside running text: 0
+
+== https://248176622.hs-sites-na2.com/services  390px
+overflow: scrollWidth 390 / clientWidth 390 ok
+paragraph: 13px / line height 20.8px / weight 700 / system-ui
+text colours scored: 61, failing AA: 0, lowest ratio: 6.24 (#0a6560 on #eef5f4, "Services"), unknown background: 0
+tap targets: 14 measured, under 44 px high (not in running text): 0, inside running text: 0

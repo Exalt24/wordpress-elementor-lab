@@ -10,6 +10,8 @@ The audit found three things missing. A small must-use plugin fixes them, and a 
 
 The same audit then ran on a stock OpenCart 4 store (PHP) with a small sample catalogue. A fresh OpenCart scores 8, 10 and 10 of 15 on its home, category and product pages, and an extension plus a few settings take all three to 15 of 15. See [What the OpenCart store shows](#what-the-opencart-store-shows).
 
+A custom HubSpot CMS theme in [`hubspot-lab/`](hubspot-lab/README.md) is live as three published pages, built from 8 HubL modules and checked by 15 of 15 on the same SEO audit.
+
 A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) prices twelve invented gold and silver products live from a stand-in metals feed. One saved price reading instead of a feed call per product cut the shop page's server response from 1969 ms to 233 ms.
 
 ## What is in it
@@ -29,6 +31,7 @@ A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) price
 | `opencart/tests/test_markup.php` | 29 offline PHP checks on the markup builders, each on a good input and a hostile or empty one (a product name that tries to close the JSON-LD script tag, a sitemap address with an ampersand, an out of stock product). CI runs them on Linux with the runner's PHP |
 | `bullion-shop/` | A local WooCommerce shop in Docker with twelve invented gold and silver products priced live from a stand-in metals feed, with a cached price reading, Product and Offer markup, a Merchant Center feed and hardening. Every number: [bullion-shop/docs/bullion-shop.md](bullion-shop/docs/bullion-shop.md) |
 | `moodle-lab/` | A local Moodle 5.0 LMS in Docker with a course, a teacher and a student made through its web service API, and five Tier 1 support tickets reproduced, diagnosed, fixed and checked as the student: [moodle-lab/docs/moodle-support-cases.md](moodle-lab/docs/moodle-support-cases.md) |
+| `hubspot-lab/` | A custom HubSpot CMS theme written in HubL: 3 page templates, 3 global partials and 8 modules with fields, uploaded with the HubSpot CLI and published as 3 live pages (landing page with a form, home, a services list read from HubDB). 15 of 15 on the SEO audit, 0 axe violations, 10 of 10 deliberate breaks caught by `hubspot-lab/tests/test_theme.py`: [hubspot-lab/README.md](hubspot-lab/README.md) |
 | `genesis-lab/` | DEV and PROD WordPress, a safe sync, a case study plugin with a jQuery AJAX filter, two child themes, a PSD page: [genesis-lab/README.md](genesis-lab/README.md) |
 | `docs/launched-site.md` | A public six page WordPress.com site on the free plan, built in the block editor from the keyword research content map: https://emergencycaretrainingguidesample.wordpress.com/ . Audited with the same 15 checks, then a design pass against three medical education sites with before and after screenshots, and `scripts/contrast_check.cjs` for computed contrast, tap size and overflow |
 | `docs/qa-defect-report.md` | A QA defect report from testing the launched site and a second sample site at 1280 and 390 pixels wide: 9 reproduced defects with steps, expected and actual results, cropped screenshots and a suggested fix each, then what was found clean |
@@ -59,11 +62,9 @@ A shop that prices gold and silver from the spot price needs a current price on 
 
 Six page loads made 72 feed calls before and 0 with the saved price. Time to first byte went from 1.92 s to 0.07 s and the mobile Lighthouse score from 89 to 98 with the lean assets. The tables, the 13 outside hardening probes (1 of 13 before, 13 of 13 after) and the 14 live checks on a dead or wild feed are in [bullion-shop/docs/bullion-shop.md](bullion-shop/docs/bullion-shop.md). Tests: 85 PHP checks, 32 Python checks and all the guards in `tests/mutation_check.py`. Run it with `bash bullion-shop/scripts/run_lab.sh` (Docker, Python 3, bash, curl; about 20 minutes); the admin password is made on your machine in `bullion-shop/build/admin_password.txt`.
 
-## What the Moodle lab shows
+## What the HubSpot lab shows
 
-`moodle-lab/` runs Moodle 5.0 locally, makes the people and the course through its web service API, breaks one thing per ticket and fixes it the way an admin would, then logs in as the student to check. The five tickets are a student missing from the roster, a course set to Hide, a lockout flag (the log shows 3 wrong passwords, then refusals with the lockout code), a restrict access date typed with the wrong year and an activity set to Hide.
-
-17 offline checks on the diagnosis code, 17 live checks against the container and 16 deliberate breaks that each turn a test red. Run it with `bash moodle-lab/scripts/setup.sh` (Docker, Python 3, bash, curl; about five minutes), then `python moodle-lab/scripts/cases.py --shots`. What was hard, the screenshots and the limits (built and tested against a local Moodle with seeded course data; Blackboard, Canvas, D2L, SSO and LTI are separate platforms) are in [moodle-lab/docs/moodle-support-cases.md](moodle-lab/docs/moodle-support-cases.md).
+`hubspot-lab/` is a custom HubSpot CMS theme for an invented physiotherapy clinic, written in HubL and uploaded with `hs cms upload` to a developer test account, where it runs as three published pages: [landing page](https://248176622.hs-sites-na2.com/book), [home](https://248176622.hs-sites-na2.com/) and [services](https://248176622.hs-sites-na2.com/services). The HubSpot form on the landing page created a contact in the portal; two submissions from headless Chromium did not, and the README says so. Four uploads or renders failed in ways the files did not show, and each is now a check in `hubspot-lab/tests/test_theme.py`. The full table of templates and modules, the numbers and the limits are in [hubspot-lab/README.md](hubspot-lab/README.md).
 
 ## What the manifest builder shows
 
@@ -71,13 +72,9 @@ Six page loads made 72 feed calls before and 0 with the saved price. Time to fir
 
 Two broken trees were caught the same way. A widget type the editor does not have, and two elements sharing an id, were each dropped by the editor without a message (3 elements sent, 2 held), so the draft was deleted. A manifest with `#ff0000` instead of a colour name was refused before any request. The builder's output equals what Elementor 4.4.2 exported for the same page apart from the ids and the HTML the editor rewrites. Tests: 36 builder tests, 22 comparison checks, 46 PHP checks, 25 live checks and 46 more guards in `tests/mutation_check.py`. They found three defects, fixed and listed in [docs/elementor-manifest.md](docs/elementor-manifest.md) with the limits.
 
-## What the keyword and AI scripts found
+## More results
 
-Three seeds about emergency medicine training gave 166 distinct keywords grouped into 14 pages around a pillar page ([docs/keyword-research-sample.md](docs/keyword-research-sample.md)). A local qwen3.5:9b model, asked 12 of those questions three times each, named the American Heart Association in 24 of 36 answers (67 percent, interval 50 to 80) and ACEP and Medscape in 2 each; the table per question is in [docs/ai-visibility-sample.md](docs/ai-visibility-sample.md).
-
-## What the launched site shows
-
-A six page site on a free WordPress.com subdomain, built from the keyword research content map, scores 12 to 13 of 15 on the audit, with a design pass and a QA defect report. Details, screenshots and the free plan limits: [docs/launched-site.md](docs/launched-site.md), [docs/launched-site-summary.md](docs/launched-site-summary.md) and [docs/qa-defect-report.md](docs/qa-defect-report.md).
+The Moodle lab, the keyword and AI answer scripts and the launched WordPress.com site each have their results in [docs/other-lab-results.md](docs/other-lab-results.md).
 
 ## Run it
 
@@ -115,5 +112,6 @@ The local login is `admin` / `admin-local-only` at `http://localhost:8087/wp-adm
 
 - It runs as a local site in Docker. The page is a demo for a service concept, the OpenCart shop is a sample outdoor store with six products, and the bullion shop uses sample products and a stand-in price feed.
 - The page was assembled through the editor's command API in a headless browser, and Elementor itself produced and saved the page data. The manifest route writes the same data directly and relies on the editor read back to prove it opens. Only free widgets are used, so the request section is a mailto line. Next: Pro widgets such as forms.
+- `hubspot-lab/` does not run in Docker: it is uploaded to a HubSpot developer test account, whose pages HubSpot serves with a noindex header. Its checks are offline structure tests plus live audits of the three published pages.
 - The keyword suggestions are not search volumes, because no keyless source gives volumes. The AI answer check asks a local model, which does not browse and is not ChatGPT or Perplexity; Google AI Overviews have no API and are not checked.
 - The audit checks one page's technical basics, with alt text and heading order as its accessibility checks. Next steps: rankings and speed under load.

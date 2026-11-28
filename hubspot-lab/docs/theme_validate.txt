@@ -1,0 +1,54 @@
+- Validating theme "enquiry-theme" 
+
+Required validation results:
+✖ ERROR Theme fields needs to include 4 additional standard field names. Please add [body_font, heading_font, secondary_color, primary_color].
+File: /enquiry-theme/fields.json
+✖ ERROR This global partial template enquiry-theme/templates/partials/footer.html does not have drag-and-drop areas.
+File: enquiry-theme/templates/partials/footer.html
+✖ ERROR This global partial template enquiry-theme/templates/partials/header-minimal.html does not have drag-and-drop areas.
+File: enquiry-theme/templates/partials/header-minimal.html
+✖ ERROR This global partial template enquiry-theme/templates/partials/header.html does not have drag-and-drop areas.
+File: enquiry-theme/templates/partials/header.html
+✖ ERROR This theme does not have separate `blog_post` and `blog_listing` templates.
+✖ ERROR This theme has 0 sections, which does not meet the minimum requirement of 5 sections.
+✖ ERROR File not found. No file exists for the provided `screenshot_path`: ../images/theme-screenshot.png in Enquiry theme
+File: enquiry-theme/theme.json
+✖ ERROR Missing required property for enquiry-theme/templates/services.html. The template is missing the `screenshotPath` property.
+File: enquiry-theme/templates/services.html
+Line number: 33
+✖ ERROR Missing required property for enquiry-theme/templates/landing-page.html. The template is missing the `screenshotPath` property.
+File: enquiry-theme/templates/landing-page.html
+Line number: 45
+✖ ERROR Missing required property for enquiry-theme/templates/home.html. The template is missing the `screenshotPath` property.
+File: enquiry-theme/templates/home.html
+Line number: 32
+✖ ERROR Missing required property for /enquiry-theme/modules/cta-form.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/cta-form.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/site-header.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/site-header.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/site-footer.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/site-footer.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/testimonials.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/testimonials.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/hero.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/hero.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/faq.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/faq.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/feature-grid.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/feature-grid.module/meta.json
+Line number: 9
+✖ ERROR Missing required property for /enquiry-theme/modules/services-list.module/meta.json. The meta.json file is missing the `icon` property.
+File: /enquiry-theme/modules/services-list.module/meta.json
+Line number: 9
+⚠ WARNING null
+File: enquiry-theme/templates/layouts/base.html
+Line number: 2
+⚠ WARNING null
+File: enquiry-theme/templates/layouts/base.html
+
