@@ -1,0 +1,148 @@
+
+=== 1. MainWP sees both managed sites and the updates waiting on them
+built 1.0.0, 1.1.0, 2.0.0; the feed offers 1.1.0
+1 http://host.docker.internal:8094/ | wp 6.9.4 | updates: {"akismet/akismet.php": "5.6 -> 5.7.2", "classic-editor/classic-editor.php": "1.6.3 -> 1.7.0"}
+  core: 6.9.4 -> 7.1.5
+2 http://host.docker.internal:8095/ | wp 6.9.4 | updates: {"akismet/akismet.php": "5.6 -> 5.7.2"}
+  core: 6.9.4 -> 7.1.5
+
+=== 2. Backup and restore on site b: back it up, damage it, restore it
+b ok
+site-b-20261201-182815 problems: none
+ Container maintlab-cli-b-run-ba00b3ada62e Creating 
+ Container maintlab-cli-b-run-ba00b3ada62e Created 
+ Container maintlab-cli-b-run-c37cf55ebad0 Creating 
+ Container maintlab-cli-b-run-c37cf55ebad0 Created 
+posts before the damage: 1, blog name: Lab Site B
+ Container maintlab-cli-b-run-174bc022e24a Creating 
+ Container maintlab-cli-b-run-174bc022e24a Created 
+Success: Deleted post 1.
+ Container maintlab-cli-b-run-03539772a14d Creating 
+ Container maintlab-cli-b-run-03539772a14d Created 
+[01-Dec-2026 10:28:45 UTC] PHP Warning:  Trying to access array offset on false in /var/www/html/wp-content/plugins/mainwp-child/class/class-mainwp-child-actions.php on line 939
+Warning: Trying to access array offset on false in /var/www/html/wp-content/plugins/mainwp-child/class/class-mainwp-child-actions.php on line 939
+Plugin 'lab-widget' deactivated.
+Success: Deactivated 1 of 1 plugins.
+ Container maintlab-cli-b-run-0ba78fe9cffc Creating 
+ Container maintlab-cli-b-run-0ba78fe9cffc Created 
+Success: Updated 'blogname' option.
+ Container maintlab-cli-b-run-158f4b7354dd Creating 
+ Container maintlab-cli-b-run-158f4b7354dd Created 
+ Container maintlab-cli-b-run-c23dfcdf66d3 Creating 
+ Container maintlab-cli-b-run-c23dfcdf66d3 Created 
+posts now: 0, blog name: Damaged by hand
+after the damage:
+b localhost:8095/: expected marker missing: lab-widget
+(exit code 1)
+restored
+dashboard re-synced: wp 6.9.4, akismet 5.6, hello.php 1.7.2, lab-widget 1.0.0, mainwp-child 6.5, lab-update-feed.php 
+(exit code 0)
+ Container maintlab-cli-b-run-1cca350717b4 Creating 
+ Container maintlab-cli-b-run-1cca350717b4 Created 
+ Container maintlab-cli-b-run-9dd2e0d25cb8 Creating 
+ Container maintlab-cli-b-run-9dd2e0d25cb8 Created 
+posts after the restore: 1, blog name: Lab Site B
+b ok
+(exit code 0)
+
+=== 3. A good update through MainWP: lab-widget 1.0.0 to 1.1.0 on site a
+2026-12-01T18:29:17+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:17+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:22+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 161 options rows
+2026-12-01T18:29:23+08:00 | site-a | BACKUP | site-a-20261201-182917 verified (database and files, hashes match)
+2026-12-01T18:29:26+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.0.0", "version": "1.1.0"}}
+2026-12-01T18:29:28+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.0.0 -> 1.1.0
+2026-12-01T18:29:28+08:00 | site-a | HEALTH-AFTER | ok
+2026-12-01T18:29:28+08:00 | site-a | DONE | updated and healthy
+RESULT: updated and healthy (exit 0)
+(exit code 0)
+
+=== 4. A real wordpress.org update through MainWP: classic-editor on site a
+2026-12-01T18:29:28+08:00 | site-a | UPDATE-START | plugins=classic-editor/classic-editor.php core=False
+2026-12-01T18:29:28+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:33+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 165 options rows
+2026-12-01T18:29:33+08:00 | site-a | BACKUP | site-a-20261201-182928 verified (database and files, hashes match)
+2026-12-01T18:29:37+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins classic-editor/classic-editor.php: {"classic-editor/classic-editor.php": {"success": 1, "name": "Classic Editor", "old_version": "1.6.3", "version": "1.7.0"}}
+2026-12-01T18:29:39+08:00 | site-a | VERSION | classic-editor/classic-editor.php 1.6.3 -> 1.7.0
+2026-12-01T18:29:39+08:00 | site-a | HEALTH-AFTER | ok
+2026-12-01T18:29:39+08:00 | site-a | DONE | updated and healthy
+RESULT: updated and healthy (exit 0)
+(exit code 0)
+
+=== 5. A release that breaks the front page: the site is rolled back
+built 1.0.0, 1.1.0, 2.0.0; the feed offers 2.0.0
+2026-12-01T18:29:39+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:39+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:44+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 168 options rows
+2026-12-01T18:29:45+08:00 | site-a | BACKUP | site-a-20261201-182939 verified (database and files, hashes match)
+2026-12-01T18:29:48+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.1.0", "version": "2.0.0"}}
+2026-12-01T18:29:49+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.1.0 -> 2.0.0
+2026-12-01T18:29:49+08:00 | site-a | HEALTH-AFTER | FAILED: localhost:8094/: HTTP 500
+2026-12-01T18:29:49+08:00 | site-a | ROLLBACK-START | restoring site-a-20261201-182939
+2026-12-01T18:29:54+08:00 | site-a | MAINWP-SYNC | dashboard re-synced: wp 6.9.4, akismet 5.6, classic-editor 1.7.0, hello.php 1.7.2, lab-widget 1.1.0, mainwp-child 6.5, lab-update-feed.php 
+2026-12-01T18:29:54+08:00 | site-a | ROLLBACK-OK | files, plugin versions and options match the pre-update snapshot, site healthy again
+RESULT: rolled back and healthy (exit 10)
+(exit code 10)
+a ok
+(exit code 0)
+
+=== 6. Planted defect: a rollback that restores nothing is caught (MAINT_PLANT=norestore)
+2026-12-01T18:29:54+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:55+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:30:00+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 169 options rows
+2026-12-01T18:30:00+08:00 | site-a | BACKUP | site-a-20261201-182955 verified (database and files, hashes match)
+2026-12-01T18:30:03+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.1.0", "version": "2.0.0"}}
+2026-12-01T18:30:05+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.1.0 -> 2.0.0
+2026-12-01T18:30:05+08:00 | site-a | HEALTH-AFTER | FAILED: localhost:8094/: HTTP 500
+2026-12-01T18:30:05+08:00 | site-a | ROLLBACK-START | restoring site-a-20261201-182955
+2026-12-01T18:30:07+08:00 | site-a | ROLLBACK-FAILED | the site is not back as it was: plugin lab-widget/lab-widget.php 1.1.0 -> 2.0.0; file tree hash differs; options rows 169 -> 172
+RESULT: rollback failed: plugin lab-widget/lab-widget.php 1.1.0 -> 2.0.0; file tree hash differs; options rows 169 -> 172 (exit 20)
+(exit code 20)
+the site is left broken, as a failed rollback should be reported:
+a localhost:8094/: HTTP 500
+(exit code 1)
+recovering with the real restore from site-a-20261201-182955
+restored
+dashboard re-synced: wp 6.9.4, akismet 5.6, classic-editor 1.7.0, hello.php 1.7.2, lab-widget 1.1.0, mainwp-child 6.5, lab-update-feed.php 
+(exit code 0)
+a ok
+(exit code 0)
+
+=== 7. The monitor: every site up, then one careless bulk update breaks site b and the monitor sees it
+2026-12-01T18:30:14+08:00 | site-a | CHECK-UP | ok | mainwp monitor: http 200 up
+2026-12-01T18:30:15+08:00 | site-b | CHECK-UP | ok | mainwp monitor: http 200 up
+(exit code 0)
+through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.0.0", "version": "2.0.0"}}
+2026-12-01T18:30:19+08:00 | site-a | CHECK-UP | ok | mainwp monitor: http 200 up
+2026-12-01T18:30:20+08:00 | site-b | CHECK-DOWN | localhost:8095/: HTTP 500 | mainwp monitor: http 500 up
+(exit code 1)
+MainWP's own monitor retries once before it calls a site down, so its second check is the one that says down:
+2026-12-01T18:30:21+08:00 | site-a | CHECK-UP | ok | mainwp monitor: http 200 up
+2026-12-01T18:30:21+08:00 | site-b | CHECK-DOWN | localhost:8095/: HTTP 500 | mainwp monitor: http 500 down
+(exit code 1)
+restored
+dashboard sync did not complete: {"success": 0, "data": []}
+(exit code 0)
+2026-12-01T18:30:32+08:00 | site-a | CHECK-UP | ok | mainwp monitor: http 200 up
+2026-12-01T18:30:33+08:00 | site-b | CHECK-UP | ok | mainwp monitor: http 200 up
+(exit code 0)
+
+=== 8. A core update on site b through MainWP, with the backup first
+2026-12-01T18:30:33+08:00 | site-b | UPDATE-START | plugins=none core=True
+2026-12-01T18:30:33+08:00 | site-b | HEALTH-BEFORE | ok
+2026-12-01T18:30:38+08:00 | site-b | SNAPSHOT-BEFORE | core 6.9.4, 4 plugins, 146 options rows
+2026-12-01T18:30:39+08:00 | site-b | BACKUP | site-b-20261201-183033 verified (database and files, hashes match)
+2026-12-01T18:30:52+08:00 | site-b | MAINWP-UPDATE | through MainWP REST on the hub, core: {"old_version": "6.9.4", "version": "7.1.5"}
+2026-12-01T18:30:55+08:00 | site-b | VERSION | core 6.9.4 -> 7.1.5
+2026-12-01T18:30:55+08:00 | site-b | HEALTH-AFTER | ok
+2026-12-01T18:30:55+08:00 | site-b | DONE | updated and healthy
+RESULT: updated and healthy (exit 0)
+(exit code 0)
+2026-12-01T18:30:56+08:00 | site-a | CHECK-UP | ok | mainwp monitor: http 200 up
+2026-12-01T18:30:56+08:00 | site-b | CHECK-UP | ok | mainwp monitor: http 200 up
+(exit code 0)
+
+=== 9. What MainWP holds afterwards
+1 http://host.docker.internal:8094/ | wp 6.9.4 | updates: {"akismet/akismet.php": "5.6 -> 5.7.2", "lab-widget/lab-widget.php": "1.1.0 -> 2.0.0"}
+  core: 6.9.4 -> 7.1.5
+2 http://host.docker.internal:8095/ | wp 7.1.5 | updates: {"akismet/akismet.php": "5.6 -> 5.7.2", "lab-widget/lab-widget.php": "1.0.0 -> 2.0.0"}

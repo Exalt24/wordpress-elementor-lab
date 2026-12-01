@@ -1,0 +1,43 @@
+2026-12-01T18:29:17+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:17+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:22+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 161 options rows
+2026-12-01T18:29:23+08:00 | site-a | BACKUP | site-a-20261201-182917 verified (database and files, hashes match)
+2026-12-01T18:29:26+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.0.0", "version": "1.1.0"}}
+2026-12-01T18:29:28+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.0.0 -> 1.1.0
+2026-12-01T18:29:28+08:00 | site-a | HEALTH-AFTER | ok
+2026-12-01T18:29:28+08:00 | site-a | DONE | updated and healthy
+2026-12-01T18:29:28+08:00 | site-a | UPDATE-START | plugins=classic-editor/classic-editor.php core=False
+2026-12-01T18:29:28+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:33+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 165 options rows
+2026-12-01T18:29:33+08:00 | site-a | BACKUP | site-a-20261201-182928 verified (database and files, hashes match)
+2026-12-01T18:29:37+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins classic-editor/classic-editor.php: {"classic-editor/classic-editor.php": {"success": 1, "name": "Classic Editor", "old_version": "1.6.3", "version": "1.7.0"}}
+2026-12-01T18:29:39+08:00 | site-a | VERSION | classic-editor/classic-editor.php 1.6.3 -> 1.7.0
+2026-12-01T18:29:39+08:00 | site-a | HEALTH-AFTER | ok
+2026-12-01T18:29:39+08:00 | site-a | DONE | updated and healthy
+2026-12-01T18:29:39+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:39+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:29:44+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 168 options rows
+2026-12-01T18:29:45+08:00 | site-a | BACKUP | site-a-20261201-182939 verified (database and files, hashes match)
+2026-12-01T18:29:48+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.1.0", "version": "2.0.0"}}
+2026-12-01T18:29:49+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.1.0 -> 2.0.0
+2026-12-01T18:29:49+08:00 | site-a | HEALTH-AFTER | FAILED: localhost:8094/: HTTP 500
+2026-12-01T18:29:49+08:00 | site-a | ROLLBACK-START | restoring site-a-20261201-182939
+2026-12-01T18:29:54+08:00 | site-a | MAINWP-SYNC | dashboard re-synced: wp 6.9.4, akismet 5.6, classic-editor 1.7.0, hello.php 1.7.2, lab-widget 1.1.0, mainwp-child 6.5, lab-update-feed.php 
+2026-12-01T18:29:54+08:00 | site-a | ROLLBACK-OK | files, plugin versions and options match the pre-update snapshot, site healthy again
+2026-12-01T18:29:54+08:00 | site-a | UPDATE-START | plugins=lab-widget/lab-widget.php core=False
+2026-12-01T18:29:55+08:00 | site-a | HEALTH-BEFORE | ok
+2026-12-01T18:30:00+08:00 | site-a | SNAPSHOT-BEFORE | core 6.9.4, 5 plugins, 169 options rows
+2026-12-01T18:30:00+08:00 | site-a | BACKUP | site-a-20261201-182955 verified (database and files, hashes match)
+2026-12-01T18:30:03+08:00 | site-a | MAINWP-UPDATE | through MainWP REST on the hub, plugins lab-widget/lab-widget.php: {"lab-widget/lab-widget.php": {"success": 1, "name": "Lab Widget", "old_version": "1.1.0", "version": "2.0.0"}}
+2026-12-01T18:30:05+08:00 | site-a | VERSION | lab-widget/lab-widget.php 1.1.0 -> 2.0.0
+2026-12-01T18:30:05+08:00 | site-a | HEALTH-AFTER | FAILED: localhost:8094/: HTTP 500
+2026-12-01T18:30:05+08:00 | site-a | ROLLBACK-START | restoring site-a-20261201-182955
+2026-12-01T18:30:07+08:00 | site-a | ROLLBACK-FAILED | the site is not back as it was: plugin lab-widget/lab-widget.php 1.1.0 -> 2.0.0; file tree hash differs; options rows 169 -> 172
+2026-12-01T18:30:33+08:00 | site-b | UPDATE-START | plugins=none core=True
+2026-12-01T18:30:33+08:00 | site-b | HEALTH-BEFORE | ok
+2026-12-01T18:30:38+08:00 | site-b | SNAPSHOT-BEFORE | core 6.9.4, 4 plugins, 146 options rows
+2026-12-01T18:30:39+08:00 | site-b | BACKUP | site-b-20261201-183033 verified (database and files, hashes match)
+2026-12-01T18:30:52+08:00 | site-b | MAINWP-UPDATE | through MainWP REST on the hub, core: {"old_version": "6.9.4", "version": "7.1.5"}
+2026-12-01T18:30:55+08:00 | site-b | VERSION | core 6.9.4 -> 7.1.5
+2026-12-01T18:30:55+08:00 | site-b | HEALTH-AFTER | ok
+2026-12-01T18:30:55+08:00 | site-b | DONE | updated and healthy

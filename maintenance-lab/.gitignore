@@ -1,0 +1,5 @@
+backups/
+logs/
+.mainwp_key
+feed/
+__pycache__/

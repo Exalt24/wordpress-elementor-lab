@@ -1,0 +1,114 @@
+# The same pattern as genesis-lab (one MariaDB, WordPress 6 on Apache, WP-CLI as a tools profile), with three sites instead of DEV and PROD:
+# hub (MainWP Dashboard, 8093) manages site-a (8094) and site-b (8095), each running the MainWP Child plugin.
+# It is a separate compose project because genesis-lab's sync overwrites PROD's database with DEV's, which would erase the MainWP link.
+name: maintlab
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root-local-only
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./scripts/init-databases.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  hub:
+    image: wordpress:6-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8093:80"
+    environment: &wpenv
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp_hub
+    extra_hosts: &hosts
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - hubdata:/var/www/html
+      - ./feed:/var/www/html/lab-feed:ro
+      - ./backups:/backups
+
+  site-a:
+    image: wordpress:6-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8094:80"
+    environment:
+      <<: *wpenv
+      WORDPRESS_DB_NAME: wp_a
+    extra_hosts: *hosts
+    volumes:
+      - adata:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./backups:/backups
+
+  site-b:
+    image: wordpress:6-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8095:80"
+    environment:
+      <<: *wpenv
+      WORDPRESS_DB_NAME: wp_b
+    extra_hosts: *hosts
+    volumes:
+      - bdata:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./backups:/backups
+
+  cli-hub:
+    image: wordpress:cli
+    user: "33:33"
+    environment:
+      <<: *wpenv
+      WORDPRESS_DB_NAME: wp_hub
+    extra_hosts: *hosts
+    volumes:
+      - hubdata:/var/www/html
+      - ./backups:/backups
+    profiles: ["tools"]
+
+  cli-a:
+    image: wordpress:cli
+    user: "33:33"
+    environment:
+      <<: *wpenv
+      WORDPRESS_DB_NAME: wp_a
+    extra_hosts: *hosts
+    volumes:
+      - adata:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./backups:/backups
+    profiles: ["tools"]
+
+  cli-b:
+    image: wordpress:cli
+    user: "33:33"
+    environment:
+      <<: *wpenv
+      WORDPRESS_DB_NAME: wp_b
+    extra_hosts: *hosts
+    volumes:
+      - bdata:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./backups:/backups
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  hubdata:
+  adata:
+  bdata:

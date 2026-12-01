@@ -77,3 +77,9 @@ jobs:
         run: |
           php -l moodle-lab/scripts/lab.php
           node --check moodle-lab/scripts/student_shot.cjs
+      - name: Maintenance lab, offline tests (health check, backup check, rollback run, monitor, update feed)
+        run: python maintenance-lab/tests/test_maint.py
+      - name: Maintenance lab, deliberate breakage check on the decisions
+        run: python maintenance-lab/tests/mutation_check.py
+      - name: Maintenance lab, PHP syntax
+        run: find maintenance-lab/mu-plugins maintenance-lab/feed-src -name '*.php' -print0 | xargs -0 -n1 php -l

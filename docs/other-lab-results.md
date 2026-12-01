@@ -15,3 +15,7 @@ Three seeds about emergency medicine training gave 166 distinct keywords grouped
 ## What the launched site shows
 
 A six page site on a free WordPress.com subdomain, built from the keyword research content map, scores 12 to 13 of 15 on the audit, with a design pass and a QA defect report. Details, screenshots and the free plan limits: [docs/launched-site.md](launched-site.md), [docs/launched-site-summary.md](launched-site-summary.md) and [docs/qa-defect-report.md](qa-defect-report.md).
+
+## The HubSpot lab
+
+`hubspot-lab/` is a custom HubSpot CMS theme for an invented physiotherapy clinic, written in HubL and uploaded with `hs cms upload` to a developer test account, where it runs as three published pages: [landing page](https://248176622.hs-sites-na2.com/book), [home](https://248176622.hs-sites-na2.com/) and [services](https://248176622.hs-sites-na2.com/services). The HubSpot form on the landing page created a contact in the portal; two submissions from headless Chromium did not, and the README says so. Four uploads or renders failed in ways the files did not show, and each is now a check in `hubspot-lab/tests/test_theme.py`. The full table of templates and modules, the numbers and the limits are in [hubspot-lab/README.md](hubspot-lab/README.md).
