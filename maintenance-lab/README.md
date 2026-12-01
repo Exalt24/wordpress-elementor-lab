@@ -16,7 +16,7 @@ The hub (port 8093) runs the free MainWP Dashboard plugin. `site-a` (8094) and `
 | `scripts/maint.py` | `status`, `health`, `backup`, `restore`, `update` (the safe run), `raw-update` (the careless run, for the monitor demo) and `monitor` |
 | `scripts/maintlib.py` | The decisions, with no Docker in them: what a healthy page is, whether a backup can be trusted, whether a restore put the site back, and the whole update-then-rollback run |
 | `mu-plugins/lab-update-feed.php`, `feed-src/` | A small update feed, the way a vendor's private update server works: a `lab-widget` plugin in three releases, 1.0.0, 1.1.0 and a planted bad 2.0.0, offered to the sites from `feed/feed.json` and installed through MainWP like any other update |
-| `scripts/run_lab.sh` | The recorded run: `docs/run-output.txt`, `docs/maintenance.log`, `docs/monitor.log` |
+| `scripts/run_lab.sh` | The recorded run: `docs/run-output.txt`, `docs/maintenance-log.txt`, `docs/monitor-log.txt` |
 | `tests/test_maint.py`, `tests/mutation_check.py` | Offline tests against a fake lab, and a script that breaks the decisions one at a time and needs a test to go red each time. CI runs both |
 
 ## What the run showed
@@ -29,7 +29,7 @@ The hub (port 8093) runs the free MainWP Dashboard plugin. `site-a` (8094) and `
 - **A rollback that restores nothing, caught.** `MAINT_PLANT=norestore` makes the restore a no-op. The run reported `ROLLBACK-FAILED` with the three differences it found (the plugin version, the file hash and the options count) and exit code 20, and the site stayed broken, as a failed rollback should be reported. The real restore then put it right.
 - **A monitor over every site.** `maint.py monitor` checks the front page (with its marker) and the login page of each site and asks MainWP's own uptime monitor, and writes one line per site to `logs/monitor.log`. After a careless MainWP bulk update with no backup and no check broke `site-b`, the monitor logged `CHECK-DOWN ... HTTP 500` for it at once. MainWP's own monitor said `up` for that first 500 and `down` on its second check, because it retries once before it calls a site down.
 
-The log lines of the bad release and of the planted failure are in [docs/maintenance.log](docs/maintenance.log), and the monitor's in [docs/monitor.log](docs/monitor.log).
+The log lines of the bad release and of the planted failure are in [docs/maintenance-log.txt](docs/maintenance-log.txt), and the monitor's in [docs/monitor-log.txt](docs/monitor-log.txt).
 
 ## What the tests catch
 

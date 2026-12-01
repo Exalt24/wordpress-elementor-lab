@@ -2,7 +2,7 @@
 # LIFESPAN: permanent
 # The recorded run: a managed backup and restore, a real update through MainWP, a release that breaks the site and is rolled back, a
 # rollback that does not restore (planted) and is caught, a monitor that sees a 500, and a core update. Writes docs/run-output.txt,
-# docs/maintenance.log and docs/monitor.log. Needs the lab up (bash scripts/setup.sh). About four minutes.
+# docs/maintenance-log.txt and docs/monitor-log.txt. Needs the lab up (bash scripts/setup.sh). About four minutes.
 #   bash scripts/run_lab.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -69,5 +69,5 @@ python scripts/maint.py monitor; exit_of
 step "9. What MainWP holds afterwards"
 python scripts/maint.py status
 
-cp logs/maintenance.log docs/maintenance.log
-cp logs/monitor.log docs/monitor.log
+cp logs/maintenance.log docs/maintenance-log.txt
+cp logs/monitor.log docs/monitor-log.txt
