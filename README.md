@@ -18,7 +18,7 @@ A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) price
 
 | Part | What it does |
 |---|---|
-| `docker-compose.yml`, `scripts/setup.sh` | WordPress 6 and MariaDB in Docker, WP-CLI install, the free Elementor plugin (4.3.3 when I built it; `setup.sh` installs whatever version is current) and the Hello Elementor theme |
+| `docker-compose.yml`, `scripts/setup.sh` | WordPress 6 and MariaDB in Docker, WP-CLI install, the free Elementor plugin (`setup.sh` installs the current version) and the Hello Elementor theme |
 | `scripts/build_page.cjs` | Opens the Elementor editor in a headless browser and builds the page with the editor's own command API (`$e.run('document/elements/create')`), then saves with the editor's publish command. Five sections: hero, three audit cards, how it works, request, footer note. Free widgets only |
 | `elementor/`, `scripts/elementor_draft.py`, `scripts/manifest_to_elementor.py`, `wp/mu-plugins/elementor-draft-route.php` | A layout manifest of design token names becomes Elementor's element tree, is saved as a draft through a small REST route and read back in the real editor: [docs/elementor-manifest.md](docs/elementor-manifest.md) |
 | `scripts/seo_audit.py` | A 15-check technical SEO audit: status and redirects, title and meta description length, one h1, heading order, image alt text, canonical, language, viewport, Open Graph, valid JSON-LD, broken links, response time, page weight. Standard library only |
@@ -31,7 +31,7 @@ A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) price
 | `opencart/tests/test_markup.php` | 29 offline PHP checks on the markup builders, each on a good input and a hostile or empty one (a product name that tries to close the JSON-LD script tag, a sitemap address with an ampersand, an out of stock product). CI runs them on Linux with the runner's PHP |
 | `bullion-shop/` | A local WooCommerce shop in Docker with twelve invented gold and silver products priced live from a stand-in metals feed, with a cached price reading, Product and Offer markup, a Merchant Center feed and hardening. Every number: [bullion-shop/docs/bullion-shop.md](bullion-shop/docs/bullion-shop.md) |
 | `moodle-lab/` | A local Moodle 5.0 LMS in Docker with a course, a teacher and a student made through its web service API, and five Tier 1 support tickets reproduced, diagnosed, fixed and checked as the student: [moodle-lab/docs/moodle-support-cases.md](moodle-lab/docs/moodle-support-cases.md) |
-| `hubspot-lab/` | A custom HubSpot CMS theme written in HubL: 3 page templates, 3 global partials and 8 modules with fields, uploaded with the HubSpot CLI and published as 3 live pages (landing page with a form, home, a services list read from HubDB). 15 of 15 on the SEO audit, 0 axe violations, 10 of 10 deliberate breaks caught by `hubspot-lab/tests/test_theme.py`: [hubspot-lab/README.md](hubspot-lab/README.md) |
+| `hubspot-lab/` | A custom HubSpot CMS theme written in HubL: 3 page templates, 3 global partials and 8 modules with fields, uploaded with the HubSpot CLI and published as 3 live pages (landing page with a form, home, a services list read from HubDB). 15 of 15 on the SEO audit, 0 axe violations, 10 of 10 deliberate breaks caught by `hubspot-lab/tests/test_theme.py`. A HubSpot workflow, "Book an assessment follow-up", is on in the portal (form trigger, Lead Status, call task, email, one day delay, branch) and was run once by manual enrolment: [hubspot-lab/README.md](hubspot-lab/README.md#the-follow-up-workflow) |
 | `genesis-lab/` | DEV and PROD WordPress, a safe sync, a case study plugin with a jQuery AJAX filter, two child themes, a PSD page: [genesis-lab/README.md](genesis-lab/README.md) |
 | `maintenance-lab/` | MainWP Dashboard and two managed WordPress sites in Docker: verified backups, updates through MainWP with a rollback, and a monitor with a log: [maintenance-lab/README.md](maintenance-lab/README.md) |
 | `docs/launched-site.md` | A public six page WordPress.com site on the free plan, built in the block editor from the keyword research content map: https://emergencycaretrainingguidesample.wordpress.com/ . Audited with the same 15 checks, then a design pass against three medical education sites with before and after screenshots, and `scripts/contrast_check.cjs` for computed contrast, tap size and overflow |
@@ -39,11 +39,9 @@ A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) price
 
 ## What the audit found
 
-The first run on the freshly built page scored **12 of 15**. It was missing the meta description, the Open Graph tags and any structured data. That is what this page looked like with no SEO plugin. After the mu-plugin and a page excerpt it scores **15 of 15**. Both outputs are kept in `docs/seo_before.txt` and `docs/seo_after.txt`. The setup script mounts the mu-plugin and sets the excerpt from the start, so a fresh run gives 15 of 15; to see the 12 of 15 again, remove the `wp/mu-plugins` mount from `docker-compose.yml` and the excerpt step from `scripts/setup.sh` first.
+The first run on the freshly built page scored **12 of 15**. It was missing the meta description, the Open Graph tags and any structured data. After the mu-plugin and a page excerpt it scores **15 of 15**. Both outputs are kept in `docs/seo_before.txt` and `docs/seo_after.txt`. The setup script mounts the mu-plugin and sets the excerpt from the start, so a fresh run gives 15 of 15; to see the 12 of 15 again, remove the `wp/mu-plugins` mount from `docker-compose.yml` and the excerpt step from `scripts/setup.sh` first.
 
-The screenshot below is the page at 390 px wide, with the cards stacked.
-
-![The page at phone width](docs/page-phone.png)
+![The page at 390 px wide, with the cards stacked](docs/page-phone.png)
 
 ## What the OpenCart store shows
 
@@ -112,7 +110,7 @@ The local login is `admin` / `admin-local-only` at `http://localhost:8087/wp-adm
 ## Scope and next steps
 
 - It runs as a local site in Docker. The page is a demo for a service concept, the OpenCart shop is a sample outdoor store with six products, and the bullion shop uses sample products and a stand-in price feed.
-- The page was assembled through the editor's command API in a headless browser, and Elementor itself produced and saved the page data. The manifest route writes the same data directly and relies on the editor read back to prove it opens. Only free widgets are used, so the request section is a mailto line. Next: Pro widgets such as forms.
+- The page was assembled through the editor's command API in a headless browser, and Elementor itself produced and saved the page data. The manifest route writes the same data directly and relies on the editor read back to prove it opens. Only free widgets are used, so the request section is a mailto line.
 - `hubspot-lab/` does not run in Docker: it is uploaded to a HubSpot developer test account, whose pages HubSpot serves with a noindex header. Its checks are offline structure tests plus live audits of the three published pages.
 - The keyword suggestions are not search volumes, because no keyless source gives volumes. The AI answer check asks a local model, which does not browse and is not ChatGPT or Perplexity; Google AI Overviews have no API and are not checked.
-- The audit checks one page's technical basics, with alt text and heading order as its accessibility checks. Next steps: rankings and speed under load.
+- The audit checks one page's technical basics, with alt text and heading order as its accessibility checks.
