@@ -89,3 +89,7 @@ jobs:
         run: python multilingual-lab/tests/mutation_check.py
       - name: Multilingual lab, PHP syntax
         run: php -l multilingual-lab/mu-plugins/hreflang-xdefault.php
+      - name: Checkout lab, rule table and runner tests
+        run: python checkout-lab/tests/test_checkout_check.py
+      - name: Checkout lab, deliberate breakage check
+        run: python checkout-lab/tests/mutation_check.py

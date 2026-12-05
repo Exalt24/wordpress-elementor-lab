@@ -1,0 +1,9 @@
+PASS  one coffee, flat rate, cash on delivery: order 31, total 570.00, flat_rate, cod
+PASS  one coffee with the coupon, bank transfer: order 32, total 528.00, flat_rate, bacs
+PASS  a large variation of the variable product: order 33, total 1050.00, flat_rate, cod
+PASS  two large variations reach free shipping: order 34, total 1800.00, free_shipping, cod
+FAIL  free shipping with the coupon still above the line: rates offered ['flat_rate'], expected ['flat_rate', 'free_shipping']; rate free_shipping is not offered
+PASS  the coupon pulls the cart under the free shipping line: order 35, total 1518.00, flat_rate, cod
+PASS  the same cart without the coupon is free to ship: order 36, total 1520.00, free_shipping, cod
+PASS  grouped product lists [10, 11], expected [10, 11]
+7 of 8 checks pass
