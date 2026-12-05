@@ -93,3 +93,9 @@ jobs:
         run: python checkout-lab/tests/test_checkout_check.py
       - name: Checkout lab, deliberate breakage check
         run: python checkout-lab/tests/mutation_check.py
+      - name: Marketing lab, copy check and the shipped copy
+        run: python marketing-lab/scripts/copy_check.py
+      - name: Marketing lab, tests
+        run: python marketing-lab/tests/test_marketing_lab.py
+      - name: Marketing lab, deliberate breakage check
+        run: python marketing-lab/tests/mutation_check.py

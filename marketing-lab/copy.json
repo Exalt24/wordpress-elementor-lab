@@ -1,0 +1,34 @@
+{
+  "google_search_ad": {
+    "headlines": [
+      "Barako Coffee 250 g, PHP 420",
+      "Calamansi Honey, PHP 380",
+      "Tea Sampler from PHP 500",
+      "Free Shipping from PHP 1500",
+      "10% Off with WELCOME10",
+      "Pay on Delivery or Transfer"
+    ],
+    "descriptions": [
+      "Barako coffee and calamansi honey, boxed as a gift. Pay on delivery or by bank transfer.",
+      "Take 10% off your first order with WELCOME10. Shipping is free from PHP 1500."
+    ]
+  },
+  "meta_feed": {
+    "primary_text": "Barako coffee 250 g is PHP 420 and the calamansi honey is PHP 380. Order four jars of honey and shipping is free.",
+    "headline": "Coffee and honey, delivered",
+    "description": "Free shipping from PHP 1500",
+    "cta": "Shop now"
+  },
+  "email": {
+    "subject": "10% off your first order with WELCOME10",
+    "preheader": "Barako coffee from PHP 420, calamansi honey from PHP 380, free shipping from PHP 1500.",
+    "cta": "Order now"
+  },
+  "banner": {
+    "headline": "Merienda gift box",
+    "sub": "Barako coffee and calamansi honey in one box",
+    "price_line": "Coffee PHP 420, honey PHP 380",
+    "offer": "10% off with WELCOME10",
+    "cta": "Shop now"
+  }
+}

@@ -1,0 +1,51 @@
+# Marketing lab
+
+Ad, email and banner copy for the invented shop in `checkout-lab/` (Barako coffee, calamansi honey, a tea sampler and a gift box), a script that checks the copy against channel limits and against the shop's own prices, and a script that draws three promotional graphics from the same words. Nothing here was run as a live campaign: no ad account, no spend and no audience were used, and no click or sales figure is claimed.
+
+## The copy
+
+`copy.json` holds one set per channel:
+
+| Channel | Fields |
+|---|---|
+| Google Search ad | six headlines, two descriptions |
+| Meta feed ad | primary text, headline, description, call to action |
+| Email | subject, preheader, call to action |
+| Banner and social graphics | headline, sub line, price line, offer, call to action |
+
+`facts.json` is the shop's price list: the four prices, the 150 peso flat rate, free shipping from 1500 pesos, the coupon `WELCOME10` at 10 percent, and the two payment methods. They are the same numbers `checkout-lab/scripts/setup.sh` builds into the shop.
+
+## What the copy check refuses
+
+`scripts/copy_check.py` reads both files and refuses:
+
+- a field over its limit (Google Search headline 30 characters and description 90, Meta headline 40 and description 30, Meta primary text 125, email subject 50 and preheader 90, and a length for each banner line);
+- a peso amount that is not a price, the flat rate or the free shipping line;
+- a percentage that no coupon gives, and a code the shop does not have;
+- an exclamation mark in a Google Search ad;
+- fewer headlines or descriptions than Google takes, a repeated headline, and a call to action that does not open with an action word.
+
+```bash
+python marketing-lab/scripts/copy_check.py
+```
+
+## The graphics
+
+`scripts/render_assets.py` draws the banner block as a Meta feed square (1080 by 1080), a story (1080 by 1920) and a web banner (1200 by 628) with Playwright and Chromium, into `docs/assets/`. Before it draws, it measures the palette the way WCAG 2.1 does and stops if the text on the background, the amber accent on the background or the button label on the button falls under 4.5.
+
+| Feed | Story | Banner |
+|---|---|---|
+| ![feed](assets/feed_1080x1080.png) | ![story](assets/story_1080x1920.png) | ![banner](assets/banner_1200x628.png) |
+
+## Tests
+
+`tests/test_marketing_lab.py` runs offline checks on the limits (both sides of each one), the price, percentage and code rules, the contrast formula and the markup, which must carry every banner line and escape markup in a line. `tests/mutation_check.py` breaks 19 rules in the two scripts one at a time and every break turns a test red.
+
+```bash
+python marketing-lab/tests/test_marketing_lab.py
+python marketing-lab/tests/mutation_check.py
+```
+
+## Limits
+
+The shop and its products are invented and the copy has never run as a live ad, so there is no click-through, conversion or return on spend. The channel limits are the ones the platforms publish today and change from time to time. The graphics are plain text on a colour block, not photography or a drawn brand mark.

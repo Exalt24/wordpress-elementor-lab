@@ -1,0 +1,8 @@
+{
+  "currency": "PHP",
+  "prices": {"Barako coffee 250 g": 420, "Calamansi honey": 380, "Tea sampler (Small)": 500, "Tea sampler (Large)": 900},
+  "flat_rate": 150,
+  "free_shipping_from": 1500,
+  "coupons": {"WELCOME10": 10},
+  "payments": ["cash on delivery", "bank transfer"]
+}
