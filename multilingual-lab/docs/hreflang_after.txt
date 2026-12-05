@@ -1,0 +1,8 @@
+== http://localhost:8093/
+10 of 10 checks pass
+== http://localhost:8093/pt/bem-vindo/
+10 of 10 checks pass
+== http://localhost:8093/about/
+10 of 10 checks pass
+== http://localhost:8093/pt/sobre/
+10 of 10 checks pass

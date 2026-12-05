@@ -1,0 +1,5 @@
+﻿"Address","Title 1","Occurrences","Language","HTML hreflang 1","HTML hreflang 1 URL","HTML hreflang 2","HTML hreflang 2 URL","HTML hreflang 3","HTML hreflang 3 URL","HTTP hreflang 1","HTTP hreflang 1 URL","Sitemap hreflang 1","Sitemap hreflang 1 URL","Indexability","Indexability Status"
+"http://localhost:8093/about/","About us – Multilingual Lab","3","en-US","en","http://localhost:8093/about/","pt","http://localhost:8093/pt/sobre/","x-default","http://localhost:8093/about/","","","","","Indexable",""
+"http://localhost:8093/","Multilingual Lab","3","en-US","en","http://localhost:8093/","pt","http://localhost:8093/pt/bem-vindo/","x-default","http://localhost:8093/","","","","","Indexable",""
+"http://localhost:8093/pt/sobre/","Sobre nós – Multilingual Lab","3","pt-PT","en","http://localhost:8093/about/","pt","http://localhost:8093/pt/sobre/","x-default","http://localhost:8093/about/","","","","","Indexable",""
+"http://localhost:8093/pt/bem-vindo/","Multilingual Lab","3","pt-PT","en","http://localhost:8093/","pt","http://localhost:8093/pt/bem-vindo/","x-default","http://localhost:8093/","","","","","Indexable",""

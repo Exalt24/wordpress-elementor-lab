@@ -1,0 +1,22 @@
+PASS  at least two alternates   2 language alternates found
+PASS  every code is a well formed language tag   all well formed
+PASS  no code declared twice   none repeated
+PASS  every alternate address is absolute   all absolute
+PASS  the page lists itself   en
+FAIL  an x-default alternate exists   missing
+PASS  html lang matches the self reference   html lang='en-US', self='en'
+PASS  canonical is the self reference address   canonical='http://localhost:8093/'
+PASS  every alternate answers 200   all 200
+PASS  every alternate links back   all return links present
+9 of 10 checks pass
+PASS  at least two alternates   2 language alternates found
+PASS  every code is a well formed language tag   all well formed
+PASS  no code declared twice   none repeated
+PASS  every alternate address is absolute   all absolute
+PASS  the page lists itself   pt
+FAIL  an x-default alternate exists   missing
+PASS  html lang matches the self reference   html lang='pt-PT', self='pt'
+PASS  canonical is the self reference address   canonical='http://localhost:8093/pt/sobre/'
+PASS  every alternate answers 200   all 200
+PASS  every alternate links back   all return links present
+9 of 10 checks pass

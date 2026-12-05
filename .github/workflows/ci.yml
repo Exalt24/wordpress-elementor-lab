@@ -83,3 +83,9 @@ jobs:
         run: python maintenance-lab/tests/mutation_check.py
       - name: Maintenance lab, PHP syntax
         run: find maintenance-lab/mu-plugins maintenance-lab/feed-src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Multilingual lab, hreflang audit tests
+        run: python multilingual-lab/tests/test_hreflang_audit.py
+      - name: Multilingual lab, deliberate breakage check on the audit
+        run: python multilingual-lab/tests/mutation_check.py
+      - name: Multilingual lab, PHP syntax
+        run: php -l multilingual-lab/mu-plugins/hreflang-xdefault.php
