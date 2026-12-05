@@ -1,0 +1,1 @@
+baseline: 1 administrators, 11 cron hooks, 0 must-use plugins, 0 PHP files in uploads

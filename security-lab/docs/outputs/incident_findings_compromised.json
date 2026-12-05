@@ -1,0 +1,72 @@
+[
+  {
+    "category": "core-modified",
+    "item": "wp-includes/functions.php",
+    "detail": "differs from the checksum WordPress.org publishes for this version"
+  },
+  {
+    "category": "core-extra",
+    "item": "wp-includes/wp-feed-cache.php",
+    "detail": "not part of the WordPress release"
+  },
+  {
+    "category": "plugin-modified",
+    "item": "wp-content/plugins/contact-form-7/includes/capabilities.php",
+    "detail": "differs from the published checksum for this plugin version"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-content/plugins/contact-form-7/includes/capabilities.php",
+    "detail": "line 31: eval(base64_decode( (eval-of-decoded-text)"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-content/mu-plugins/object-cache-helper.php",
+    "detail": "line 3: eval(get_option( (eval-of-stored-value)"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-content/uploads/2026/12/cache-helper.php",
+    "detail": "line 3: eval(base64_decode( (eval-of-decoded-text)"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-content/themes/twentytwentyfive/functions.php",
+    "detail": "line 162: eval(gzinflate( (eval-of-decoded-text)"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-includes/functions.php",
+    "detail": "line 9401: system($_GET (shell-command-from-request)"
+  },
+  {
+    "category": "backdoor-pattern",
+    "item": "wp-includes/wp-feed-cache.php",
+    "detail": "line 3: assert($_REQUEST (assert-of-request-data)"
+  },
+  {
+    "category": "php-in-uploads",
+    "item": "wp-content/uploads/2026/12/cache-helper.php",
+    "detail": "PHP does not belong in the uploads folder"
+  },
+  {
+    "category": "rogue-admin",
+    "item": "wp_support",
+    "detail": "administrator not in the baseline (registered 2026-12-05 23:49:02)"
+  },
+  {
+    "category": "rogue-cron",
+    "item": "lab_wp_cache_sync",
+    "detail": "scheduled task not in the baseline"
+  },
+  {
+    "category": "option-holds-code",
+    "item": "lab_cache_blob",
+    "detail": "the value holds decode-and-run code"
+  },
+  {
+    "category": "new-mu-plugin",
+    "item": "wp-content/mu-plugins/object-cache-helper.php",
+    "detail": "must-use plugin not in the baseline: it loads on every request and cannot be switched off in the admin"
+  }
+]

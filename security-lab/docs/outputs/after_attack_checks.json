@@ -1,0 +1,46 @@
+{
+  "SQLI": {
+    "vulnerable": false,
+    "evidence": "the id is read as a number: injected text returned no extra rows"
+  },
+  "XSS-REFLECTED": {
+    "vulnerable": false,
+    "evidence": "the term was not written back as code"
+  },
+  "XSS-STORED": {
+    "vulnerable": false,
+    "evidence": "the posted tag does not appear as markup"
+  },
+  "GUESTBOOK-CSRF": {
+    "vulnerable": false,
+    "evidence": "a post with no nonce was refused"
+  },
+  "OPTION-WRITE": {
+    "vulnerable": false,
+    "evidence": "the route answered HTTP 400 and saved nothing"
+  },
+  "REST-MEMBERS": {
+    "vulnerable": false,
+    "evidence": "HTTP 401 without user data"
+  },
+  "USER-ENUM-REST": {
+    "vulnerable": false,
+    "evidence": "HTTP 404 without a user list"
+  },
+  "USER-ENUM-AUTHOR": {
+    "vulnerable": false,
+    "evidence": "?author=1 gives HTTP 301 and no author address"
+  },
+  "XMLRPC": {
+    "vulnerable": false,
+    "evidence": "HTTP 403 and no method list"
+  },
+  "WEAK-PASSWORD": {
+    "vulnerable": false,
+    "evidence": "none of 15 common passwords worked for admin"
+  },
+  "NO-LOCKOUT": {
+    "vulnerable": false,
+    "evidence": "a lockout message appeared within 7 failed logins"
+  }
+}

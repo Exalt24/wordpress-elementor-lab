@@ -1,0 +1,46 @@
+{
+  "SQLI": {
+    "vulnerable": true,
+    "evidence": "AND 1=1 gave the same row as id=1 and AND 1=2 gave none"
+  },
+  "XSS-REFLECTED": {
+    "vulnerable": true,
+    "evidence": "the script tag came back unescaped in the page"
+  },
+  "XSS-STORED": {
+    "vulnerable": true,
+    "evidence": "the posted tag is on the guestbook page for every visitor"
+  },
+  "GUESTBOOK-CSRF": {
+    "vulnerable": true,
+    "evidence": "a post with no nonce and no referrer was stored"
+  },
+  "OPTION-WRITE": {
+    "vulnerable": true,
+    "evidence": "an anonymous request saved the option lab_probe_marker"
+  },
+  "REST-MEMBERS": {
+    "vulnerable": true,
+    "evidence": "HTTP 200 with 3 users and their email addresses"
+  },
+  "USER-ENUM-REST": {
+    "vulnerable": true,
+    "evidence": "HTTP 200 listing admin"
+  },
+  "USER-ENUM-AUTHOR": {
+    "vulnerable": true,
+    "evidence": "?author=1 redirects to http://127.0.0.1:8097/author/admin/"
+  },
+  "XMLRPC": {
+    "vulnerable": true,
+    "evidence": "system.listMethods answered with the method list"
+  },
+  "WEAK-PASSWORD": {
+    "vulnerable": true,
+    "evidence": "logged in as admin with word 14 of 15 in the list"
+  },
+  "NO-LOCKOUT": {
+    "vulnerable": true,
+    "evidence": "7 failed logins in a row and none was blocked"
+  }
+}

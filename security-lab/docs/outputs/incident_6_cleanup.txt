@@ -1,0 +1,22 @@
+PLAN  restore the core files from the published release
+PLAN  reinstall plugin contact-form-7 at its published version
+PLAN  reinstall theme twentytwentyfive from wordpress.org
+PLAN  delete wp-content/mu-plugins/object-cache-helper.php
+PLAN  delete wp-content/uploads/2026/12/cache-helper.php
+PLAN  delete wp-includes/wp-feed-cache.php
+PLAN  delete the administrator wp_support
+PLAN  unschedule lab_wp_cache_sync
+PLAN  delete the option lab_cache_blob
+PLAN  rotate the login salts so every existing session ends
+PLAN  set a new random password for the administrator account
+STEP  restore the core files from the published release
+STEP  reinstall plugin contact-form-7 at its published version
+STEP  reinstall theme twentytwentyfive from wordpress.org
+STEP  delete wp-content/mu-plugins/object-cache-helper.php
+STEP  delete wp-content/uploads/2026/12/cache-helper.php
+STEP  delete wp-includes/wp-feed-cache.php
+STEP  delete the administrator wp_support
+STEP  unschedule lab_wp_cache_sync
+STEP  delete the option lab_cache_blob
+STEP  rotate the login salts so every existing session ends
+STEP  set a new random password for the administrator account

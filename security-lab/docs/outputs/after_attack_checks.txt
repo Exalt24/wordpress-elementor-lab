@@ -1,0 +1,12 @@
+SQLI              not found  High     SQL injection in the item route | the id is read as a number: injected text returned no extra rows
+XSS-REFLECTED     not found  Medium   Reflected cross site scripting in the search page | the term was not written back as code
+XSS-STORED        not found  High     Stored cross site scripting in the guestbook | the posted tag does not appear as markup
+GUESTBOOK-CSRF    not found  Medium   Guestbook accepts a post with no nonce | a post with no nonce was refused
+OPTION-WRITE      not found  Critical Anyone can change any site option through admin-ajax | the route answered HTTP 400 and saved nothing
+REST-MEMBERS      not found  Medium   Member list route answers without a login | HTTP 401 without user data
+USER-ENUM-REST    not found  Low      User names listed by the core REST route | HTTP 404 without a user list
+USER-ENUM-AUTHOR  not found  Low      User names found with ?author=1 | ?author=1 gives HTTP 301 and no author address
+XMLRPC            not found  Low      XML-RPC answers requests | HTTP 403 and no method list
+WEAK-PASSWORD     not found  Critical The administrator password is in a common password list | none of 15 common passwords worked for admin
+NO-LOCKOUT        not found  Medium   Repeated failed logins are never blocked | a lockout message appeared within 7 failed logins
+0 of 11 findings present

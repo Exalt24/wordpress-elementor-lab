@@ -1,0 +1,112 @@
+[
+  {
+    "id": "webshell-in-uploads",
+    "what": "a webshell in the uploads folder (eval of base64 text from a POST field)",
+    "expect": [
+      [
+        "php-in-uploads",
+        "uploads/2026/12/cache-helper.php"
+      ],
+      [
+        "backdoor-pattern",
+        "uploads/2026/12/cache-helper.php"
+      ]
+    ]
+  },
+  {
+    "id": "modified-core-file",
+    "what": "a shell command line appended to wp-includes/functions.php",
+    "expect": [
+      [
+        "core-modified",
+        "wp-includes/functions.php"
+      ],
+      [
+        "backdoor-pattern",
+        "wp-includes/functions.php"
+      ]
+    ]
+  },
+  {
+    "id": "extra-core-file",
+    "what": "a file that is not in WordPress, placed next to the core files",
+    "expect": [
+      [
+        "core-extra",
+        "wp-includes/wp-feed-cache.php"
+      ],
+      [
+        "backdoor-pattern",
+        "wp-includes/wp-feed-cache.php"
+      ]
+    ]
+  },
+  {
+    "id": "modified-plugin-file",
+    "what": "a decode and run line appended to a file of the real contact-form-7 plugin",
+    "expect": [
+      [
+        "plugin-modified",
+        "contact-form-7/includes/capabilities.php"
+      ],
+      [
+        "backdoor-pattern",
+        "contact-form-7/includes/capabilities.php"
+      ]
+    ]
+  },
+  {
+    "id": "backdoor-in-theme",
+    "what": "a compressed, encoded payload appended to the active theme's functions.php",
+    "expect": [
+      [
+        "backdoor-pattern",
+        "themes/twentytwentyfive/functions.php"
+      ]
+    ]
+  },
+  {
+    "id": "must-use-loader",
+    "what": "a must-use plugin that evaluates code stored in an option",
+    "expect": [
+      [
+        "new-mu-plugin",
+        "object-cache-helper.php"
+      ],
+      [
+        "backdoor-pattern",
+        "mu-plugins/object-cache-helper.php"
+      ]
+    ]
+  },
+  {
+    "id": "code-in-option",
+    "what": "the option lab_cache_blob that the loader would evaluate",
+    "expect": [
+      [
+        "option-holds-code",
+        "lab_cache_blob"
+      ]
+    ]
+  },
+  {
+    "id": "rogue-administrator",
+    "what": "an administrator named wp_support",
+    "expect": [
+      [
+        "rogue-admin",
+        "wp_support"
+      ]
+    ]
+  },
+  {
+    "id": "rogue-scheduled-task",
+    "what": "an hourly scheduled task named lab_wp_cache_sync",
+    "expect": [
+      [
+        "rogue-cron",
+        "lab_wp_cache_sync"
+      ]
+    ]
+  }
+]

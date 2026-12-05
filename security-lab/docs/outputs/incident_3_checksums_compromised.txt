@@ -1,0 +1,13 @@
+wp core verify-checksums:
+Warning: File doesn't verify against checksum: wp-includes/functions.php
+Warning: File should not exist: wp-includes/wp-feed-cache.php
+Warning: File should not exist: wp-config-docker.php
+Error: WordPress installation doesn't verify against checksums.
+
+wp plugin verify-checksums --all:
+plugin_name	file	message
+contact-form-7	includes/capabilities.php	Checksum does not match
+Warning: Couldn't fetch response from https://downloads.wordpress.org/plugin-checksums/lab-demo/1.0.1.json (HTTP code 404).
+Warning: Could not retrieve the checksums for version 1.0.1 of plugin lab-demo, skipping.
+Warning: Could not retrieve the version for must-use plugin object-cache-helper, skipping.
+Error: Only verified 2 of 5 plugins (1 failed, 2 skipped).

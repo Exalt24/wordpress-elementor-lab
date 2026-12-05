@@ -1,0 +1,78 @@
+name: security-lab
+# One WordPress we own for the security lab, published on loopback only (127.0.0.1:8097) and reachable by the tool containers (WPScan, Kali, ZAP)
+# under the name "wordpress" on this stack's own network. LAB_PLUGIN picks the folder mounted as the lab-demo plugin: plugin-vulnerable (the
+# default, five planted flaws) or plugin-fixed (the same plugin repaired).
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_ROOT_PASSWORD: root-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8097:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: |
+        $$lab_host = isset($$_SERVER['HTTP_HOST']) ? $$_SERVER['HTTP_HOST'] : 'localhost:8097';
+        define('WP_HOME', 'http://' . $$lab_host);
+        define('WP_SITEURL', 'http://' . $$lab_host);
+        define('DISALLOW_FILE_EDIT', false);
+    volumes:
+      - wpdata:/var/www/html
+      - ${LAB_PLUGIN:-./plugin-vulnerable}/lab-demo:/var/www/html/wp-content/plugins/lab-demo:ro
+
+  cli:
+    image: wordpress:cli
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wpdata:/var/www/html
+      - ${LAB_PLUGIN:-./plugin-vulnerable}/lab-demo:/var/www/html/wp-content/plugins/lab-demo:ro
+    profiles: ["tools"]
+
+  wpscan:
+    image: wpscanteam/wpscan:latest
+    entrypoint: ["wpscan"]
+    profiles: ["tools"]
+
+  kali:
+    build: ./kali
+    image: security-lab-kali:local
+    entrypoint: ["sleep", "infinity"]
+    profiles: ["tools"]
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    user: root
+    working_dir: /zap/wrk
+    volumes:
+      - ./zap-out:/zap/wrk
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  wpdata:

@@ -8,13 +8,15 @@ Landing page built in the real Elementor editor on local WordPress, audited with
 
 The audit found three things missing. A small must-use plugin fixes them, and a re-run passes. Everything runs locally in Docker. The page is a demo for an Amazon seller-audit service concept and says so in its footer.
 
-The same audit then ran on a stock OpenCart 4 store (PHP) with a small sample catalogue. A fresh OpenCart scores 8, 10 and 10 of 15 on its home, category and product pages, and an extension plus a few settings take all three to 15 of 15. See [What the OpenCart store shows](#what-the-opencart-store-shows).
+The same audit then ran on a stock OpenCart 4 store (PHP) with a small sample catalogue. A fresh OpenCart scores 8, 10 and 10 of 15 on its home, category and product pages, and an extension plus a few settings take all three to 15 of 15. See [What the OpenCart store shows](docs/other-lab-results.md#what-the-opencart-store-shows).
 
 A custom HubSpot CMS theme in [`hubspot-lab/`](hubspot-lab/README.md) is live as three published pages, built from 8 HubL modules and checked by 15 of 15 on the same SEO audit.
 
 A WooCommerce shop in [`bullion-shop/`](bullion-shop/docs/bullion-shop.md) prices twelve invented gold and silver products live from a stand-in metals feed. One saved price reading instead of a feed call per product cut the shop page's server response from 1969 ms to 233 ms.
 
 A WooCommerce shop in [`checkout-lab/`](checkout-lab/docs/checkout-lab.md) with a variable and a grouped product, flat rate and free shipping rules, a coupon and cash on delivery and bank transfer payments has seven orders placed through the Store API, each total checked against a rule table; a free shipping line set one step wrong turns one of eight checks red.
+
+A WordPress site I own in [`security-lab/`](security-lab/docs/security-lab.md), on loopback only, was scanned before and after a fix. WPScan, sqlmap, nikto, wapiti and OWASP ZAP found the planted SQL injection, two cross site scripting flaws, an open XML-RPC and a password in a common list; 11 of 11 hand written probes passed before the fix and none did after. A second run planted nine signs of a compromise, found 9 of 9 and cleaned the site until WordPress core and plugin checksums verified again. The write-up is [security-assessment.md](security-lab/docs/security-assessment.md). Burp Suite was not run, and the flaws are ones I wrote.
 
 A two language WordPress site in [`multilingual-lab/`](multilingual-lab/docs/multilingual-lab.md) (Polylang, English and Portuguese) is checked by an hreflang audit script. The audit found that Polylang adds no `x-default` alternate on inner pages, a small must-use plugin fixes it, and the Screaming Frog Hreflang report went from four pages missing `x-default` to none.
 
@@ -40,6 +42,7 @@ A two language WordPress site in [`multilingual-lab/`](multilingual-lab/docs/mul
 | `marketing-lab/` | Ad copy, email subject lines and banner text for the checkout lab's shop, a script that checks them against channel limits and the shop's prices, and three social media graphics drawn from the same words after a palette contrast check; 19 deliberate breaks, all caught: [marketing-lab/docs/marketing-lab.md](marketing-lab/docs/marketing-lab.md) |
 | `hosting-lab/` | Two name servers for an invented domain and WordPress behind Caddy on HTTPS: a DNS rules check (SPF, DKIM, DMARC, MX, CNAME), an old against new name server comparison that names every record that differs, and a certificate and redirect check; 26 deliberate breaks, all caught: [hosting-lab/docs/hosting-lab.md](hosting-lab/docs/hosting-lab.md) |
 | `multilingual-lab/` | A two language WordPress site on the free Polylang plugin, `scripts/hreflang_audit.py` (10 checks including every alternate's return link), a must-use plugin that adds the missing `x-default`, 11 offline cases and 11 deliberate breaks, and Screaming Frog Hreflang exports before and after: [multilingual-lab/docs/multilingual-lab.md](multilingual-lab/docs/multilingual-lab.md) |
+| `security-lab/` | A penetration test, a fix and a compromise clean-up on a WordPress I own, loopback only: a small plugin with five planted flaws, an old Contact Form 7, WPScan, sqlmap, nikto and wapiti from Kali, OWASP ZAP and 11 hand written probes, then nine planted signs of a compromise found with core and plugin checksum checks and cleaned up; 110 deliberate breaks, all caught. Burp Suite was not run: [security-lab/docs/security-lab.md](security-lab/docs/security-lab.md) |
 | `genesis-lab/` | DEV and PROD WordPress, a safe sync, a case study plugin with a jQuery AJAX filter, two child themes, a PSD page: [genesis-lab/README.md](genesis-lab/README.md) |
 | `maintenance-lab/` | MainWP Dashboard and two managed WordPress sites in Docker: verified backups, updates through MainWP with a rollback, and a monitor with a log: [maintenance-lab/README.md](maintenance-lab/README.md) |
 | `docs/launched-site.md` | A public six page WordPress.com site on the free plan, built in the block editor from the keyword research content map: https://emergencycaretrainingguidesample.wordpress.com/ . Audited with the same 15 checks, then a design pass against three medical education sites with before and after screenshots, and `scripts/contrast_check.cjs` for computed contrast, tap size and overflow |
@@ -51,37 +54,9 @@ The first run on the freshly built page scored **12 of 15**. It was missing the 
 
 ![The page at 390 px wide, with the cards stacked](docs/page-phone.png)
 
-## What the OpenCart store shows
-
-OpenCart is a PHP storefront, so the fixes live in PHP and Twig, not in a plugin screen. `bash opencart/scripts/run_lab.sh` builds the stock store, audits three pages, applies the fix and audits them again. Both outputs are in `docs/opencart_before.txt` and `docs/opencart_after.txt`.
-
-| Page | Fresh OpenCart | After the fix |
-|---|---|---|
-| Home | 8 of 15: title is "Your Store", no meta description, no `h1`, no canonical, no Open Graph, no JSON-LD, and a slideshow link to a demo product that returns a 404 | 15 of 15 |
-| Category | 10 of 15: a 9 character title, no meta description, heading levels jump from `h1` to `h4`, no Open Graph, no JSON-LD | 15 of 15 |
-| Product | 10 of 15: a 17 character title, no meta description, headings jump from `h2` to `h5`, no Open Graph, no JSON-LD | 15 of 15 |
-
-What changed, and where (settings and data, crawl and index, structured data, headings and titles), and the bug the crawl found in the audit's own link check: [docs/opencart-fix.md](docs/opencart-fix.md).
-
-## What the bullion shop shows
-
-A shop that prices gold and silver from the spot price needs a current price on every page view, and the price must never be wrong. `bullion-shop/` builds that on WooCommerce against a stand-in feed with invented prices and measures the same shop before, with one saved price reading, and with the render blocking files trimmed.
-
-Six page loads made 72 feed calls before and 0 with the saved price. Time to first byte went from 1.92 s to 0.07 s and the mobile Lighthouse score from 89 to 98 with the lean assets. The tables, the 13 outside hardening probes (1 of 13 before, 13 of 13 after) and the 14 live checks on a dead or wild feed are in [bullion-shop/docs/bullion-shop.md](bullion-shop/docs/bullion-shop.md). Tests: 85 PHP checks, 32 Python checks and all the guards in `tests/mutation_check.py`. Run it with `bash bullion-shop/scripts/run_lab.sh` (Docker, Python 3, bash, curl; about 20 minutes); the admin password is made on your machine in `bullion-shop/build/admin_password.txt`.
-
-## What the maintenance lab shows
-
-`maintenance-lab/` runs three WordPress sites in Docker: a hub with the free MainWP Dashboard plugin and two sites with the free MainWP Child plugin. `scripts/maint.py update` checks a site, takes and verifies a backup, updates through MainWP, checks the site again and restores the backup if the front page fails. In the recorded run three updates went through, a planted bad release was rolled back, a planted rollback that restores nothing was reported as failed and a monitor logged a 500. 81 offline checks and 43 deliberate breaks each turn a test red. The backup is my own script, not UpdraftPlus or WPvivid: [maintenance-lab/README.md](maintenance-lab/README.md).
-
-## What the manifest builder shows
-
-`elementor/seller-audit.layout.json` describes the landing page in 5 sections and 28 elements with design token names only. `python scripts/elementor_draft.py push elementor/seller-audit.layout.json` builds it, saves a draft and reads it back in the editor: the editor held all 28 elements with every sent setting, and `--promote` published it.
-
-Two broken trees were caught the same way. A widget type the editor does not have, and two elements sharing an id, were each dropped by the editor without a message (3 elements sent, 2 held), so the draft was deleted. A manifest with `#ff0000` instead of a colour name was refused before any request. The builder's output equals what Elementor 4.4.2 exported for the same page apart from the ids and the HTML the editor rewrites. Tests: 36 builder tests, 22 comparison checks, 46 PHP checks, 25 live checks and 46 more guards in `tests/mutation_check.py`. They found three defects, fixed and listed in [docs/elementor-manifest.md](docs/elementor-manifest.md) with the limits.
-
 ## More results
 
-The HubSpot lab's live pages and checks, the Moodle lab, the keyword and AI answer scripts and the launched WordPress.com site each have their results in [docs/other-lab-results.md](docs/other-lab-results.md).
+The OpenCart store, the bullion shop, the maintenance lab, the manifest builder, the HubSpot lab's live pages and checks, the Moodle lab, the keyword and AI answer scripts and the launched WordPress.com site each have their results in [docs/other-lab-results.md](docs/other-lab-results.md).
 
 ## Run it
 

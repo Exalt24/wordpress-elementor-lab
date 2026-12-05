@@ -1,0 +1,8 @@
+wp core verify-checksums:
+Success: WordPress installation verifies against checksums.
+Warning: File should not exist: wp-config-docker.php
+
+wp plugin verify-checksums --all:
+Success: Verified 3 of 4 plugins (1 skipped).
+Warning: Couldn't fetch response from https://downloads.wordpress.org/plugin-checksums/lab-demo/1.0.1.json (HTTP code 404).
+Warning: Could not retrieve the checksums for version 1.0.1 of plugin lab-demo, skipping.

@@ -1,0 +1,12 @@
+SQLI              VULNERABLE High     SQL injection in the item route | AND 1=1 gave the same row as id=1 and AND 1=2 gave none
+XSS-REFLECTED     VULNERABLE Medium   Reflected cross site scripting in the search page | the script tag came back unescaped in the page
+XSS-STORED        VULNERABLE High     Stored cross site scripting in the guestbook | the posted tag is on the guestbook page for every visitor
+GUESTBOOK-CSRF    VULNERABLE Medium   Guestbook accepts a post with no nonce | a post with no nonce and no referrer was stored
+OPTION-WRITE      VULNERABLE Critical Anyone can change any site option through admin-ajax | an anonymous request saved the option lab_probe_marker
+REST-MEMBERS      VULNERABLE Medium   Member list route answers without a login | HTTP 200 with 3 users and their email addresses
+USER-ENUM-REST    VULNERABLE Low      User names listed by the core REST route | HTTP 200 listing admin
+USER-ENUM-AUTHOR  VULNERABLE Low      User names found with ?author=1 | ?author=1 redirects to http://127.0.0.1:8097/author/admin/
+XMLRPC            VULNERABLE Low      XML-RPC answers requests | system.listMethods answered with the method list
+WEAK-PASSWORD     VULNERABLE Critical The administrator password is in a common password list | logged in as admin with word 14 of 15 in the list
+NO-LOCKOUT        VULNERABLE Medium   Repeated failed logins are never blocked | 7 failed logins in a row and none was blocked
+11 of 11 findings present

@@ -19,3 +19,31 @@ A six page site on a free WordPress.com subdomain, built from the keyword resear
 ## The HubSpot lab
 
 `hubspot-lab/` is a custom HubSpot CMS theme for an invented physiotherapy clinic, written in HubL and uploaded with `hs cms upload` to a developer test account, where it runs as three published pages: [landing page](https://248176622.hs-sites-na2.com/book), [home](https://248176622.hs-sites-na2.com/) and [services](https://248176622.hs-sites-na2.com/services). The HubSpot form on the landing page created a contact in the portal; two submissions from headless Chromium did not, and the README says so. Four uploads or renders failed in ways the files did not show, and each is now a check in `hubspot-lab/tests/test_theme.py`. The full table of templates and modules, the numbers and the limits are in [hubspot-lab/README.md](hubspot-lab/README.md).
+
+## What the OpenCart store shows
+
+OpenCart is a PHP storefront, so the fixes live in PHP and Twig, not in a plugin screen. `bash opencart/scripts/run_lab.sh` builds the stock store, audits three pages, applies the fix and audits them again. Both outputs are in `docs/opencart_before.txt` and `docs/opencart_after.txt`.
+
+| Page | Fresh OpenCart | After the fix |
+|---|---|---|
+| Home | 8 of 15: title is "Your Store", no meta description, no `h1`, no canonical, no Open Graph, no JSON-LD, and a slideshow link to a demo product that returns a 404 | 15 of 15 |
+| Category | 10 of 15: a 9 character title, no meta description, heading levels jump from `h1` to `h4`, no Open Graph, no JSON-LD | 15 of 15 |
+| Product | 10 of 15: a 17 character title, no meta description, headings jump from `h2` to `h5`, no Open Graph, no JSON-LD | 15 of 15 |
+
+What changed, and where (settings and data, crawl and index, structured data, headings and titles), and the bug the crawl found in the audit's own link check: [docs/opencart-fix.md](opencart-fix.md).
+
+## What the bullion shop shows
+
+A shop that prices gold and silver from the spot price needs a current price on every page view, and the price must never be wrong. `bullion-shop/` builds that on WooCommerce against a stand-in feed with invented prices and measures the same shop before, with one saved price reading, and with the render blocking files trimmed.
+
+Six page loads made 72 feed calls before and 0 with the saved price. Time to first byte went from 1.92 s to 0.07 s and the mobile Lighthouse score from 89 to 98 with the lean assets. The tables, the 13 outside hardening probes (1 of 13 before, 13 of 13 after) and the 14 live checks on a dead or wild feed are in [bullion-shop/docs/bullion-shop.md](../bullion-shop/docs/bullion-shop.md). Tests: 85 PHP checks, 32 Python checks and all the guards in `tests/mutation_check.py`. Run it with `bash bullion-shop/scripts/run_lab.sh` (Docker, Python 3, bash, curl; about 20 minutes); the admin password is made on your machine in `bullion-shop/build/admin_password.txt`.
+
+## What the maintenance lab shows
+
+`maintenance-lab/` runs three WordPress sites in Docker: a hub with the free MainWP Dashboard plugin and two sites with the free MainWP Child plugin. `scripts/maint.py update` checks a site, takes and verifies a backup, updates through MainWP, checks the site again and restores the backup if the front page fails. In the recorded run three updates went through, a planted bad release was rolled back, a planted rollback that restores nothing was reported as failed and a monitor logged a 500. 81 offline checks and 43 deliberate breaks each turn a test red. The backup is my own script, not UpdraftPlus or WPvivid: [maintenance-lab/README.md](../maintenance-lab/README.md).
+
+## What the manifest builder shows
+
+`elementor/seller-audit.layout.json` describes the landing page in 5 sections and 28 elements with design token names only. `python scripts/elementor_draft.py push elementor/seller-audit.layout.json` builds it, saves a draft and reads it back in the editor: the editor held all 28 elements with every sent setting, and `--promote` published it.
+
+Two broken trees were caught the same way. A widget type the editor does not have, and two elements sharing an id, were each dropped by the editor without a message (3 elements sent, 2 held), so the draft was deleted. A manifest with `#ff0000` instead of a colour name was refused before any request. The builder's output equals what Elementor 4.4.2 exported for the same page apart from the ids and the HTML the editor rewrites. Tests: 36 builder tests, 22 comparison checks, 46 PHP checks, 25 live checks and 46 more guards in `tests/mutation_check.py`. They found three defects, fixed and listed in [docs/elementor-manifest.md](elementor-manifest.md) with the limits.

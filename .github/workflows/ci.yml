@@ -103,3 +103,15 @@ jobs:
         run: python hosting-lab/tests/test_hosting_lab.py
       - name: Hosting lab, deliberate breakage check
         run: python hosting-lab/tests/mutation_check.py
+      - name: Security lab, offline tests (attack probes, scan summaries, investigation, cleanup plan)
+        run: python security-lab/tests/test_security_lab.py
+      - name: Security lab, plugin tests (the repaired plugin must resist, the vulnerable one must not)
+        run: |
+          php -l security-lab/plugin-fixed/lab-demo/lab-demo.php
+          php -l security-lab/plugin-vulnerable/lab-demo/lab-demo.php
+          php security-lab/tests/test_plugin.php security-lab/plugin-fixed/lab-demo/lab-demo.php fixed
+          php security-lab/tests/test_plugin.php security-lab/plugin-vulnerable/lab-demo/lab-demo.php vulnerable
+      - name: Security lab, deliberate breakage check
+        run: python security-lab/tests/mutation_check.py
+      - name: Security lab, shell script syntax
+        run: for f in security-lab/scripts/*.sh; do bash -n "$f"; done

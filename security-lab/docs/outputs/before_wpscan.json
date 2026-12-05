@@ -1,0 +1,544 @@
+{
+  "start_time": 1796512981,
+  "start_memory": 54140928,
+  "command_line": "wpscan --url http://wordpress/ --enumerate p,t,u,cb,dbe --plugins-detection mixed --random-user-agent --format json --no-banner",
+  "hostname": "ef3880421f08",
+  "target_url": "http://wordpress/",
+  "target_ip": "172.19.0.3",
+  "effective_url": "http://wordpress/",
+  "interesting_findings": [
+    {
+      "url": "http://wordpress/",
+      "to_s": "Headers",
+      "type": "headers",
+      "found_by": "Headers (Passive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+        "Server: Apache/2.4.71 (Debian)",
+        "X-Powered-By: PHP/8.3.37"
+      ]
+    },
+    {
+      "url": "http://wordpress/robots.txt",
+      "to_s": "robots.txt found: http://wordpress/robots.txt",
+      "type": "robots_txt",
+      "found_by": "Robots Txt (Aggressive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+        "/wp-admin/",
+        "/wp-admin/admin-ajax.php"
+      ]
+    },
+    {
+      "url": "http://wordpress/xmlrpc.php",
+      "to_s": "XML-RPC seems to be enabled: http://wordpress/xmlrpc.php",
+      "type": "xmlrpc",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+        "url": [
+          "http://codex.wordpress.org/XML-RPC_Pingback_API"
+        ],
+        "metasploit": [
+          "auxiliary/scanner/http/wordpress_ghost_scanner",
+          "auxiliary/dos/http/wordpress_xmlrpc_dos",
+          "auxiliary/scanner/http/wordpress_xmlrpc_login",
+          "auxiliary/scanner/http/wordpress_pingback_access"
+        ]
+      },
+      "interesting_entries": [
+
+      ]
+    },
+    {
+      "url": "http://wordpress/readme.html",
+      "to_s": "WordPress readme found: http://wordpress/readme.html",
+      "type": "readme",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+
+      ]
+    },
+    {
+      "url": "http://wordpress/wp-cron.php",
+      "to_s": "The external WP-Cron seems to be enabled: http://wordpress/wp-cron.php",
+      "type": "wp_cron",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 60,
+      "confirmed_by": {
+
+      },
+      "references": {
+        "url": [
+          "https://www.iplocation.net/defend-wordpress-from-ddos",
+          "https://github.com/wpscanteam/wpscan/issues/1299"
+        ]
+      },
+      "interesting_entries": [
+
+      ]
+    }
+  ],
+  "version": {
+    "number": "7.1.5",
+    "release_date": "2026-11-18",
+    "status": "latest",
+    "found_by": "Rss Generator (Passive Detection)",
+    "confidence": 100,
+    "interesting_entries": [
+      "http://wordpress/feed/, <generator>https://wordpress.org/?v=7.1.5</generator>"
+    ],
+    "confirmed_by": {
+      "Rss Generator (Passive Detection)": {
+        "confidence": 80,
+        "interesting_entries": [
+          "http://wordpress/comments/feed/, <generator>https://wordpress.org/?v=7.1.5</generator>"
+        ]
+      }
+    },
+    "vulnerabilities": [
+
+    ]
+  },
+  "main_theme": {
+    "slug": "twentytwentyfive",
+    "location": "http://wordpress/wp-content/themes/twentytwentyfive/",
+    "latest_version": "1.5",
+    "last_updated": "2026-05-20T00:00:00Z",
+    "last_updated_relative": "6 months ago",
+    "last_updated_source": "WordPress.org",
+    "active_installs": 1000000,
+    "outdated": false,
+    "readme_url": "http://wordpress/wp-content/themes/twentytwentyfive/readme.txt",
+    "directory_listing": false,
+    "error_log_url": null,
+    "style_url": "http://wordpress/wp-content/themes/twentytwentyfive/style.css",
+    "style_name": "Twenty Twenty-Five",
+    "style_uri": "https://wordpress.org/themes/twentytwentyfive/",
+    "description": "Twenty Twenty-Five emphasizes simplicity and adaptability. It offers flexible design options, supported by a variety of patterns for different page types, such as services and landing pages, making it ideal for building personal blogs, professional portfolios, online magazines, or business websites. Its templates cater to various blog styles, from text-focused to image-heavy layouts. Additionally, it supports international typography and diverse color palettes, ensuring accessibility and customization for users worldwide.",
+    "author": "the WordPress team",
+    "author_uri": "https://wordpress.org",
+    "template": null,
+    "license": "GNU General Public License v2 or later",
+    "license_uri": "http://www.gnu.org/licenses/gpl-2.0.html",
+    "tags": "one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news",
+    "text_domain": "twentytwentyfive",
+    "found_by": "Urls In Homepage (Passive Detection)",
+    "confidence": 10,
+    "interesting_entries": [
+
+    ],
+    "confirmed_by": {
+      "Urls In 404 Page (Passive Detection)": {
+        "confidence": 6,
+        "interesting_entries": [
+
+        ]
+      }
+    },
+    "vulnerabilities": [
+
+    ],
+    "version": {
+      "number": "1.5",
+      "confidence": 80,
+      "found_by": "Style (Passive Detection)",
+      "interesting_entries": [
+        "http://wordpress/wp-content/themes/twentytwentyfive/style.css, Match: 'Version: 1.5'"
+      ],
+      "confirmed_by": {
+
+      }
+    },
+    "parents": [
+
+    ]
+  },
+  "plugins": {
+    "*": {
+      "slug": "*",
+      "location": "http://wordpress/wp-content/plugins/*/",
+      "latest_version": null,
+      "last_updated": null,
+      "last_updated_relative": null,
+      "last_updated_source": null,
+      "active_installs": null,
+      "outdated": false,
+      "readme_url": false,
+      "directory_listing": false,
+      "error_log_url": null,
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": null
+    },
+    "akismet": {
+      "slug": "akismet",
+      "location": "http://wordpress/wp-content/plugins/akismet/",
+      "latest_version": "5.7.2",
+      "last_updated": "2026-08-18T23:42:00Z",
+      "last_updated_relative": "3 months ago",
+      "last_updated_source": "WordPress.org",
+      "active_installs": 5000000,
+      "outdated": false,
+      "readme_url": false,
+      "directory_listing": false,
+      "error_log_url": null,
+      "found_by": "Known Locations (Aggressive Detection)",
+      "confidence": 80,
+      "interesting_entries": [
+        "http://wordpress/wp-content/plugins/akismet/, status: 403"
+      ],
+      "confirmed_by": {
+
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": null
+    },
+    "contact-form-7": {
+      "slug": "contact-form-7",
+      "location": "http://wordpress/wp-content/plugins/contact-form-7/",
+      "latest_version": "6.2.5",
+      "last_updated": "2026-11-23T02:28:00Z",
+      "last_updated_relative": "12 days ago",
+      "last_updated_source": "WordPress.org",
+      "active_installs": 10000000,
+      "outdated": true,
+      "readme_url": "http://wordpress/wp-content/plugins/contact-form-7/readme.txt",
+      "directory_listing": false,
+      "error_log_url": null,
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        },
+        "Known Locations (Aggressive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+            "http://wordpress/wp-content/plugins/contact-form-7/, status: 403"
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "5.8",
+        "confidence": 90,
+        "found_by": "Query Parameter (Passive Detection)",
+        "interesting_entries": [
+          "http://wordpress/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.8"
+        ],
+        "confirmed_by": {
+          "Readme - Stable Tag (Aggressive Detection)": {
+            "confidence": 80,
+            "interesting_entries": [
+              "http://wordpress/wp-content/plugins/contact-form-7/readme.txt"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "themes": {
+    "twentytwentyfive": {
+      "slug": "twentytwentyfive",
+      "location": "http://wordpress/wp-content/themes/twentytwentyfive/",
+      "latest_version": "1.5",
+      "last_updated": "2026-05-20T00:00:00Z",
+      "last_updated_relative": "6 months ago",
+      "last_updated_source": "WordPress.org",
+      "active_installs": 1000000,
+      "outdated": false,
+      "readme_url": "http://wordpress/wp-content/themes/twentytwentyfive/readme.txt",
+      "directory_listing": false,
+      "error_log_url": null,
+      "style_url": "http://wordpress/wp-content/themes/twentytwentyfive/style.css",
+      "style_name": "Twenty Twenty-Five",
+      "style_uri": "https://wordpress.org/themes/twentytwentyfive/",
+      "description": "Twenty Twenty-Five emphasizes simplicity and adaptability. It offers flexible design options, supported by a variety of patterns for different page types, such as services and landing pages, making it ideal for building personal blogs, professional portfolios, online magazines, or business websites. Its templates cater to various blog styles, from text-focused to image-heavy layouts. Additionally, it supports international typography and diverse color palettes, ensuring accessibility and customization for users worldwide.",
+      "author": "the WordPress team",
+      "author_uri": "https://wordpress.org",
+      "template": null,
+      "license": "GNU General Public License v2 or later",
+      "license_uri": "http://www.gnu.org/licenses/gpl-2.0.html",
+      "tags": "one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news",
+      "text_domain": "twentytwentyfive",
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        },
+        "Known Locations (Aggressive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+            "http://wordpress/wp-content/themes/twentytwentyfive/, status: 403"
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "1.5",
+        "confidence": 80,
+        "found_by": "Style (Passive Detection)",
+        "interesting_entries": [
+          "http://wordpress/wp-content/themes/twentytwentyfive/style.css, Match: 'Version: 1.5'"
+        ],
+        "confirmed_by": {
+
+        }
+      },
+      "parents": [
+
+      ]
+    },
+    "twentytwentyfour": {
+      "slug": "twentytwentyfour",
+      "location": "http://wordpress/wp-content/themes/twentytwentyfour/",
+      "latest_version": "1.5",
+      "last_updated": "2026-08-19T00:00:00Z",
+      "last_updated_relative": "3 months ago",
+      "last_updated_source": "WordPress.org",
+      "active_installs": 500000,
+      "outdated": false,
+      "readme_url": "http://wordpress/wp-content/themes/twentytwentyfour/readme.txt",
+      "directory_listing": false,
+      "error_log_url": null,
+      "style_url": "http://wordpress/wp-content/themes/twentytwentyfour/style.css",
+      "style_name": "Twenty Twenty-Four",
+      "style_uri": "https://wordpress.org/themes/twentytwentyfour/",
+      "description": "Twenty Twenty-Four is designed to be flexible, versatile and applicable to any website. Its collection of templates and patterns tailor to different needs, such as presenting a business, blogging and writing or showcasing work. A multitude of possibilities open up with just a few adjustments to color and typography. Twenty Twenty-Four comes with style variations and full page designs to help speed up the site building process, is fully compatible with the site editor, and takes advantage of new design tools introduced in WordPress 6.4.",
+      "author": "the WordPress team",
+      "author_uri": "https://wordpress.org",
+      "template": null,
+      "license": "GNU General Public License v2 or later",
+      "license_uri": "http://www.gnu.org/licenses/gpl-2.0.html",
+      "tags": "one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news",
+      "text_domain": "twentytwentyfour",
+      "found_by": "Known Locations (Aggressive Detection)",
+      "confidence": 80,
+      "interesting_entries": [
+        "http://wordpress/wp-content/themes/twentytwentyfour/, status: 403"
+      ],
+      "confirmed_by": {
+
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "1.6",
+        "confidence": 80,
+        "found_by": "Style (Passive Detection)",
+        "interesting_entries": [
+          "http://wordpress/wp-content/themes/twentytwentyfour/style.css, Match: 'Version: 1.6'"
+        ],
+        "confirmed_by": {
+
+        }
+      },
+      "parents": [
+
+      ]
+    },
+    "twentytwentythree": {
+      "slug": "twentytwentythree",
+      "location": "http://wordpress/wp-content/themes/twentytwentythree/",
+      "latest_version": "1.6",
+      "last_updated": "2026-08-19T00:00:00Z",
+      "last_updated_relative": "3 months ago",
+      "last_updated_source": "WordPress.org",
+      "active_installs": 200000,
+      "outdated": false,
+      "readme_url": "http://wordpress/wp-content/themes/twentytwentythree/readme.txt",
+      "directory_listing": false,
+      "error_log_url": null,
+      "style_url": "http://wordpress/wp-content/themes/twentytwentythree/style.css",
+      "style_name": "Twenty Twenty-Three",
+      "style_uri": "https://wordpress.org/themes/twentytwentythree",
+      "description": "Twenty Twenty-Three is designed to take advantage of the new design tools introduced in WordPress 6.1. With a clean, blank base as a starting point, this default theme includes ten diverse style variations created by members of the WordPress community. Whether you want to build a complex or incredibly simple website, you can do it quickly and intuitively through the bundled styles or dive into creation and full customization yourself.",
+      "author": "the WordPress team",
+      "author_uri": "https://wordpress.org",
+      "template": null,
+      "license": "GNU General Public License v2 or later",
+      "license_uri": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "tags": "one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news",
+      "text_domain": "twentytwentythree",
+      "found_by": "Known Locations (Aggressive Detection)",
+      "confidence": 80,
+      "interesting_entries": [
+        "http://wordpress/wp-content/themes/twentytwentythree/, status: 403"
+      ],
+      "confirmed_by": {
+
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "1.7",
+        "confidence": 80,
+        "found_by": "Style (Passive Detection)",
+        "interesting_entries": [
+          "http://wordpress/wp-content/themes/twentytwentythree/style.css, Match: 'Version: 1.7'"
+        ],
+        "confirmed_by": {
+
+        }
+      },
+      "parents": [
+
+      ]
+    }
+  },
+  "config_backups": {
+
+  },
+  "db_exports": {
+
+  },
+  "users": {
+    "admin": {
+      "id": null,
+      "found_by": "Rss Generator (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Wp Json Api (Aggressive Detection)": {
+          "confidence": 100,
+          "interesting_entries": [
+            "http://wordpress/wp-json/wp/v2/users/?per_page=100&page=1"
+          ]
+        },
+        "Rss Generator (Aggressive Detection)": {
+          "confidence": 50,
+          "interesting_entries": [
+
+          ]
+        },
+        "Author Sitemap (Aggressive Detection)": {
+          "confidence": 100,
+          "interesting_entries": [
+            "http://wordpress/wp-sitemap-users-1.xml"
+          ]
+        },
+        "Author Id Brute Forcing - Author Pattern (Aggressive Detection)": {
+          "confidence": 100,
+          "interesting_entries": [
+
+          ]
+        },
+        "Login Error Messages (Aggressive Detection)": {
+          "confidence": 100,
+          "interesting_entries": [
+
+          ]
+        }
+      }
+    },
+    "shop-manager": {
+      "id": 3,
+      "found_by": "Author Id Brute Forcing - Author Pattern (Aggressive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+
+      }
+    },
+    "maria-editor": {
+      "id": 2,
+      "found_by": "Author Id Brute Forcing - Author Pattern (Aggressive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+
+      }
+    }
+  },
+  "vuln_api": {
+    "error": "No WPScan API Token given, as a result vulnerability data has not been output.\nYou can get a free API token with 25 daily requests by registering at https://wpscan.com/register"
+  },
+  "stop_time": 1796512995,
+  "elapsed": 13,
+  "requests_done": 2190,
+  "cached_requests": 30,
+  "response_status_codes": {
+    "404": 2131,
+    "200": 43,
+    "403": 13,
+    "302": 1,
+    "500": 1
+  },
+  "response_status_codes_warning": true,
+  "response_status_codes_warnings": [
+    "Too many client errors (4xx). This could indicate access restrictions, authentication issues, or WAF blocking"
+  ],
+  "truncated_responses": [
+
+  ],
+  "data_sent": 712672,
+  "data_sent_humanised": "695.969 KB",
+  "data_received": 1541118,
+  "data_received_humanised": "1.47 MB",
+  "used_memory": 377352192,
+  "used_memory_humanised": "359.871 MB"
+}

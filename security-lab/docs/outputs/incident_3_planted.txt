@@ -1,0 +1,10 @@
+PLANTED  webshell-in-uploads    a webshell in the uploads folder (eval of base64 text from a POST field)
+PLANTED  modified-core-file     a shell command line appended to wp-includes/functions.php
+PLANTED  extra-core-file        a file that is not in WordPress, placed next to the core files
+PLANTED  modified-plugin-file   a decode and run line appended to a file of the real contact-form-7 plugin
+PLANTED  backdoor-in-theme      a compressed, encoded payload appended to the active theme's functions.php
+PLANTED  must-use-loader        a must-use plugin that evaluates code stored in an option
+PLANTED  code-in-option         the option lab_cache_blob that the loader would evaluate
+PLANTED  rogue-administrator    an administrator named wp_support
+PLANTED  rogue-scheduled-task   an hourly scheduled task named lab_wp_cache_sync
+9 items planted, manifest in out/planted.json

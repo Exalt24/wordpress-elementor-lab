@@ -1,0 +1,2439 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Sat, 5 Dec 2026 23:27:53",
+	"created": "2026-12-05T23:27:53.163486862Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "1"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "43"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "57"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "13"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://wordpress",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "28"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.application/rss+xml",
+			"description": "Percentage of endpoints with content type application/rss+xml",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.application/xml",
+			"description": "Percentage of endpoints with content type application/xml",
+			"statistic": "6"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.image/svg+xml",
+			"description": "Percentage of endpoints with content type image/svg+xml",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.image/webp",
+			"description": "Percentage of endpoints with content type image/webp",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "10"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "37"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.text/javascript",
+			"description": "Percentage of endpoints with content type text/javascript",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.ctype.text/xml",
+			"description": "Percentage of endpoints with content type text/xml",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "96"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://wordpress",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "103"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://wordpress",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://wordpress",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "1"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "https://wordpress",
+			"@host": "wordpress",
+			"@port": "443",
+			"@ssl": "true",
+			"alerts": [ 
+			]
+		},
+		{
+			"@name": "http://wordpress",
+			"@host": "wordpress",
+			"@port": "80",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "40040",
+					"alertRef": "40040-3",
+					"alert": "CORS Misconfiguration",
+					"name": "CORS Misconfiguration",
+					"riskcode": "3",
+					"confidence": "3",
+					"riskdesc": "High (High)",
+					"desc": "<p>This CORS misconfiguration could allow an attacker to perform AJAX queries to the vulnerable website from a malicious page loaded by the victim's user agent.</p><p>In order to perform authenticated AJAX queries, the server must specify the header \"Access-Control-Allow-Credentials: true\" and the \"Access-Control-Allow-Origin\" header must be set to null or the malicious page's domain. Even if this misconfiguration doesn't allow authenticated AJAX requests, unauthenticated sensitive content can still be accessed (e.g intranet websites).</p><p>A malicious page can belong to a malicious website but also a trusted website with flaws (e.g XSS, support of HTTP without TLS allowing code injection through MITM, etc).</p>",
+					"instances":[ 
+						{
+							"id": "970",
+							"uri": "http://wordpress/wp-json",
+							"nodeName": "http:\/\/wordpress\/wp-json",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://kotwIakD.com",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "968",
+							"uri": "http://wordpress/wp-json/",
+							"nodeName": "http:\/\/wordpress\/wp-json\/",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://kotwIakD.com",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "971",
+							"uri": "http://wordpress/wp-json/oembed",
+							"nodeName": "http:\/\/wordpress\/wp-json\/oembed",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://kotwIakD.com",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "972",
+							"uri": "http://wordpress/wp-json/oembed/1.0",
+							"nodeName": "http:\/\/wordpress\/wp-json\/oembed\/1.0",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://kotwIakD.com",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "973",
+							"uri": "http://wordpress/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwordpress%2Fsample-page%2F",
+							"nodeName": "http:\/\/wordpress\/wp-json\/oembed\/1.0\/embed (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://kotwIakD.com",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>If a web resource contains sensitive information, the origin should be properly specified in the Access-Control-Allow-Origin header. Only trusted websites needing this resource should be specified in this header, with the most secured protocol supported.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS</p><p>https://portswigger.net/web-security/cors</p>",
+					"cweid": "942",
+					"wascid": "14",
+					"sourceid": "30558"
+				},
+				{
+					"pluginid": "40014",
+					"alertRef": "40014-1",
+					"alert": "Cross Site Scripting (Persistent)",
+					"name": "Cross Site Scripting (Persistent)",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user's browser instance. A browser instance can be a standard web browser client, or a browser object embedded in a software product such as the browser within WinAmp, an RSS reader, or an email client. The code itself is usually written in HTML/JavaScript, but may also extend to VBScript, ActiveX, Java, Flash, or any other browser-supported technology.</p><p>When an attacker gets a user's browser to execute his/her code, the code will run within the security context (or zone) of the hosting web site. With this level of privilege, the code has the ability to read, modify and transmit any sensitive data accessible by the browser. A Cross-site Scripted user could have his/her account hijacked (cookie theft), their browser redirected to another location, or possibly shown fraudulent content delivered by the web site they are visiting. Cross-site Scripting attacks essentially compromise the trust relationship between a user and the web site. Applications utilizing browser object instances which load content from the file system may execute code under the local machine zone allowing for system compromise.</p><p></p><p>There are three types of Cross-site Scripting attacks: non-persistent, persistent and DOM-based.</p><p>Non-persistent attacks and DOM-based attacks require a user to either visit a specially crafted link laced with malicious code, or visit a malicious web page containing a web form, which when posted to the vulnerable site, will mount the attack. Using a malicious form will oftentimes take place when the vulnerable resource only accepts HTTP POST requests. In such a case, the form can be submitted automatically, without the victim's knowledge (e.g. by using JavaScript). Upon clicking on the malicious link or submitting the malicious form, the XSS payload will get echoed back and will get interpreted by the user's browser and execute. Another technique to send almost arbitrary requests (GET and POST) is by using an embedded client, such as Adobe Flash.</p><p>Persistent attacks occur when the malicious code is submitted to a web site where it's stored for a period of time. Examples of an attacker's favorite targets often include message board posts, web mail messages, and web chat software. The unsuspecting user is not required to interact with any additional site/link (e.g. an attacker site or a malicious link sent via email), just simply view the web page containing the code.</p>",
+					"instances":[ 
+						{
+							"id": "184",
+							"uri": "http://wordpress/wp-json/wp/v2/pages/6",
+							"nodeName": "http:\/\/wordpress\/wp-json\/wp\/v2\/pages\/6",
+							"method": "GET",
+							"param": "author",
+							"attack": "<img src=x onerror=alert(1);>",
+							"evidence": "<img src=x onerror=alert(1);>",
+							"otherinfo": ""
+						},
+						{
+							"id": "185",
+							"uri": "http://wordpress/wp-json/wp/v2/pages/6",
+							"nodeName": "http:\/\/wordpress\/wp-json\/wp\/v2\/pages\/6",
+							"method": "GET",
+							"param": "body",
+							"attack": "<img src=x onerror=alert(1);>",
+							"evidence": "<img src=x onerror=alert(1);>",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>Examples of libraries and frameworks that make it easier to generate properly encoded output include Microsoft's Anti-XSS library, the OWASP ESAPI Encoding module, and Apache Wicket.</p><p></p><p>Phases: Implementation; Architecture and Design</p><p>Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies.</p><p>For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters.</p><p>Consult the XSS Prevention Cheat Sheet for more details on the types of encoding and escaping that are needed.</p><p></p><p>Phase: Architecture and Design</p><p>For any security checks that are performed on the client side, ensure that these checks are duplicated on the server side, in order to avoid CWE-602. Attackers can bypass the client-side checks by modifying values after the checks have been performed, or by changing the client to remove the client-side checks entirely. Then, these modified values would be submitted to the server.</p><p></p><p>If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.</p><p></p><p>Phase: Implementation</p><p>For every web page that is generated, use and specify a character encoding such as ISO-8859-1 or UTF-8. When an encoding is not specified, the web browser may choose a different encoding by guessing which encoding is actually being used by the web page. This can cause the web browser to treat certain sequences as special, opening up the client to subtle XSS attacks. See CWE-116 for more mitigations related to encoding/escaping.</p><p></p><p>To help mitigate XSS attacks against the user's session cookie, set the session cookie to be HttpOnly. In browsers that support the HttpOnly feature (such as more recent versions of Internet Explorer and Firefox), this attribute can prevent the user's session cookie from being accessible to malicious client-side scripts that use document.cookie. This is not a complete solution, since HttpOnly is not supported by all browsers. More importantly, XMLHTTPRequest and other powerful browser technologies provide read access to HTTP headers, including the Set-Cookie header in which the HttpOnly flag is set.</p><p></p><p>Assume all input is malicious. Use an \"accept known good\" input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.</p><p></p><p>When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, \"boat\" may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as \"red\" or \"blue.\"</p><p></p><p>Ensure that you perform input validation at well-defined interfaces within the application. This will help protect the application even if a component is reused or moved elsewhere.</p><p>\t</p>",
+					"otherinfo": "",
+					"reference": "<p>https://community.owasp.org/attacks/xss/</p><p>https://cwe.mitre.org/data/definitions/79.html</p>",
+					"cweid": "79",
+					"wascid": "8",
+					"sourceid": "4910"
+				},
+				{
+					"pluginid": "40012",
+					"alertRef": "40012",
+					"alert": "Cross Site Scripting (Reflected)",
+					"name": "Cross Site Scripting (Reflected)",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user's browser instance. A browser instance can be a standard web browser client, or a browser object embedded in a software product such as the browser within WinAmp, an RSS reader, or an email client. The code itself is usually written in HTML/JavaScript, but may also extend to VBScript, ActiveX, Java, Flash, or any other browser-supported technology.</p><p>When an attacker gets a user's browser to execute his/her code, the code will run within the security context (or zone) of the hosting web site. With this level of privilege, the code has the ability to read, modify and transmit any sensitive data accessible by the browser. A Cross-site Scripted user could have his/her account hijacked (cookie theft), their browser redirected to another location, or possibly shown fraudulent content delivered by the web site they are visiting. Cross-site Scripting attacks essentially compromise the trust relationship between a user and the web site. Applications utilizing browser object instances which load content from the file system may execute code under the local machine zone allowing for system compromise.</p><p></p><p>There are three types of Cross-site Scripting attacks: non-persistent, persistent and DOM-based.</p><p>Non-persistent attacks and DOM-based attacks require a user to either visit a specially crafted link laced with malicious code, or visit a malicious web page containing a web form, which when posted to the vulnerable site, will mount the attack. Using a malicious form will oftentimes take place when the vulnerable resource only accepts HTTP POST requests. In such a case, the form can be submitted automatically, without the victim's knowledge (e.g. by using JavaScript). Upon clicking on the malicious link or submitting the malicious form, the XSS payload will get echoed back and will get interpreted by the user's browser and execute. Another technique to send almost arbitrary requests (GET and POST) is by using an embedded client, such as Adobe Flash.</p><p>Persistent attacks occur when the malicious code is submitted to a web site where it's stored for a period of time. Examples of an attacker's favorite targets often include message board posts, web mail messages, and web chat software. The unsuspecting user is not required to interact with any additional site/link (e.g. an attacker site or a malicious link sent via email), just simply view the web page containing the code.</p>",
+					"instances":[ 
+						{
+							"id": "181",
+							"uri": "http://wordpress/?q=%3C%2Fh2%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Ch2%3E&s=",
+							"nodeName": "http:\/\/wordpress\/ (q,s)",
+							"method": "GET",
+							"param": "q",
+							"attack": "</h2><scrIpt>alert(1);</scRipt><h2>",
+							"evidence": "</h2><scrIpt>alert(1);</scRipt><h2>",
+							"otherinfo": ""
+						},
+						{
+							"id": "180",
+							"uri": "http://wordpress/search/?q=%3C%2Fh2%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Ch2%3E",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "q",
+							"attack": "</h2><scrIpt>alert(1);</scRipt><h2>",
+							"evidence": "</h2><scrIpt>alert(1);</scRipt><h2>",
+							"otherinfo": ""
+						},
+						{
+							"id": "182",
+							"uri": "http://wordpress/wp-admin/admin-post.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-post.php ()(action,author,body)",
+							"method": "POST",
+							"param": "author",
+							"attack": "</strong><scrIpt>alert(1);</scRipt><strong>",
+							"evidence": "</strong><scrIpt>alert(1);</scRipt><strong>",
+							"otherinfo": ""
+						},
+						{
+							"id": "183",
+							"uri": "http://wordpress/wp-admin/admin-post.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-post.php ()(action,author,body)",
+							"method": "POST",
+							"param": "body",
+							"attack": "</li><scrIpt>alert(1);</scRipt><li>",
+							"evidence": "</li><scrIpt>alert(1);</scRipt><li>",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>Examples of libraries and frameworks that make it easier to generate properly encoded output include Microsoft's Anti-XSS library, the OWASP ESAPI Encoding module, and Apache Wicket.</p><p></p><p>Phases: Implementation; Architecture and Design</p><p>Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies.</p><p>For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters.</p><p>Consult the XSS Prevention Cheat Sheet for more details on the types of encoding and escaping that are needed.</p><p></p><p>Phase: Architecture and Design</p><p>For any security checks that are performed on the client side, ensure that these checks are duplicated on the server side, in order to avoid CWE-602. Attackers can bypass the client-side checks by modifying values after the checks have been performed, or by changing the client to remove the client-side checks entirely. Then, these modified values would be submitted to the server.</p><p></p><p>If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.</p><p></p><p>Phase: Implementation</p><p>For every web page that is generated, use and specify a character encoding such as ISO-8859-1 or UTF-8. When an encoding is not specified, the web browser may choose a different encoding by guessing which encoding is actually being used by the web page. This can cause the web browser to treat certain sequences as special, opening up the client to subtle XSS attacks. See CWE-116 for more mitigations related to encoding/escaping.</p><p></p><p>To help mitigate XSS attacks against the user's session cookie, set the session cookie to be HttpOnly. In browsers that support the HttpOnly feature (such as more recent versions of Internet Explorer and Firefox), this attribute can prevent the user's session cookie from being accessible to malicious client-side scripts that use document.cookie. This is not a complete solution, since HttpOnly is not supported by all browsers. More importantly, XMLHTTPRequest and other powerful browser technologies provide read access to HTTP headers, including the Set-Cookie header in which the HttpOnly flag is set.</p><p></p><p>Assume all input is malicious. Use an \"accept known good\" input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.</p><p></p><p>When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, \"boat\" may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as \"red\" or \"blue.\"</p><p></p><p>Ensure that you perform input validation at well-defined interfaces within the application. This will help protect the application even if a component is reused or moved elsewhere.</p><p>\t</p>",
+					"otherinfo": "",
+					"reference": "<p>https://community.owasp.org/attacks/xss/</p><p>https://cwe.mitre.org/data/definitions/79.html</p>",
+					"cweid": "79",
+					"wascid": "8",
+					"sourceid": "4154"
+				},
+				{
+					"pluginid": "20020",
+					"alertRef": "20020-1",
+					"alert": "PHP Version with Known Vulnerabilities",
+					"name": "PHP Version with Known Vulnerabilities",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "High (Low)",
+					"desc": "<p>The server disclosed the version of a server side technology it is running via an HTTP response header, and that version is affected by known vulnerabilities. The version, header and vulnerabilities, listed by severity, are given in the other info. See the references for the details of each.</p><p>Note that some distributions backport security fixes without changing the version number, so check whether the fixes have actually been applied before reporting these as confirmed.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "PHP/8.3.37",
+							"otherinfo": "The server disclosed that it is running PHP version 8.3.37 via the \"X-Powered-By\" HTTP response header.\n\n3 known vulnerabilities: 0 critical, 2 high, 1 medium, 0 low.\n\nThe version disclosed is older than any version listed in the advisories, so it is assumed to be affected because older, end-of-life release branches rarely receive fixes.\n\nHigh: CVE-2026-17544, CVE-2026-7263\n\nMedium: CVE-2026-6104"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Upgrade PHP to a supported version which includes fixes for the listed vulnerabilities. Also configure the server not to disclose the PHP version, e.g. by setting \"expose_php = Off\" in php.ini and suppressing version details in the \"Server\" header.</p>",
+					"otherinfo": "<p>The server disclosed that it is running PHP version 8.3.37 via the \"X-Powered-By\" HTTP response header.</p><p></p><p>3 known vulnerabilities: 0 critical, 2 high, 1 medium, 0 low.</p><p></p><p>The version disclosed is older than any version listed in the advisories, so it is assumed to be affected because older, end-of-life release branches rarely receive fixes.</p><p></p><p>High: CVE-2026-17544, CVE-2026-7263</p><p></p><p>Medium: CVE-2026-6104</p>",
+					"reference": "<p>https://www.php.net/supported-versions.php</p><p>https://github.com/php/php-src/security/advisories</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-17544</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7263</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-6104</p>",
+					"cweid": "1395",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10202",
+					"alertRef": "10202",
+					"alert": "Absence of Anti-CSRF Tokens",
+					"name": "Absence of Anti-CSRF Tokens",
+					"riskcode": "2",
+					"confidence": "1",
+					"riskdesc": "Medium (Low)",
+					"desc": "<p>No Anti-CSRF tokens were found in a HTML submission form.</p><p>A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim. The underlying cause is application functionality using predictable URL/form actions in a repeatable way. The nature of the attack is that CSRF exploits the trust that a web site has for a user. By contrast, cross-site scripting (XSS) exploits the trust that a user has for a web site. Like XSS, CSRF attacks are not necessarily cross-site, but they can be. Cross-site request forgery is also known as CSRF, XSRF, one-click attack, session riding, confused deputy, and sea surf.</p><p></p><p>CSRF attacks are effective in a number of situations, including:</p><p>    * The victim has an active session on the target site.</p><p>    * The victim is authenticated via HTTP auth on the target site.</p><p>    * The victim is on the same local network as the target site.</p><p></p><p>CSRF has primarily been used to perform an action against a target site using the victim's privileges, but recent techniques have been discovered to disclose information by gaining access to the response. The risk of information disclosure is dramatically increased when the target site is vulnerable to XSS, because XSS can be used as a platform for CSRF, allowing the attack to operate within the bounds of the same-origin policy.</p>",
+					"instances":[ 
+						{
+							"id": "108",
+							"uri": "http://wordpress/guestbook/",
+							"nodeName": "http:\/\/wordpress\/guestbook\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"http://wordpress/wp-admin/admin-post.php\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"action\" \"author\" ]."
+						},
+						{
+							"id": "125",
+							"uri": "http://wordpress/hello-world/",
+							"nodeName": "http:\/\/wordpress\/hello-world\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form action=\"http://wordpress/wp-comments-post.php\" method=\"post\" id=\"commentform\" class=\"comment-form\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"author\" \"comment_parent\" \"comment_post_ID\" \"email\" \"submit\" \"url\" \"wp-comment-cookies-consent\" ]."
+						},
+						{
+							"id": "121",
+							"uri": "http://wordpress/opening-notice/",
+							"nodeName": "http:\/\/wordpress\/opening-notice\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form action=\"http://wordpress/wp-comments-post.php\" method=\"post\" id=\"commentform\" class=\"comment-form\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"author\" \"comment_parent\" \"comment_post_ID\" \"email\" \"submit\" \"url\" \"wp-comment-cookies-consent\" ]."
+						},
+						{
+							"id": "93",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form name=\"lostpasswordform\" id=\"lostpasswordform\" action=\"http://wordpress/wp-login.php?action=lostpassword\" method=\"post\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"redirect_to\" \"user_login\" \"wp-submit\" ]."
+						},
+						{
+							"id": "68",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form name=\"loginform\" id=\"loginform\" action=\"http://wordpress/wp-login.php\" method=\"post\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"redirect_to\" \"rememberme\" \"testcookie\" \"user_login\" \"user_pass\" \"wp-submit\" ]."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>For example, use anti-CSRF packages such as the OWASP CSRFGuard.</p><p></p><p>Phase: Implementation</p><p>Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script.</p><p></p><p>Phase: Architecture and Design</p><p>Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-330).</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Identify especially dangerous operations. When the user performs a dangerous operation, send a separate confirmation request to ensure that the user intended to perform that operation.</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Use the ESAPI Session Management control.</p><p>This control includes a component for CSRF.</p><p></p><p>Do not use the GET method for any request that triggers a state change.</p><p></p><p>Phase: Implementation</p><p>Check the HTTP Referer header to see if the request originated from an expected page. This could break legitimate functionality, because users or proxies may have disabled sending the Referer for privacy reasons.</p>",
+					"otherinfo": "<p>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 1: \"action\" \"author\" ].</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "92"
+				},
+				{
+					"pluginid": "20012",
+					"alertRef": "20012",
+					"alert": "Anti-CSRF Tokens Check",
+					"name": "Anti-CSRF Tokens Check",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim. The underlying cause is application functionality using predictable URL/form actions in a repeatable way. The nature of the attack is that CSRF exploits the trust that a web site has for a user. By contrast, cross-site scripting (XSS) exploits the trust that a user has for a web site. Like XSS, CSRF attacks are not necessarily cross-site, but they can be. Cross-site request forgery is also known as CSRF, XSRF, one-click attack, session riding, confused deputy, and sea surf.</p><p></p><p>CSRF attacks are effective in a number of situations, including:</p><p>    * The victim has an active session on the target site.</p><p>    * The victim is authenticated via HTTP auth on the target site.</p><p>    * The victim is on the same local network as the target site.</p><p></p><p>CSRF has primarily been used to perform an action against a target site using the victim's privileges, but recent techniques have been discovered to disclose information by gaining access to the response. The risk of information disclosure is dramatically increased when the target site is vulnerable to XSS, because XSS can be used as a platform for CSRF, allowing the attack to operate within the bounds of the same-origin policy.</p>",
+					"instances":[ 
+						{
+							"id": "941",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php ()(log,pwd,redirect_to,rememberme,testcookie,wp-submit)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "<form name=\"loginform\" id=\"loginform\" action=\"http://wordpress/wp-login.php\" method=\"post\">",
+							"otherinfo": ""
+						},
+						{
+							"id": "940",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "<form name=\"lostpasswordform\" id=\"lostpasswordform\" action=\"http://wordpress/wp-login.php?action=lostpassword\" method=\"post\">",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>For example, use anti-CSRF packages such as the OWASP CSRFGuard.</p><p></p><p>Phase: Implementation</p><p>Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script.</p><p></p><p>Phase: Architecture and Design</p><p>Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-330).</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Identify especially dangerous operations. When the user performs a dangerous operation, send a separate confirmation request to ensure that the user intended to perform that operation.</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Use the ESAPI Session Management control.</p><p>This control includes a component for CSRF.</p><p></p><p>Do not use the GET method for any request that triggers a state change.</p><p></p><p>Phase: Implementation</p><p>Check the HTTP Referer header to see if the request originated from an expected page. This could break legitimate functionality, because users or proxies may have disabled sending the Referer for privacy reasons.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "27199"
+				},
+				{
+					"pluginid": "40038",
+					"alertRef": "40038",
+					"alert": "Bypassing 403",
+					"name": "Bypassing 403",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Bypassing 403 endpoints may be possible, the scan rule sent a payload that caused the response to be accessible (status code 200).</p>",
+					"instances":[ 
+						{
+							"id": "943",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-admin/css",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-admin/css"
+						},
+						{
+							"id": "942",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-admin/js",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-admin/js"
+						},
+						{
+							"id": "944",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7"
+						},
+						{
+							"id": "948",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7/includes",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7/includes"
+						},
+						{
+							"id": "945",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7/includes/css",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7/includes/css"
+						},
+						{
+							"id": "946",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7/includes/js",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7/includes/js"
+						},
+						{
+							"id": "947",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7/includes/swv",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7/includes/swv"
+						},
+						{
+							"id": "949",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/plugins/contact-form-7/includes/swv/js",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/plugins/contact-form-7/includes/swv/js"
+						},
+						{
+							"id": "950",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/themes/twentytwentyfive",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/themes/twentytwentyfive"
+						},
+						{
+							"id": "952",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/themes/twentytwentyfive/assets",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/themes/twentytwentyfive/assets"
+						},
+						{
+							"id": "951",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-content/themes/twentytwentyfive/assets/images",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-content/themes/twentytwentyfive/assets/images"
+						},
+						{
+							"id": "953",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes"
+						},
+						{
+							"id": "954",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/blocks/navigation",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/blocks/navigation"
+						},
+						{
+							"id": "957",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/blocks/paragraph",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/blocks/paragraph"
+						},
+						{
+							"id": "961",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/blocks/quote",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/blocks/quote"
+						},
+						{
+							"id": "958",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/css",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/css"
+						},
+						{
+							"id": "956",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/css/dist",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/css/dist"
+						},
+						{
+							"id": "955",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/css/dist/base-styles",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/css/dist/base-styles"
+						},
+						{
+							"id": "959",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/images",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/images"
+						},
+						{
+							"id": "960",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js"
+						},
+						{
+							"id": "962",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/dist",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/dist"
+						},
+						{
+							"id": "964",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/dist/script-modules",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/dist/script-modules"
+						},
+						{
+							"id": "965",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/dist/script-modules/block-library",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/dist/script-modules/block-library"
+						},
+						{
+							"id": "963",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/dist/script-modules/block-library/navigation",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/dist/script-modules/block-library/navigation"
+						},
+						{
+							"id": "966",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/dist/script-modules/interactivity",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/dist/script-modules/interactivity"
+						},
+						{
+							"id": "967",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "x-original-url: /wp-includes/js/jquery",
+							"evidence": "",
+							"otherinfo": "http://wordpress/wp-includes/js/jquery"
+						}
+					],
+					"count": "26",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "<p>http://wordpress/wp-admin/css</p>",
+					"reference": "<p>https://www.acunetix.com/blog/articles/a-fresh-look-on-reverse-proxy-related-attacks/</p><p>https://i.blackhat.com/us-18/Wed-August-8/us-18-Orange-Tsai-Breaking-Parser-Logic-Take-Your-Path-Normalization-Off-And-Pop-0days-Out-2.pdf</p><p>https://seclists.org/fulldisclosure/2011/Oct/273</p>",
+					"cweid": "348",
+					"wascid": "0",
+					"sourceid": "29206"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-13",
+					"alert": "CSP: Failure to Define Directive with No Fallback",
+					"name": "CSP: Failure to Define Directive with No Fallback",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.</p>",
+					"instances":[ 
+						{
+							"id": "88",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The directive(s): form-action, base-uri is/are among the directives that do not fallback to default-src."
+						},
+						{
+							"id": "56",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The directive(s): form-action, base-uri is/are among the directives that do not fallback to default-src."
+						},
+						{
+							"id": "130",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The directive(s): form-action, base-uri is/are among the directives that do not fallback to default-src."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>The directive(s): form-action, base-uri is/are among the directives that do not fallback to default-src.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "72"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-4",
+					"alert": "CSP: Wildcard Directive",
+					"name": "CSP: Wildcard Directive",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "89",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						},
+						{
+							"id": "57",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						},
+						{
+							"id": "131",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:</p><p>script-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "72"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-5",
+					"alert": "CSP: script-src unsafe-inline",
+					"name": "CSP: script-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "90",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "60",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "132",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "script-src includes unsafe-inline."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>script-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "72"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-6",
+					"alert": "CSP: style-src unsafe-inline",
+					"name": "CSP: style-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "91",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "61",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "133",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "frame-ancestors 'self';",
+							"otherinfo": "style-src includes unsafe-inline."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "72"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "40",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "107",
+							"uri": "http://wordpress/guestbook/",
+							"nodeName": "http:\/\/wordpress\/guestbook\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "117",
+							"uri": "http://wordpress/search/",
+							"nodeName": "http:\/\/wordpress\/search\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://wordpress/wp-admin/admin-ajax.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-ajax.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10106",
+					"alertRef": "10106",
+					"alert": "HTTP Only Site",
+					"name": "HTTP Only Site",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The site is only served under HTTP and not HTTPS.</p>",
+					"instances":[ 
+						{
+							"id": "186",
+							"uri": "http://wordpress/wp-json/",
+							"nodeName": "https:\/\/wordpress\/wp-json\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Failed to connect.\nZAP attempted to connect via: https://wordpress/wp-json/"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Configure your web or application server to use SSL (https).</p>",
+					"otherinfo": "<p>Failed to connect.</p><p>ZAP attempted to connect via: https://wordpress/wp-json/</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html</p><p>https://letsencrypt.org/</p>",
+					"cweid": "311",
+					"wascid": "4",
+					"sourceid": "15028"
+				},
+				{
+					"pluginid": "10020",
+					"alertRef": "10020-1",
+					"alert": "Missing Anti-clickjacking Header",
+					"name": "Missing Anti-clickjacking Header",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options.</p>",
+					"instances":[ 
+						{
+							"id": "24",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "105",
+							"uri": "http://wordpress/guestbook/",
+							"nodeName": "http:\/\/wordpress\/guestbook\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "118",
+							"uri": "http://wordpress/opening-notice/",
+							"nodeName": "http:\/\/wordpress\/opening-notice\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "116",
+							"uri": "http://wordpress/search/",
+							"nodeName": "http:\/\/wordpress\/search\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.</p><p>If you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy's \"frame-ancestors\" directive.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
+					"cweid": "1021",
+					"wascid": "15",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10051",
+					"alertRef": "10051",
+					"alert": "Relative Path Confusion",
+					"name": "Relative Path Confusion",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The web server is configured to serve responses to ambiguous URLs in a manner that is likely to lead to confusion about the correct \"relative path\" for the URL. Resources (CSS, images, etc.) are also specified in the page response using relative, rather than absolute URLs. In an attack, if the web browser parses the \"cross-content\" response in a permissive manner, or can be tricked into permissively parsing the \"cross-content\" response, using techniques such as framing, then the web browser may be fooled into interpreting HTML as CSS (or other content types), leading to an XSS vulnerability.</p>",
+					"instances":[ 
+						{
+							"id": "931",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/robots.txt/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "932",
+							"uri": "http://wordpress/wapiti.txt",
+							"nodeName": "http:\/\/wordpress\/wapiti.txt\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wapiti.txt/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "933",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap-index.xsl/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "936",
+							"uri": "http://wordpress/wp-sitemap-posts-page-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-page-1.xml\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap-posts-page-1.xml/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "939",
+							"uri": "http://wordpress/wp-sitemap-posts-post-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-post-1.xml\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap-posts-post-1.xml/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "935",
+							"uri": "http://wordpress/wp-sitemap-taxonomies-category-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-taxonomies-category-1.xml\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap-taxonomies-category-1.xml/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "937",
+							"uri": "http://wordpress/wp-sitemap-users-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-users-1.xml\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap-users-1.xml/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "938",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap.xml/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						},
+						{
+							"id": "934",
+							"uri": "http://wordpress/wp-sitemap.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xsl\/75opt\/9bwsu",
+							"method": "GET",
+							"param": "",
+							"attack": "http://wordpress/wp-sitemap.xsl/75opt/9bwsu",
+							"evidence": "-webkit-mask-image:url(data:image/svg+xml;utf8,<svg viewBox=0 0 100 100 xmlns=http://www.w3.org/2000/svg><circle cx=50 cy=50 r=50/></svg>)",
+							"otherinfo": "No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.\nA Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.\nNo X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed."
+						}
+					],
+					"count": "9",
+					"systemic": false,
+					"solution": "<p>Web servers and frameworks should be updated to be configured to not serve responses to ambiguous URLs in such a way that the relative path of such URLs could be mis-interpreted by components on either the client side, or server side.</p><p>Within the application, the correct use of the \"<base>\" HTML tag in the HTTP response will unambiguously specify the base URL for all relative URLs in the document.</p><p>Use the \"Content-Type\" HTTP response header to make it harder for the attacker to force the web browser to mis-interpret the content type of the response.</p><p>Use the \"X-Content-Type-Options: nosniff\" HTTP response header to prevent the web browser from \"sniffing\" the content type of the response.</p><p>Use a modern DOCTYPE such as \"<!doctype html>\" to prevent the page from being rendered in the web browser using \"Quirks Mode\", since this results in the content type being ignored by the web browser.</p><p>Specify the \"X-Frame-Options\" HTTP response header to prevent Quirks Mode from being enabled in the web browser using framing attacks.</p>",
+					"otherinfo": "<p>No <base> tag was specified in the HTML <head> tag to define the location for relative URLs.</p><p>A Content Type of \"text/html; charset=UTF-8\" was specified. If the web browser is employing strict parsing rules, this will prevent cross-content attacks from succeeding. Quirks Mode in the web browser would disable strict parsing.</p><p>No X-Frame-Options header was specified, so the page can be framed, and this can be used to enable Quirks Mode, allowing the specified Content Type to be bypassed.</p>",
+					"reference": "<p>https://arxiv.org/abs/1811.00917</p><p>https://hsivonen.fi/doctype/</p><p>https://www.w3schools.com/tags/tag_base.asp</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "23572"
+				},
+				{
+					"pluginid": "10054",
+					"alertRef": "10054-1",
+					"alert": "Cookie without SameSite Attribute",
+					"name": "Cookie without SameSite Attribute",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.</p>",
+					"instances":[ 
+						{
+							"id": "147",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "Set-Cookie: wordpress_test_cookie",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "Set-Cookie: wordpress_test_cookie",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "Set-Cookie: wordpress_test_cookie",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php ()(log,pwd,redirect_to,rememberme,testcookie,wp-submit)",
+							"method": "POST",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "Set-Cookie: wordpress_test_cookie",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "Set-Cookie: wordpress_test_cookie",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site</p>",
+					"cweid": "1275",
+					"wascid": "13",
+					"sourceid": "160"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-2",
+					"alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://wordpress/wp-sitemap-posts-page-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-page-1.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-3",
+					"alert": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://wordpress/wp-sitemap-posts-page-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-page-1.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "33",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://wordpress/wp-sitemap-posts-page-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-page-1.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10063",
+					"alertRef": "10063-1",
+					"alert": "Permissions Policy Header Not Set",
+					"name": "Permissions Policy Header Not Set",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
+					"instances":[ 
+						{
+							"id": "75",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://wordpress/wp-admin/admin-ajax.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-ajax.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10037",
+					"alertRef": "10037",
+					"alert": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
+					"instances":[ 
+						{
+							"id": "29",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/8.3.37",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/8.3.37",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://wordpress/sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/8.3.37",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://wordpress/wp-admin/",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/8.3.37",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/8.3.37",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework/</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10036",
+					"alertRef": "10036-2",
+					"alert": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>The web/application server is leaking version information via the \"Server\" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>",
+					"instances":[ 
+						{
+							"id": "14",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://wordpress/sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://wordpress/wp-admin/admin-ajax.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-ajax.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the \"Server\" header or provide generic details.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "171",
+							"uri": "http://wordpress/sample-page/embed/",
+							"nodeName": "http:\/\/wordpress\/sample-page\/embed\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "2101240894",
+							"otherinfo": "2101240894, which evaluates to: 2036-08-01 22:01:34."
+						},
+						{
+							"id": "94",
+							"uri": "http://wordpress/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.1.5",
+							"nodeName": "http:\/\/wordpress\/wp-includes\/css\/dist\/base-styles\/admin-schemes.min.css (ver)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1538461538",
+							"otherinfo": "1538461538, which evaluates to: 2018-10-02 06:25:38."
+						},
+						{
+							"id": "95",
+							"uri": "http://wordpress/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.1.5",
+							"nodeName": "http:\/\/wordpress\/wp-includes\/css\/dist\/base-styles\/admin-schemes.min.css (ver)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1594202899",
+							"otherinfo": "1594202899, which evaluates to: 2020-07-08 10:08:19."
+						},
+						{
+							"id": "96",
+							"uri": "http://wordpress/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.1.5",
+							"nodeName": "http:\/\/wordpress\/wp-includes\/css\/dist\/base-styles\/admin-schemes.min.css (ver)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1884057971",
+							"otherinfo": "1884057971, which evaluates to: 2029-09-14 05:26:11."
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>2101240894, which evaluates to: 2036-08-01 22:01:34.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "256"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "28",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "5",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "39",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "38",
+							"uri": "http://wordpress/wp-sitemap-posts-page-1.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-posts-page-1.xml",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "18",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "40040",
+					"alertRef": "40040-1",
+					"alert": "CORS Header",
+					"name": "CORS Header",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Cross-Origin Resource Sharing (CORS) is an HTTP-header based mechanism that allows a server to indicate any other origins (domain, scheme, or port) than its own from which a browser should permit loading of resources. It relaxes the Same-Origin Policy (SOP).</p>",
+					"instances":[ 
+						{
+							"id": "969",
+							"uri": "http://wordpress/wp-admin/admin-ajax.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-ajax.php",
+							"method": "GET",
+							"param": "",
+							"attack": "origin: http://wordpress",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>If a web resource contains sensitive information, the origin should be properly specified in the Access-Control-Allow-Origin header. Only trusted websites needing this resource should be specified in this header, with the most secured protocol supported.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS</p><p>https://portswigger.net/web-security/cors</p>",
+					"cweid": "942",
+					"wascid": "14",
+					"sourceid": "30078"
+				},
+				{
+					"pluginid": "90011",
+					"alertRef": "90011-4",
+					"alert": "Charset Mismatch",
+					"name": "Charset Mismatch",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check identifies responses where the HTTP Content-Type header declares a charset different from the charset defined by the body of the HTML or XML. When there's a charset mismatch between the HTTP header and content body Web browsers can be forced into an undesirable content-sniffing mode to determine the content's correct character set.</p><p></p><p>An attacker could manipulate content on the page to be interpreted in an encoding of their choice. For example, if an attacker can control content at the beginning of the page, they could inject script using UTF-7 encoded text and manipulate some browsers into interpreting that text.</p>",
+					"instances":[ 
+						{
+							"id": "148",
+							"uri": "http://wordpress/wp-json/oembed/1.0/embed?format=xml&url=http%3A%2F%2Fwordpress%2Fguestbook%2F",
+							"nodeName": "http:\/\/wordpress\/wp-json\/oembed\/1.0\/embed (format,url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "There was a charset mismatch between the HTTP Header and the XML encoding declaration: [UTF-8] and [null] do not match."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Force UTF-8 for all text content in both the HTTP header and meta tags in HTML or encoding declarations in XML.</p>",
+					"otherinfo": "<p>There was a charset mismatch between the HTTP Header and the XML encoding declaration: [UTF-8] and [null] do not match.</p>",
+					"reference": "<p>https://code.google.com/archive/p/browsersec/wikis/Part2.wiki#Character_set_handling_and_detection</p>",
+					"cweid": "436",
+					"wascid": "15",
+					"sourceid": "165"
+				},
+				{
+					"pluginid": "90027",
+					"alertRef": "90027",
+					"alert": "Cookie Slack Detector",
+					"name": "Cookie Slack Detector",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>Repeated GET requests: drop a different cookie each time, followed by normal request with all cookies to stabilize session, compare responses against original baseline GET. This can reveal areas where cookie based authentication/attributes are not actually enforced.</p>",
+					"instances":[ 
+						{
+							"id": "991",
+							"uri": "http://wordpress/hello-world/embed/",
+							"nodeName": "http:\/\/wordpress\/hello-world\/embed\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: wordpress_test_cookie\n"
+						},
+						{
+							"id": "988",
+							"uri": "http://wordpress/hello-world/feed/",
+							"nodeName": "http:\/\/wordpress\/hello-world\/feed\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: wordpress_test_cookie\n"
+						},
+						{
+							"id": "989",
+							"uri": "http://wordpress/sample-page/feed/",
+							"nodeName": "http:\/\/wordpress\/sample-page\/feed\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: wordpress_test_cookie\n"
+						},
+						{
+							"id": "990",
+							"uri": "http://wordpress/search/embed/feed/rss2/",
+							"nodeName": "http:\/\/wordpress\/search\/embed\/feed\/rss2\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: wordpress_test_cookie\n"
+						},
+						{
+							"id": "987",
+							"uri": "http://wordpress/search/feed/rss2/",
+							"nodeName": "http:\/\/wordpress\/search\/feed\/rss2\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.\nThese cookies affected the response: \nThese cookies did NOT affect the response: wordpress_test_cookie\n"
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "<p>Cookies that don't have expected effects can reveal flaws in application logic. In the worst case, this can reveal where authentication via cookie token(s) is not actually enforced.</p><p>These cookies affected the response: </p><p>These cookies did NOT affect the response: wordpress_test_cookie</p><p></p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/205.html</p>",
+					"cweid": "205",
+					"wascid": "45",
+					"sourceid": "31030"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "141",
+							"uri": "http://wordpress/wp-includes/js/wp-tooltip.js?ver=7.1.5",
+							"nodeName": "http:\/\/wordpress\/wp-includes\/js\/wp-tooltip.js (ver)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/**\n * @output wp-admin/js/wp-tooltip.js\n *",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"/**\n * @output wp-admin/js/wp-tooltip.js\n */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "151",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "//# sourceURL=user-profile-js-extra",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"//# sourceURL=user-profile-js-extra\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "77",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "//# sourceURL=user-profile-js-extra",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"//# sourceURL=user-profile-js-extra\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "145",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php ()(log,pwd,redirect_to,rememberme,testcookie,wp-submit)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "//# sourceURL=user-profile-js-extra",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"//# sourceURL=user-profile-js-extra\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"/**</p><p> * @output wp-admin/js/wp-tooltip.js</p><p> */\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "149"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "55",
+							"uri": "http://wordpress/",
+							"nodeName": "http:\/\/wordpress\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"http://wordpress\" target=\"_self\" rel=\"home\" aria-current=\"page\">Security Lab</a>",
+							"otherinfo": "Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload."
+						},
+						{
+							"id": "109",
+							"uri": "http://wordpress/guestbook/",
+							"nodeName": "http:\/\/wordpress\/guestbook\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"http://wordpress\" target=\"_self\" rel=\"home\">Security Lab</a>",
+							"otherinfo": "Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload."
+						},
+						{
+							"id": "123",
+							"uri": "http://wordpress/opening-notice/",
+							"nodeName": "http:\/\/wordpress\/opening-notice\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"http://wordpress\" target=\"_self\" rel=\"home\">Security Lab</a>",
+							"otherinfo": "Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload."
+						},
+						{
+							"id": "119",
+							"uri": "http://wordpress/search/",
+							"nodeName": "http:\/\/wordpress\/search\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"http://wordpress\" target=\"_self\" rel=\"home\">Security Lab</a>",
+							"otherinfo": "Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload."
+						},
+						{
+							"id": "2",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"http://wordpress\" target=\"_self\" rel=\"home\">Security Lab</a>",
+							"otherinfo": "Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>Links have been found with a target of '_self' - this is often used by modern frameworks to force a full page reload.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "32",
+							"uri": "http://wordpress/wp-admin/",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://wordpress/wp-admin/admin-ajax.php",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/admin-ajax.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "15"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "146",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "wordpress_test_cookie",
+							"otherinfo": "cookie:wordpress_test_cookie"
+						},
+						{
+							"id": "76",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "wordpress_test_cookie",
+							"otherinfo": "cookie:wordpress_test_cookie"
+						},
+						{
+							"id": "52",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "wordpress_test_cookie",
+							"otherinfo": "cookie:wordpress_test_cookie"
+						},
+						{
+							"id": "142",
+							"uri": "http://wordpress/wp-login.php",
+							"nodeName": "http:\/\/wordpress\/wp-login.php ()(log,pwd,redirect_to,rememberme,testcookie,wp-submit)",
+							"method": "POST",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "wordpress_test_cookie",
+							"otherinfo": "cookie:wordpress_test_cookie"
+						},
+						{
+							"id": "129",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "wordpress_test_cookie",
+							"attack": "",
+							"evidence": "wordpress_test_cookie",
+							"otherinfo": "cookie:wordpress_test_cookie"
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:wordpress_test_cookie</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "160"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "30",
+							"uri": "http://wordpress/robots.txt",
+							"nodeName": "http:\/\/wordpress\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "7",
+							"uri": "http://wordpress/search/?q=test",
+							"nodeName": "http:\/\/wordpress\/search\/ (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "17",
+							"uri": "http://wordpress/sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "42",
+							"uri": "http://wordpress/wp-sitemap-index.xsl",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap-index.xsl",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "20",
+							"uri": "http://wordpress/wp-sitemap.xml",
+							"nodeName": "http:\/\/wordpress\/wp-sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10104",
+					"alertRef": "10104",
+					"alert": "User Agent Fuzzer",
+					"name": "User Agent Fuzzer",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
+					"instances":[ 
+						{
+							"id": "190",
+							"uri": "http://wordpress/opening-notice/embed/",
+							"nodeName": "http:\/\/wordpress\/opening-notice\/embed\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "189",
+							"uri": "http://wordpress/opening-notice/embed/",
+							"nodeName": "http:\/\/wordpress\/opening-notice\/embed\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "191",
+							"uri": "http://wordpress/sample-page/embed/",
+							"nodeName": "http:\/\/wordpress\/sample-page\/embed\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "http://wordpress/sample-page/embed/",
+							"nodeName": "http:\/\/wordpress\/sample-page\/embed\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "188",
+							"uri": "http://wordpress/wp-admin/",
+							"nodeName": "http:\/\/wordpress\/wp-admin\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/projects/web-security-testing-guide</p>",
+					"cweid": "0",
+					"wascid": "0",
+					"sourceid": "17528"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "97",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)",
+							"method": "GET",
+							"param": "action",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://wordpress/wp-login.php?action=lostpassword\n\nappears to include user input in:\na(n) [form] tag [name] attribute\n\nThe user input found was:\naction=lostpassword\n\nThe user-controlled value was:\nlostpasswordform"
+						},
+						{
+							"id": "78",
+							"uri": "http://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (reauth,redirect_to)",
+							"method": "GET",
+							"param": "redirect_to",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://wordpress/wp-login.php?reauth=1&redirect_to=http%3A%2F%2Fwordpress%2Fwp-admin%2F\n\nappears to include user input in:\na(n) [link] tag [href] attribute\n\nThe user input found was:\nredirect_to=http://wordpress/wp-admin/\n\nThe user-controlled value was:\nhttp://wordpress/wp-admin/css/forms.min.css?ver=7.1.5"
+						},
+						{
+							"id": "136",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "action",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://wordpress/wp-login.php?action=lostpassword\n\nappears to include user input in:\na(n) [form] tag [name] attribute\n\nThe user input found was:\naction=lostpassword\n\nThe user-controlled value was:\nlostpasswordform"
+						},
+						{
+							"id": "138",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "user_login",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://wordpress/wp-login.php?action=lostpassword\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nuser_login=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "139",
+							"uri": "http://wordpress/wp-login.php?action=lostpassword",
+							"nodeName": "http:\/\/wordpress\/wp-login.php (action)(redirect_to,user_login,wp-submit)",
+							"method": "POST",
+							"param": "wp-submit",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://wordpress/wp-login.php?action=lostpassword\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nwp-submit=Get New Password\n\nThe user-controlled value was:\nget new password"
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://wordpress/wp-login.php?action=lostpassword</p><p></p><p>appears to include user input in:</p><p>a(n) [form] tag [name] attribute</p><p></p><p>The user input found was:</p><p>action=lostpassword</p><p></p><p>The user-controlled value was:</p><p>lostpasswordform</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "72"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
