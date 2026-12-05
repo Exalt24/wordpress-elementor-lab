@@ -1,0 +1,7 @@
+FAIL  no MX record at example.test
+rules: 1 problems
+FAIL  example.test MX: old answers ['10 mail.example.test.'], new answers nothing
+9 record sets compared: 1 problems
+PASS  www.example.test
+FAIL  blog.example.test: the HTTPS handshake failed: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032)
+1 of 2 hosts pass

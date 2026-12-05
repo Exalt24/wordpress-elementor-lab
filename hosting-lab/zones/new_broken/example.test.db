@@ -1,0 +1,13 @@
+$ORIGIN example.test.
+$TTL 3600
+@     IN SOA ns1.example.test. hostmaster.example.test. 2026120601 7200 3600 1209600 3600
+@     IN NS  ns1.example.test.
+ns1   IN A   127.0.0.1
+@     IN A   127.0.0.1
+www   IN CNAME example.test.
+shop  IN CNAME www.example.test.
+mail  IN A   127.0.0.1
+; the MX record was left out of the copy
+@     IN TXT "v=spf1 mx -all"
+sel1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDinventedkeyfortheLabOnly"
+_dmarc IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.test"

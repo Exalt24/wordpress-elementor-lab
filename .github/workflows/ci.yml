@@ -99,3 +99,7 @@ jobs:
         run: python marketing-lab/tests/test_marketing_lab.py
       - name: Marketing lab, deliberate breakage check
         run: python marketing-lab/tests/mutation_check.py
+      - name: Hosting lab, DNS and certificate rule tests
+        run: python hosting-lab/tests/test_hosting_lab.py
+      - name: Hosting lab, deliberate breakage check
+        run: python hosting-lab/tests/mutation_check.py

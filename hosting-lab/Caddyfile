@@ -1,0 +1,9 @@
+{
+	local_certs
+	skip_install_trust
+}
+
+www.example.test, shop.example.test {
+	tls internal
+	reverse_proxy wordpress:80
+}

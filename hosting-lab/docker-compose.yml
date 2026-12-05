@@ -1,0 +1,86 @@
+name: hosting-lab
+# Two name servers (the "old" provider and the "new" one) serving the same invented domain example.test, and Caddy putting WordPress on HTTPS
+# under www.example.test and the subdomain shop.example.test with its own local certificate authority. Ports: DNS 5300 (old) and 5301 (new),
+# HTTPS 8443, HTTP 8081. ZONE_NEW picks the zone folder the new name server loads (zones/new by default, zones/new_broken for the planted defect).
+services:
+  dns_old:
+    image: coredns/coredns:1.11.3
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./coredns/Corefile:/etc/coredns/Corefile:ro
+      - ./zones/old:/zones:ro
+    ports:
+      - "127.0.0.1:5300:53/udp"
+      - "127.0.0.1:5300:53/tcp"
+
+  dns_new:
+    image: coredns/coredns:1.11.3
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./coredns/Corefile:/etc/coredns/Corefile:ro
+      - ${ZONE_NEW:-./zones/new}:/zones:ro
+    ports:
+      - "127.0.0.1:5301:53/udp"
+      - "127.0.0.1:5301:53/tcp"
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_ROOT_PASSWORD: root-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'https://www.example.test:8443');
+        define('WP_SITEURL', 'https://www.example.test:8443');
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+    volumes:
+      - wpdata:/var/www/html
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - wordpress
+    ports:
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+
+  cli:
+    image: wordpress:cli
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wpdata:/var/www/html
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  wpdata:
+  caddydata:
