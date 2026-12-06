@@ -1,0 +1,38 @@
+{
+  "rows_in_file": 14,
+  "rejected": [
+    {
+      "line": 5,
+      "legacy_id": "L-1004",
+      "reason": "no valid email"
+    },
+    {
+      "line": 9,
+      "legacy_id": "L-1008",
+      "reason": "no valid email"
+    },
+    {
+      "line": 14,
+      "legacy_id": "L-1013",
+      "reason": "no valid email"
+    }
+  ],
+  "valid_rows": 11,
+  "duplicates_merged": 2,
+  "merged_away_legacy_ids": [
+    "L-1005",
+    "L-1010"
+  ],
+  "records_to_load": 9,
+  "applied": true,
+  "properties_created": [],
+  "upsert": {
+    "created": 0,
+    "updated": 9,
+    "failures": []
+  },
+  "check": {
+    "missing": [],
+    "wrong_values": []
+  }
+}

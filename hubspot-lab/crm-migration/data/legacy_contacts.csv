@@ -1,0 +1,15 @@
+legacy_id,first_name,last_name,full_name,email,phone,company,status
+L-1001,ANA,reyes,,Ana.Reyes@Example.com ,0917 555 0101,Northbank Physio,customer
+L-1002,ben,SANTOS,,ben.santos@example.com,+63 918 555 0102,Harbour Dental,lead
+L-1003,,,Carla  dela Cruz,carla.delacruz@example.com,09175550103,Cebu Wellness,prospect
+L-1004,Dan,Lim,,dan.lim@example,0917 555 0104,Lim & Sons,lead
+L-1005,Ana,Reyes,,ana.reyes@example.com,,Northbank Physio Clinic,customer
+L-1006,Eli,Tan,,eli.tan@example.com,9175550105,,mql
+L-1007,Fay,Uy,,mailto:fay.uy@example.com,0917-555-0106,Uy Fitness,sql
+L-1008,Gus,Ong,,,0917 555 0107,Ong Cafe,lead
+L-1009,Hana,Vega,,hana.vega@example.com,12,Vega Studio,customer
+L-1010,Ian,Cruz,,IAN.CRUZ@EXAMPLE.COM,0917 555 0108,Cruz Logistics,lead
+L-1011,Ian,Cruz,,ian.cruz@example.com,0917 555 0108,Cruz Logistics Inc,customer
+L-1012,Joy,Diaz,,joy.diaz@example.com,00639175550109,Diaz Bakery,
+L-1013,Kai,Lopez,,kai.lopez@example.com;kai2@example.com,0917 555 0110,Lopez Print,lead
+L-1014,Lea,Go,,lea.go@example.com,0917 555 0111,Go Pilates,customer
