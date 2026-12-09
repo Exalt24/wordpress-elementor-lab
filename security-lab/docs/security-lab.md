@@ -8,7 +8,7 @@ A penetration test, a fix and a compromise clean-up, all run on a WordPress that
 - A sample site with invented users and items. It is not a real engagement, there was no client, no scope letter and no real data.
 - The flaws are ones I wrote, so the tools found what I put there. This is practice of the method and of the report, not research into new vulnerabilities, and no CVE is claimed.
 - WPScan ran without an API token, so it listed no known vulnerabilities for any plugin or theme (see the table below). Its output is enumeration only: versions, users, exposed files and a password attempt.
-- Burp Suite was not run. Burp Community has no headless mode and I did not drive its window, so I do not claim it. OWASP ZAP (baseline and active scan) did the intercepting and scanning job, and `scripts/attack_checks.py` sends the hand written requests.
+- Burp Suite Community (v2026.11.3) was used by hand on 2026-12-09, and only by hand: its browser proxied through port 8080 to the lab, the HTTP history listed the session's requests, Repeater changed a search value (`q=hello` to `q=burptest`) and replayed the guestbook post, Decoder reversed a URL encoded string and Comparer set two responses side by side. Its scanner is Pro only and Intruder was not used. OWASP ZAP (baseline and active scan) did the scanning, and `scripts/attack_checks.py` sends the hand written requests.
 - The planted malware files are inert stand-ins: they carry the text a scanner looks for but sit behind `if (defined('LAB_PLANTED_ACTIVE'))`, which nothing defines, so no planted code can run.
 
 ## What is set up
