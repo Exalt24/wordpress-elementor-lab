@@ -25,16 +25,19 @@ How it works:
 
 ```
 python scripts/ai_visibility.py --questions tests/fixtures/questions.txt --entities "ACEP,Medscape" --engine ollama --model qwen3.5:9b --repeats 3
+python scripts/ai_visibility.py --questions tests/fixtures/questions.txt --entities "ACEP,Medscape" --engine perplexity --model sonar --repeats 3   # key in PERPLEXITY_API_KEY
 ```
 
-Each question is asked several times. A name counts as mentioned when it appears as a whole word or phrase in the answer, ignoring case. The report gives mentions out of answers with a 95 percent Wilson interval, because one answer from a model proves little. A failed call is counted as an error and never as a miss. The engine can be a local Ollama model or any endpoint that speaks the OpenAI chat format.
+Each question is asked several times. A name counts as mentioned when it appears as a whole word or phrase in the answer, ignoring case. The report gives mentions out of answers with a 95 percent Wilson interval, because one answer from a model proves little. A failed call is counted as an error and never as a miss. The engine can be a local Ollama model, any endpoint that speaks the OpenAI chat format, or the Perplexity Sonar API.
+
+Perplexity answers come with the pages they cite. With `--engine perplexity` the report adds a table of the sites cited most, one count per answer however many of that site's pages it cites, with `www.` removed. That table is the useful part for an SEO plan: it shows which sites the answers lean on for the topic, so you can see what the pages you plan to write have to compete with. The engine posts to `https://api.perplexity.ai/chat/completions` with the model and a bearer key, and reads the answer from `choices` and the pages from `citations`, or from `search_results` when `citations` is empty. Perplexity's own migration page says Sonar Chat Completions support ended on 27 September 2026 and that requests are being reformulated as Agent API requests, so the engine's request shape is the one to check first if a real key is ever used.
 
 `docs/ai-visibility-sample.md` is one run against a local model.
 
 ## Limits
 
 - The suggestions are not search volumes. No keyless source gives volumes, so the score ranks by agreement and position only. A volume tool or Search Console data is the next step.
-- The AI check asks a model. The sample run used a local model, which does not browse and is not ChatGPT or Perplexity. The same script runs against any OpenAI compatible endpoint when a key is available; it was not run against one here.
+- The AI check asks a model. The sample run used a local model, which does not browse. The Perplexity engine was written from Perplexity's API pages (read on 2026-12-11) and tested against a stand-in server that returns Sonar-shaped replies; no Perplexity key was used and no real Perplexity answer or citation is in this repo. The same script runs against any OpenAI compatible endpoint when a key is available; it was not run against one here. ChatGPT is not queried.
 - Google AI Overviews have no API. Checking them means looking at result pages by hand or through a licensed SERP service, and this repo does neither.
 - The questions in the sample come from the keyword step, and the names in the sample run are public medical education organisations chosen for the example.
 
