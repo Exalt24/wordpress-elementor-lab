@@ -20,6 +20,8 @@ A WordPress site I own in [`security-lab/`](security-lab/docs/security-lab.md), 
 
 A two language WordPress site in [`multilingual-lab/`](multilingual-lab/docs/multilingual-lab.md) (Polylang, English and Portuguese) is checked by an hreflang audit script. The audit found that Polylang adds no `x-default` alternate on inner pages, a small must-use plugin fixes it, and the Screaming Frog Hreflang report went from four pages missing `x-default` to none.
 
+A three page sample site in [`wix-lab/`](wix-lab/README.md) was built in the Wix editor on the free plan and published at https://danielalexiscruzpr.wixsite.com/refill-corner: a home page with a campaign sign up form, an outlets page with a call button per outlet and a pricing page with three plans, each with its own page title and description. I loaded it at 1280 and 390 wide, ran this repo's SEO audit on the live pages (12 to 13 of 15) and submitted the form once, which showed up in the Wix dashboard. It is a sample on the free plan with invented content, a Wix banner and no client.
+
 ## What is in it
 
 | Part | What it does |
