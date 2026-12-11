@@ -67,9 +67,12 @@ const cases = {
         await page.goto(BASE + url, { waitUntil: 'networkidle' });
         const want = norm(approved.disclaimer[lang]).slice(0, 40);
         const info = await page.evaluate((want) => {
-          const bq = [...document.querySelectorAll('blockquote, p')].find(e => (e.textContent || '').replace(/\s+/g, ' ').includes(want));
+          // the innermost element holding the wording, so a font size set on the paragraph is the one measured (the break check found the outer blockquote being measured first)
+          const hits = [...document.querySelectorAll('blockquote, p')].filter(e => (e.textContent || '').replace(/\s+/g, ' ').includes(want));
+          const bq = hits.find(e => !hits.some(o => o !== e && e.contains(o)));
           if (!bq) return { found: false };
           const cs = getComputedStyle(bq); const r = bq.getBoundingClientRect();
+          if (!bq.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return { found: true, display: 'none', visibility: 'hidden', font: parseFloat(cs.fontSize), left: 0, right: 0, top: 0, ctaTop: null, width: innerWidth };
           const links = [...document.querySelectorAll('main a, article a, .content a, #body-wrapper a')].filter(a => /contact/i.test(a.getAttribute('href') || ''));
           const cta = links.length ? links[links.length - 1].getBoundingClientRect() : null;
           return { found: true, display: cs.display, visibility: cs.visibility, font: parseFloat(cs.fontSize), left: r.left, right: r.right, top: r.top + scrollY, ctaTop: cta ? cta.top + scrollY : null, width: innerWidth };

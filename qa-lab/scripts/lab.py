@@ -72,6 +72,13 @@ def system_yaml(port):
     return text.rstrip("\n") + f"\n\ncustom_base_url: 'http://localhost:{port}'\n"
 
 
+def push_system_yaml(container, port):
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp) / "system.yaml"
+        target.write_text(system_yaml(port), encoding="utf-8")
+        run(["docker", "cp", str(target), f"{container}:{USER}/config/system.yaml"])
+
+
 def up():
     run(["docker", "compose", "-p", PROJECT, "up", "-d"])
     for env, (container, port) in ENVS.items():
@@ -86,10 +93,7 @@ def up():
             dexec(container, f"printf 'enabled: true\\n' > {USER}/config/plugins/{plugin}.yaml")
         nav = f"{THEME_TEMPLATES}/partials/navigation.html.twig"
         dexec(container, f"test -f {nav}.orig || cp {nav} {nav}.orig")
-        with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp) / "system.yaml"
-            target.write_text(system_yaml(port), encoding="utf-8")
-            run(["docker", "cp", str(target), f"{container}:{USER}/config/system.yaml"])
+        push_system_yaml(container, port)
         run(["docker", "cp", str(SITE / "config" / "site.yaml"), f"{container}:{USER}/config/site.yaml"])
         own(container)
         print(f"{env}: Grav ready on http://localhost:{port}/")
@@ -103,6 +107,7 @@ def copy_tree(container, src, dest):
 def deploy(env, stage):
     container, port = ENVS[env]
     dexec(container, f"rm -rf {USER}/pages/*", user="root")
+    push_system_yaml(container, port)  # every deploy starts from the shared settings, so a changed setting never outlives its test
     copy_tree(container, SITE / "release-2" / "pages", f"{USER}/pages")
     # The two theme files the developer changes for QA-101: put the originals back first, then add the fix when the stage has it.
     nav = f"{THEME_TEMPLATES}/partials/navigation.html.twig"
