@@ -1,0 +1,50 @@
+# QA lab: a test management system (Kiwi TCMS) and two copies of one Grav site (staging and live).
+# Local only. The passwords below are throwaway values for this lab and protect nothing.
+services:
+  kiwi_db:
+    image: postgres:17
+    container_name: qa_kiwi_db
+    environment:
+      POSTGRES_DB: kiwi
+      POSTGRES_USER: kiwi
+      POSTGRES_PASSWORD: kiwi-lab-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kiwi -d kiwi"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  kiwi_web:
+    image: kiwitcms/kiwi:latest
+    container_name: qa_kiwi_web
+    depends_on:
+      kiwi_db:
+        condition: service_healthy
+    ports:
+      - "8443:8443"
+    environment:
+      KIWI_DB_ENGINE: django.db.backends.postgresql
+      KIWI_DB_NAME: kiwi
+      KIWI_DB_USER: kiwi
+      KIWI_DB_PASSWORD: kiwi-lab-only
+      KIWI_DB_HOST: kiwi_db
+      KIWI_DB_PORT: "5432"
+      DJANGO_SUPERUSER_PASSWORD: qa-lab-only
+
+  grav_staging:
+    image: lscr.io/linuxserver/grav:latest
+    container_name: qa_grav_staging
+    ports:
+      - "8101:80"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+
+  grav_live:
+    image: lscr.io/linuxserver/grav:latest
+    container_name: qa_grav_live
+    ports:
+      - "8102:80"
+    environment:
+      PUID: "1000"
+      PGID: "1000"

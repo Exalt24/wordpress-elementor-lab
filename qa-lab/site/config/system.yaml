@@ -1,0 +1,28 @@
+home:
+  alias: '/home'
+
+languages:
+  supported:
+    - en
+    - pt
+  default_lang: en
+  include_default_lang: true
+  translations: true
+  translations_fallback: false
+  session_store_active: false
+  http_accept_language: false
+  override_locale: false
+
+pages:
+  theme: quark2
+
+cache:
+  enabled: false
+
+assets:
+  css_pipeline: false
+  js_pipeline: false
+
+errors:
+  display: 0
+  log: true
