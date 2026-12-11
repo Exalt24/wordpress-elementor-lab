@@ -12,6 +12,8 @@ The same audit then ran on a stock OpenCart 4 store (PHP) with a small sample ca
 
 The other labs (HubSpot theme, WooCommerce shops, a security lab, a two language site, a Wix sample) are in the table below, each with its own page and numbers; their one paragraph summaries are in [docs/other-lab-results.md](docs/other-lab-results.md#lab-summaries).
 
+A QA cycle in [`qa-lab/`](qa-lab/README.md): one ticket on a Grav site in English and Portuguese, twelve numbered test cases written from its acceptance criteria and kept in Kiwi TCMS, four test runs (staging, a developer fix, live, a redeploy) with four bugs found, retested and closed, and a break check that needs each case to go red when its own thing is broken (13 of 13 caught).
+
 ## What is in it
 
 | Part | What it does |
@@ -39,6 +41,7 @@ The other labs (HubSpot theme, WooCommerce shops, a security lab, a two language
 | `genesis-lab/` | DEV and PROD WordPress, a safe sync, a case study plugin with a jQuery AJAX filter, two child themes, a PSD page: [genesis-lab/README.md](genesis-lab/README.md) |
 | `maintenance-lab/` | MainWP Dashboard and two managed WordPress sites in Docker: verified backups, updates through MainWP with a rollback, and a monitor with a log: [maintenance-lab/README.md](maintenance-lab/README.md) |
 | `docs/launched-site.md` | A public six page WordPress.com site on the free plan, built in the block editor from the keyword research content map: https://emergencycaretrainingguidesample.wordpress.com/ . Audited with the same 15 checks, then a design pass against three medical education sites with before and after screenshots, and `scripts/contrast_check.cjs` for computed contrast, tap size and overflow |
+| `qa-lab/` | Kiwi TCMS (test plan, runs, executions with screenshots, bugs) and a two language Grav site in two environments, with a ticket analysis, twelve numbered cases run by Playwright with device emulation, four test runs and a break check: [qa-lab/README.md](qa-lab/README.md) |
 | `docs/qa-defect-report.md` | A QA defect report from testing the launched site and a second sample site at 1280 and 390 pixels wide: 9 reproduced defects with steps, expected and actual results, cropped screenshots and a suggested fix each, then what was found clean |
 
 ## What the audit found
