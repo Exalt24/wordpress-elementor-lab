@@ -61,9 +61,23 @@ A HubSpot workflow, "Book an assessment follow-up", is switched on in the portal
 5. Branch on Lead Status. A contact still at In Progress goes on to step 6, anything else ends.
 6. Edit record: set Lead Status to Attempted to Contact.
 
-The Workflows write API refused my key (403), so I built it in the workflow editor and read it back from there.
+The Workflows write API refused my key (403), so I built it in the workflow editor.
 
 What I ran and what I did not: I enrolled the existing form-made test contact by hand from the workflow's Enroll button. The run log for it shows the property update, the task creation, the internal email and the start of the delay each as Success. The task came out assigned to no one, because that contact has no owner; the owner field is a real setting I have not filled in. The branch and step 6 have not run, because the delay ends on 5 December 2026. I did not see the form trigger itself fire: my automated submissions (the headless problem above) made no contact, so there was nothing for the trigger to enrol.
+
+## CRM data, pipelines and webhooks
+
+Three small Python programs in [`crm-migration/`](crm-migration/), standard library only, each run against the same test portal.
+
+- **`migrate.py` loads a messy contact export.** [`data/legacy_contacts.csv`](crm-migration/data/legacy_contacts.csv) has 14 rows with the usual faults: shouting names, padded and `mailto:` emails, phone numbers in five shapes, blank statuses, three rows with no usable email and two people entered twice. It cleans each row, says why a row was dropped, merges duplicates on email (the fuller record wins), creates two custom properties (`legacy_id`, `migration_batch`), upserts in batches of 100 keyed on email, then reads every record back and compares the values. It is a dry run unless `--apply` is given. The live run ([docs/migration_live.json](docs/migration_live.json)) rejected 3 rows, merged 2 and created 9 contacts, and the read back matched; run again ([rerun](docs/migration_live_rerun.json)) it created 0 and updated 9.
+- **`pipelines.py` sets up the sales and support side.** A deal pipeline "Physio referrals" (five stages with win probabilities) and a ticket pipeline "Clinic support" (four stages, open and closed states), then three deals and two tickets in them, each linked to a migrated contact. Nothing is made twice ([docs/pipelines_live.json](docs/pipelines_live.json), then the [rerun](docs/pipelines_live_rerun.json) with nothing created). The first live run failed: a deal names its pipeline `pipeline` and a ticket names it `hs_pipeline`, and the code used the ticket field for both. The stand-in server in `tests/test_pipelines.py` now refuses a deal that uses the wrong one.
+- **`webhook_receiver.py` accepts HubSpot webhooks only when they are signed.** It checks the v3 signature (an HMAC of method, URL, body and timestamp), refuses a request older than five minutes and skips an event id it has seen, because HubSpot retries a batch that did not get a 200. It was written from HubSpot's webhook documentation and tested with requests the tests sign themselves; HubSpot has not called it.
+
+```
+python -m unittest discover -s hubspot-lab/crm-migration/tests
+```
+
+22 tests, offline, against stand-in servers; breaking the pipeline field name and the signature check each turned tests red.
 
 ## What broke
 
@@ -131,4 +145,4 @@ node hubspot-lab/scripts/submit_test_form.cjs <page url> <email> <out dir>
 
 ## Stack
 
-HubL, HTML, CSS (custom properties), JavaScript, HubDB, the HubSpot CLI 8.19, Python 3 and Node for the checks, axe-core.
+HubL, HTML, CSS (custom properties), JavaScript, HubDB, the HubSpot CLI 8.19, the HubSpot CRM API (batch upsert, pipelines, properties), webhooks, Python 3 and Node for the checks, axe-core.

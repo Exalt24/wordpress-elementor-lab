@@ -1,0 +1,40 @@
+{
+  "deal_pipeline": {
+    "id": "2834737903",
+    "created": false,
+    "stages": [
+      "Referral received",
+      "Assessment booked",
+      "Plan agreed",
+      "Treatment started",
+      "Declined"
+    ]
+  },
+  "ticket_pipeline": {
+    "id": "2835852006",
+    "created": false,
+    "stages": [
+      "New",
+      "Waiting on patient",
+      "Waiting on clinic",
+      "Resolved"
+    ]
+  },
+  "deals": {
+    "created": [
+      "Ana Reyes, knee rehab",
+      "Ben Santos, shoulder assessment",
+      "Carla Dela Cruz, back pain referral"
+    ],
+    "already_there": [],
+    "no_contact_found": []
+  },
+  "tickets": {
+    "created": [
+      "Rebook missed assessment",
+      "Invoice copy requested"
+    ],
+    "already_there": [],
+    "no_contact_found": []
+  }
+}

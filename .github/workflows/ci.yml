@@ -69,6 +69,8 @@ jobs:
           node --check genesis-lab/scripts/check_filter.cjs
       - name: HubSpot theme, structure checks and deliberate breakage
         run: python hubspot-lab/tests/test_theme.py
+      - name: HubSpot lab, CRM migration, pipelines and webhook receiver tests (stand-in servers)
+        run: python -m unittest discover -s hubspot-lab/crm-migration/tests
       - name: HubSpot lab, browser script syntax
         run: |
           node --check hubspot-lab/scripts/a11y_check.cjs

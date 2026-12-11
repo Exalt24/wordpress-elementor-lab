@@ -66,6 +66,9 @@ def exists(hub, object_type, prop, value):
     return status == 200 and body.get("total", 0) > 0
 
 
+PIPELINE_PROP = {"deals": "pipeline", "tickets": "hs_pipeline"}  # the two objects name the same field differently
+
+
 def make_records(hub, object_type, name_prop, rows, pipeline_id, stages, stage_prop, assoc_type, extra=None):
     made, skipped, unlinked = [], [], []
     for name, email, stage in rows:
@@ -73,7 +76,7 @@ def make_records(hub, object_type, name_prop, rows, pipeline_id, stages, stage_p
             skipped.append(name)
             continue
         cid = contact_id(hub, email)
-        body = {"properties": dict({name_prop: name, "hs_pipeline": pipeline_id, stage_prop: stages[stage]}, **(extra or {}))}
+        body = {"properties": dict({name_prop: name, PIPELINE_PROP[object_type]: pipeline_id, stage_prop: stages[stage]}, **(extra or {}))}
         if cid:
             body["associations"] = [{"to": {"id": cid}, "types": [{"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": assoc_type}]}]
         else:
