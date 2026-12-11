@@ -34,5 +34,23 @@ class CustomCodeAction(unittest.TestCase):
         self.assertEqual(action.main({})["outputFields"]["needs_review"], "email")
 
 
+class PastedActionMatchesTheMigrationRules(unittest.TestCase):
+    """workflow_action.py is the single file pasted into HubSpot, so it carries its own copy of the rules."""
+
+    CASES = [
+        {"email": "ana@example.com", "phone": "0917 555 0101", "firstname": "ANA", "lastname": "reyes"},
+        {"email": "dan.lim@example", "phone": "12", "firstname": "Dan", "lastname": "Lim"},
+        {"email": "MAILTO:Bea@Example.com", "phone": "+63 917 555 0102", "firstname": "  bea   marie ", "lastname": "SANTOS"},
+        {"email": "a@example.com", "phone": "9175550103", "firstname": "", "lastname": "McDonald"},
+        {"email": "", "phone": "0063 917 555 0104"},
+        {},
+    ]
+
+    def test_both_versions_return_the_same_outputs(self):
+        import workflow_action as pasted
+        for fields in self.CASES:
+            self.assertEqual(pasted.main({"inputFields": fields}), action.main({"inputFields": fields}), fields)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

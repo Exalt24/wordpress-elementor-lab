@@ -1,0 +1,9 @@
+{
+  "ran_on": "HubSpot developer test account (portal 248176622), 2026-12-11",
+  "workflow": "Tidy new contact details (contact workflow, manual enrolment)",
+  "steps": ["1. Custom code (Python 3.14, custom-code/workflow_action.py)", "2. Edit record: First name = clean_firstname", "3. Edit record: Phone number = clean_phone"],
+  "contact_before": {"firstname": "  MARIA   santos ", "lastname": "DELA cruz", "phone": "0917 555 0147", "email": "custom.code.check@example.com"},
+  "contact_after": {"firstname": "Maria Santos", "lastname": "DELA cruz", "phone": "+639175550147"},
+  "log": ["Run started: success", "1. Custom code: successfully executed", "2. Edit record: updated property, success", "3. Edit record: updated property, success", "Completed workflow: success"],
+  "note": "The workflow does not write the last name back, so it is unchanged. The Custom code action showed in the editor on a Data Hub Enterprise trial (78 days left at the time)."
+}

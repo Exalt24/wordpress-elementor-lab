@@ -75,6 +75,9 @@ jobs:
         run: |
           node --check hubspot-lab/scripts/a11y_check.cjs
           node --check hubspot-lab/scripts/submit_test_form.cjs
+          node --check hubspot-lab/scripts/lighthouse_run.cjs
+      - name: HubSpot lab, custom object deliberate breakage check
+        run: python hubspot-lab/crm-migration/tests/mutation_custom_objects.py
       - name: Moodle lab, offline tests (the live cases need the container and are skipped here)
         run: python moodle-lab/tests/test_moodle_cases.py offline
       - name: Moodle lab, deliberate breakage check on the diagnosis code

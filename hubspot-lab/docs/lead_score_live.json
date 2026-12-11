@@ -1,0 +1,58 @@
+{
+  "score_property": "fit_score_12_11_2026_10_51_am",
+  "rules": [
+    "+30 when Lifecycle stage is Sales Qualified Lead or Opportunity",
+    "+20 when an associated treatment plan has Plan status Active"
+  ],
+  "contacts_scored": 12,
+  "rows": [
+    {
+      "lifecycle_stage": "opportunity",
+      "fit_score": 30
+    },
+    {
+      "lifecycle_stage": "opportunity",
+      "fit_score": 30
+    },
+    {
+      "lifecycle_stage": "salesqualifiedlead",
+      "fit_score": 30
+    },
+    {
+      "lifecycle_stage": "customer",
+      "fit_score": 20
+    },
+    {
+      "lifecycle_stage": "customer",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "customer",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "customer",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "lead",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "lead",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "lead",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "lead",
+      "fit_score": 0
+    },
+    {
+      "lifecycle_stage": "marketingqualifiedlead",
+      "fit_score": 0
+    }
+  ]
+}

@@ -4,8 +4,8 @@ HubSpot runs a custom code action as a function named main that gets the enrolle
 and returns {"outputFields": {...}}, which later workflow steps can read. This one reuses the cleaning rules from
 crm-migration/migrate.py so a contact made by a form is cleaned the same way as one loaded from a file.
 
-Written to HubSpot's documented action contract and tested here with events built by hand. It has not run inside a HubSpot
-workflow: custom code actions need Operations Hub Professional, which the developer test portal does not include.
+This is the version that imports migrate.py. workflow_action.py is the same logic as the single file pasted into the
+HubSpot action editor, and tests/test_custom_code.py checks the two return the same outputs.
 """
 import os
 import sys
