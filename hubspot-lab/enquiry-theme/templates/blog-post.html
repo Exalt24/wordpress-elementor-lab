@@ -1,0 +1,25 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  label: Blog post
+  description: One post with title, date, author, tags, the post body and a link back to the listing. Writes BlogPosting JSON-LD from the post's own fields.
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+<article class="band blog-post">
+  <div class="container blog-post__wrap">
+    <p class="blog-post__back"><a href="{{ group.absolute_url }}">All clinic notes</a></p>
+    <h1>{{ content.name }}</h1>
+    <p class="blog-card__meta">
+      <time datetime="{{ content.publish_date|format_datetime('yyyy-MM-dd') }}">{{ content.publish_date_localized }}</time>
+      {% if content.blog_post_author %} by {{ content.blog_post_author.display_name }}{% endif %}
+    </p>
+    <div class="blog-post__body">{{ content.post_body }}</div>
+    {% if content.tag_list %}<p class="blog-card__tags">Tagged: {% for t in content.tag_list %}<a href="{{ blog_tag_url(group.id, t.slug) }}">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "headline": {{ content.name|tojson }}, "datePublished": "{{ content.publish_date|format_datetime("yyyy-MM-dd") }}", "mainEntityOfPage": {{ content.absolute_url|tojson }}}
+  </script>
+</article>
+{% endblock body %}

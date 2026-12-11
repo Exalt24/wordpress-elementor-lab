@@ -2,7 +2,8 @@
 <html lang="{{ html_lang }}" {{ html_lang_dir }}>
 <head>
   <meta charset="utf-8">
-  <title>{{ content.html_title }}</title>
+  {# A blog listing has no content.html_title of its own, so it falls back to the page meta title. #}
+  <title>{{ content.html_title or page_meta.html_title or (group.public_title ~ " | Northbank Physio") }}</title>
   {% if content.meta_description %}<meta name="description" content="{{ content.meta_description|escape_attr }}">{% endif %}
   {% if site_settings.favicon_src %}<link rel="shortcut icon" href="{{ site_settings.favicon_src }}">{% endif %}
   {# standard_header_includes writes the viewport, canonical and Open Graph tags from the page's own settings, so they are not repeated here. #}

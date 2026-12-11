@@ -1,0 +1,53 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  label: Blog listing
+  description: Post cards with title, date, author and summary, a tag line and numbered pagination. Each card is one link to the post.
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+<section class="band band--surface blog-head">
+  <div class="container">
+    <h1>Clinic notes</h1>
+    {% if group.description %}<p class="lede">{{ group.description }}</p>{% endif %}
+    {% if tag %}<p class="blog-filter">Showing posts tagged <strong>{{ tag.name }}</strong>. <a href="{{ group.absolute_url }}">All posts</a></p>{% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    {% if contents %}
+    <ul class="blog-list">
+      {% for content in contents %}
+      <li class="blog-card">
+        <h2 class="blog-card__title"><a href="{{ content.absolute_url }}">{{ content.name }}</a></h2>
+        <p class="blog-card__meta">
+          <time datetime="{{ content.publish_date|format_datetime('yyyy-MM-dd') }}">{{ content.publish_date_localized }}</time>
+          {% if content.blog_post_author %} by {{ content.blog_post_author.display_name }}{% endif %}
+        </p>
+        <p>{{ content.post_summary|striptags|truncate(220) }}</p>
+        {% if content.tag_list %}<p class="blog-card__tags">{% for t in content.tag_list %}<a href="{{ blog_tag_url(group.id, t.slug) }}">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    {% if contents.total_page_count > 1 %}
+    <nav class="blog-pager" aria-label="Blog pages">
+      {% if last_page_num %}<a href="{{ blog_page_link(last_page_num) }}" rel="prev">Newer posts</a>{% endif %}
+      {% set page_list = [-2, -1, 0, 1, 2] %}
+      {% for page in page_list %}
+        {% set this_page = current_page_num + page %}
+        {% if this_page > 0 and this_page <= contents.total_page_count %}
+          <a href="{{ blog_page_link(this_page) }}"{% if page == 0 %} aria-current="page"{% endif %}>{{ this_page }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if next_page_num %}<a href="{{ blog_page_link(next_page_num) }}" rel="next">Older posts</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <p>No posts yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock body %}

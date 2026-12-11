@@ -1,0 +1,18 @@
+{
+  "object_type_id": "2-273391425",
+  "schema_created": false,
+  "properties_added": [
+    "plan_status",
+    "start_date"
+  ],
+  "plans": {
+    "created": [
+      "Ana Reyes, knee rehab, 8 sessions",
+      "Ben Santos, shoulder, 6 sessions",
+      "Carla Dela Cruz, lower back, 10 sessions",
+      "Ian Cruz, ankle, 4 sessions"
+    ],
+    "already_there": [],
+    "no_contact_found": []
+  }
+}

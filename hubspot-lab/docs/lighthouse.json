@@ -1,0 +1,245 @@
+{
+  "runs": [
+    {
+      "preset": "mobile",
+      "ran_at": "2026-12-11T15:19:49.811Z",
+      "url": "https://248176622.hs-sites-na2.com/",
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp_ms": 1284,
+        "lcp_ms": 1383,
+        "tbt_ms": 269,
+        "cls": 0,
+        "speed_index_ms": 4111,
+        "tti_ms": 4391,
+        "page_bytes": 280844
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "mobile",
+      "ran_at": "2026-12-11T15:20:07.592Z",
+      "url": "https://248176622.hs-sites-na2.com/book",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 939,
+        "lcp_ms": 939,
+        "tbt_ms": 191,
+        "cls": 0,
+        "speed_index_ms": 1780,
+        "tti_ms": 3481,
+        "page_bytes": 279827
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "mobile",
+      "ran_at": "2026-12-11T15:20:25.291Z",
+      "url": "https://248176622.hs-sites-na2.com/services",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 945,
+        "lcp_ms": 945,
+        "tbt_ms": 191,
+        "cls": 0,
+        "speed_index_ms": 2530,
+        "tti_ms": 3239,
+        "page_bytes": 276979
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "mobile",
+      "ran_at": "2026-12-11T15:20:39.097Z",
+      "url": "https://248176622.hs-sites-na2.com/blog",
+      "scores": {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 2278,
+        "lcp_ms": 2278,
+        "tbt_ms": 251,
+        "cls": 0,
+        "speed_index_ms": 2278,
+        "tti_ms": 2842,
+        "page_bytes": 122822
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "mobile",
+      "ran_at": "2026-12-11T15:20:50.928Z",
+      "url": "https://248176622.hs-sites-na2.com/blog/what-to-expect-at-a-first-physiotherapy-assessment",
+      "scores": {
+        "performance": 93,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 937,
+        "lcp_ms": 937,
+        "tbt_ms": 302,
+        "cls": 0,
+        "speed_index_ms": 1905,
+        "tti_ms": 2745,
+        "page_bytes": 123411
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "desktop",
+      "ran_at": "2026-12-11T15:21:08.699Z",
+      "url": "https://248176622.hs-sites-na2.com/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp_ms": 238,
+        "lcp_ms": 266,
+        "tbt_ms": 76,
+        "cls": 0,
+        "speed_index_ms": 576,
+        "tti_ms": 869,
+        "page_bytes": 273221
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "desktop",
+      "ran_at": "2026-12-11T15:21:22.721Z",
+      "url": "https://248176622.hs-sites-na2.com/book",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 262,
+        "lcp_ms": 262,
+        "tbt_ms": 8,
+        "cls": 0,
+        "speed_index_ms": 482,
+        "tti_ms": 1082,
+        "page_bytes": 272571
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "desktop",
+      "ran_at": "2026-12-11T15:21:35.499Z",
+      "url": "https://248176622.hs-sites-na2.com/services",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 549,
+        "lcp_ms": 549,
+        "tbt_ms": 14,
+        "cls": 0,
+        "speed_index_ms": 549,
+        "tti_ms": 748,
+        "page_bytes": 270735
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "desktop",
+      "ran_at": "2026-12-11T15:21:48.318Z",
+      "url": "https://248176622.hs-sites-na2.com/blog",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 267,
+        "lcp_ms": 267,
+        "tbt_ms": 29,
+        "cls": 0,
+        "speed_index_ms": 364,
+        "tti_ms": 724,
+        "page_bytes": 119770
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "desktop",
+      "ran_at": "2026-12-11T15:21:59.151Z",
+      "url": "https://248176622.hs-sites-na2.com/blog/what-to-expect-at-a-first-physiotherapy-assessment",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 66
+      },
+      "metrics": {
+        "fcp_ms": 569,
+        "lcp_ms": 569,
+        "tbt_ms": 49,
+        "cls": 0,
+        "speed_index_ms": 569,
+        "tti_ms": 723,
+        "page_bytes": 120360
+      },
+      "failed_audits": [
+        "errors-in-console",
+        "is-crawlable"
+      ]
+    }
+  ],
+  "lighthouse_version": "13.8.0"
+}
