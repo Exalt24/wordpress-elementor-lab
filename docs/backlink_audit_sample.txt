@@ -1,0 +1,12 @@
+links: 26   referring domains: 13   followed: 19
+anchors: bare address 1, brand 8, generic 2, keyword 15
+top domains: shoreline-realty.example (12), homeblog-weekly.example (2), painting-directory.example (2), angi.com (1), bbb.org (1)
+since the previous export: 11 new domains, 1 lost
+
+fix first:
+  [REVIEW] shoreline-realty.example holds 12 of 26 links (46%), a sitewide or footer link is likely
+  [REVIEW] 22 of 26 links point at https://harbourlane-painting.example, the inner pages earn almost nothing
+  [REVIEW] 15 of 26 anchors match a target keyword (57%), read them for an unnatural pattern
+  [TODO] no link from homeadvisor.com, thumbtack.com, yellowpages.com, mapquest.com, houzz.com
+  [TODO] 2 listed page(s) have no backlink at all, for example https://harbourlane-painting.example/services/interior-painting/
+  [REVIEW] 1 domain(s) linked before and no longer do: old-directory-closed.example

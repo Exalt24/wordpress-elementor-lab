@@ -1,0 +1,4 @@
+Referring page URL,Target URL,Anchor,Type
+https://www.yelp.com/biz/harbour-lane-painting,https://harbourlane-painting.example/,Harbour Lane Painting,nofollow
+https://old-directory-closed.example/l/9,https://harbourlane-painting.example/,Harbour Lane,dofollow
+https://chamber-of-commerce.example/members/harbour-lane,https://harbourlane-painting.example/,Harbour Lane Painting,dofollow

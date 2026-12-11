@@ -1,0 +1,5 @@
+https://harbourlane-painting.example/
+https://harbourlane-painting.example/services/exterior-painting/
+https://harbourlane-painting.example/services/interior-painting/
+https://harbourlane-painting.example/areas/riverside/
+https://harbourlane-painting.example/areas/eastgate/

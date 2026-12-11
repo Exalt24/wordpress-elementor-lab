@@ -21,6 +21,10 @@ jobs:
         run: python tests/test_keyword_research.py
       - name: AI visibility tests
         run: python tests/test_ai_visibility.py
+      - name: Backlink audit tests
+        run: python tests/test_backlink_audit.py
+      - name: Backlink audit, deliberate breakage check
+        run: python tests/mutation_backlink_audit.py
       - name: OpenCart extension, PHP syntax
         run: find opencart/extension -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: OpenCart extension, markup tests
