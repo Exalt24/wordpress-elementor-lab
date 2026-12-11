@@ -54,23 +54,27 @@ python -m unittest discover -s hubspot-lab/crm-migration/tests
 
 All of this ran on the developer test account, through the portal's own screens and the CRM API.
 
-- **Blog.** `blog-listing.html` and `blog-post.html` are applied to the portal blog, with an author and one sample post ([listing](https://248176622.hs-sites-na2.com/blog), [post](https://248176622.hs-sites-na2.com/blog/what-to-expect-at-a-first-physiotherapy-assessment); [docs/blog-listing-1280.png](docs/blog-listing-1280.png), [docs/blog-post-390.png](docs/blog-post-390.png)).
-- **Speed.** [`scripts/lighthouse_run.cjs`](scripts/lighthouse_run.cjs) ran Lighthouse 13.8.0 ten times over the live pages ([docs/lighthouse.json](docs/lighthouse.json)): mobile performance 91 to 97, desktop 100, accessibility 100, best practices 96. SEO scored 63 to 69 and the one failing audit is `is-crawlable`, because an `hs-sites` address sends `X-Robots-Tag: none`.
+- **Blog.** `blog-listing.html` and `blog-post.html` are applied to the portal blog, with one sample post ([listing](https://248176622.hs-sites-na2.com/blog), [post](https://248176622.hs-sites-na2.com/blog/what-to-expect-at-a-first-physiotherapy-assessment); [docs/blog-listing-1280.png](docs/blog-listing-1280.png), [docs/blog-post-390.png](docs/blog-post-390.png)).
+- **Speed.** [`scripts/lighthouse_run.cjs`](scripts/lighthouse_run.cjs) ran Lighthouse 13.8.0 ten times over the live pages ([docs/lighthouse.json](docs/lighthouse.json)): mobile performance 91 to 97, desktop 100, accessibility 100, best practices 96. SEO scored 63 to 69 (the Limits section says why).
 - **A custom object.** [`crm-migration/custom_objects.py`](crm-migration/custom_objects.py) creates "Treatment plans" (type `2-273391425`) with plan status and start date, adds 4 sample plans linked to contacts, and does nothing on a second run ([docs/custom_objects_live.json](docs/custom_objects_live.json)). The portal has a saved table view, "Active plans" ([screenshot](docs/screenshots/treatment-plans-saved-view.png)). Four tests pass and 4 of 4 broken copies fail them.
 - **A Service Hub workflow.** "Clinic support triage" runs on tickets in the "Clinic support" pipeline: create a task, wait one business day, branch on ticket status, then set priority to High. It is on, and enrolling the two existing tickets created two tasks, read back by API ([screenshot](docs/screenshots/service-hub-ticket-workflow.png)).
 - **A sequence and an email template.** "New patient follow up" is a manual email task from the template "Assessment follow up" (with a first name token), a one day delay and a call task ([screenshot](docs/screenshots/sequence-new-patient-follow-up.png)). Enrolling a contact is disabled until a mailbox is connected, so nothing was enrolled.
 - **Lead scoring.** "Fit score" adds 30 for lifecycle stage Sales qualified lead or Opportunity and 20 when an associated treatment plan is Active. Read back through the API, 3 of 12 contacts score 30, 1 scores 20 and the rest 0 ([docs/lead_score_live.json](docs/lead_score_live.json), [screenshot](docs/screenshots/lead-score-fit-on.png)).
 - **Reports.** The "Clinic overview" dashboard holds two reports built in the report builder: treatment plans by status, from the custom object, and tickets by status ([screenshot](docs/screenshots/dashboard-clinic-overview.png)).
 - **A custom code action.** The workflow "Tidy new contact details" has a Python 3.14 Custom code action ([`custom-code/workflow_action.py`](custom-code/workflow_action.py)) followed by two Edit record steps that write its outputs back. Enrolling a test contact turned first name `  MARIA   santos ` into `Maria Santos` and phone `0917 555 0147` into `+639175550147`, and the action log shows every step as Success ([docs/custom_code_live.json](docs/custom_code_live.json), [log](docs/screenshots/custom-code-workflow-action-log.png)). The editor holds one file, so the file carries its own copy of the cleaning rules, and a test runs it against `migrate.py` on the same inputs.
-- **An integration.** Google Calendar is connected to the Meetings tool through HubSpot's own Google connection, with calendar access only, and the booking page works without the "calendar is not connected" warning ([screenshot](docs/screenshots/google-calendar-connected-meetings.png)). A connection to Slack stopped at Slack's robot check, which I did not click.
-
+- **A private app and a serverless function.** [`private-app/`](private-app) is a HubSpot developer project on platform version 2026.09: a privately distributed app with static auth and contact read and write scopes, plus an endpoint function, [`tidy-contact.js`](private-app/src/app/functions/tidy-contact.js), that cleans a name and a Philippine phone number. `hs project upload` deployed it and `hs project install-app` installed it in the test account. A plain GET to `/hs/serverless/api/tidy-contact` with `name=  MARIA   santos ` and `phone=0917 555 0147` answered 200 with `Maria Santos` and `+639175550147` ([docs/private_app_live.json](docs/private_app_live.json)). Four offline tests pass (`node --test private-app/tests/tidy-contact.test.js`).
+- **An integration.** Google Calendar is connected to the Meetings tool through HubSpot's own Google connection, with calendar access only, and the booking page works without the "calendar is not connected" warning ([screenshot](docs/screenshots/google-calendar-connected-meetings.png)).
 ## What broke
 
-- **Two uploads were refused for reasons the files do not show.** A group child named `label` ("field name cannot be 'label'") and a field of type `textarea` ("'unknown' is not a valid field type"). `tests/test_theme.py` now fails on each of them offline, together with the silent failure in the next item.
-- **The header and footer rendered as nothing, twice, with no error.** First the partials pointed at `../modules/` from `templates/partials/`, which lands in the wrong folder (HubSpot resolves a path from the folder of the file that holds it, and the module folder is `../../modules/`). Then the partials had no `templateType: global_partial` annotation, which `global_partial` needs. The landing template had the same wrong path, written as `../partials/` from `templates/`. All three are checks in the test.
-- **A published page keeps its pre rendered HTML.** After a template change the live page still showed the old markup until the page was published again (the response carries an `X-Hs-Prerendered` time). Changing a page's internal name and pressing Update re-rendered it.
-- **Headless browser submissions made no contact.** Two form submissions from headless Chromium got a 200 from the submit request and no contact appeared in 8 minutes of polling the CRM search. The same form filled in a real Edge window made the contact in under a minute. I do not know HubSpot's reason, so `scripts/submit_test_form.cjs` prints the submit status code and the README does not claim it creates a contact.
-- **Boolean overrides from a template were ignored.** `show_image=false` inside `dnd_module` left the image showing; setting it with `{% module_attribute "show_image" is_json=True %}false{% end_module_attribute %}` worked.
+Seven things broke; each has its cause and the check that now catches it in [docs/what-broke.md](docs/what-broke.md).
+
+- **Two uploads were refused for reasons the files do not show** (a group child named `label` and a field of type `textarea`); `tests/test_theme.py` now fails on each offline.
+- **The header and footer rendered as nothing, twice, with no error**, from a wrong module path and a missing `global_partial` annotation; both are checks in the test.
+- **A published page keeps its pre rendered HTML** until it is published again.
+- **Headless browser submissions made no contact**, while the same form in a real Edge window did, so the README does not claim the script creates one.
+- **Boolean overrides from a template were ignored** until set with `module_attribute`.
+- **The first deployed function answered 500**, because it returned a plain object and HubSpot wants `statusCode`, `body` and `headers`; the second build returns 200.
+- **The CLI login had gone stale** (`Couldn't find a refresh token`) until the account auth was made again.
 
 ## Run it
 
@@ -105,13 +109,14 @@ node hubspot-lab/scripts/submit_test_form.cjs <page url> <email> <out dir>
 ## Limits
 
 - Built and tested on a free developer test account against an invented clinic: sample copy, sample testimonials (marked as sample on the page), a made up address and phone number. No client has used it and there is no conversion data, so nothing here claims a conversion result.
-- The CLI version used (8.19.0) has no `lint` command. The checks are the upload's own errors, `marketplace-validate` and `test_theme.py`. `marketplace-validate` reports 18 errors and 2 warnings ([docs/theme_validate.txt](docs/theme_validate.txt)); they are listing requirements for the HubSpot marketplace (the standard field names, separate blog templates, 5 sections, a `screenshotPath` per template, a module `icon`) and not pursued.
+- The CLI version used (8.19.0) has no `lint` command. The checks are the upload's own errors, `marketplace-validate` and `test_theme.py`. `marketplace-validate` reports 18 errors and 2 warnings ([docs/theme_validate.txt](docs/theme_validate.txt)); they are listing requirements for the HubSpot marketplace and not pursued.
 - The pages are on a `hs-sites` address, which HubSpot serves with `X-Robots-Tag: none`, so search engines are told not to index them. The SEO audit scores the markup (title, description, canonical, Open Graph, JSON-LD) and not rankings. No custom domain is connected.
-- No traffic report was read; the portal's script loader is in the page source.
+- No traffic report was read.
 - The form has no reCAPTCHA and no consent field; the form editor warns about both, and a real site should add them.
 - The 404 page is not built. The testimonials field is `text`, because HubSpot refused `textarea`.
 - The follow-up workflow's form trigger has not been seen to fire from a real visitor's submission, and its task has no owner.
 - The Custom code action, the sequence editor and lead scoring were open on the account's Enterprise trials, which end in about 78 days; I did not check which paid tier each needs.
+- The endpoint function is public: HubSpot serves it without authentication, and it needs Content Hub Enterprise. It holds no data and makes no CRM call, so the app's contact scopes are declared and unused.
 - Contrast and axe cover the colours the browser computed, not a manual screen reader pass.
 
 ## Stack

@@ -1,0 +1,31 @@
+{
+  "uid": "clinic_private_app_app",
+  "type": "app",
+  "config": {
+    "description": "Private app for the clinic lab portal: reads and writes contacts, and hosts the tidy-contact serverless endpoint.",
+    "name": "Clinic lab private app",
+    "distribution": "private",
+    "auth": {
+      "type": "static",
+      "requiredScopes": [
+        "oauth",
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write"
+      ],
+      "optionalScopes": [],
+      "conditionallyRequiredScopes": []
+    },
+    "permittedUrls": {
+      "fetch": [
+        "https://api.hubapi.com"
+      ],
+      "iframe": [],
+      "img": []
+    },
+    "support": {
+      "supportEmail": "danielalexiscruz.pro@gmail.com",
+      "documentationUrl": "https://github.com/Exalt24/wordpress-elementor-lab/tree/main/hubspot-lab",
+      "supportUrl": "https://github.com/Exalt24/wordpress-elementor-lab/tree/main/hubspot-lab"
+    }
+  }
+}

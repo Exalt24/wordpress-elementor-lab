@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-12",
+  "project": "clinic-private-app",
+  "appId": 66369185,
+  "distribution": "PRIVATE",
+  "auth": "STATIC",
+  "platformVersion": "2026.09",
+  "deployedBuildId": 2,
+  "buildStatus": "SUCCESS",
+  "installStatus": "SUCCESS Clinic lab private app is installed in themelab [test account] (248176622).",
+  "request1": {
+    "url": "https://248176622.hs-sites-na2.com/hs/serverless/api/tidy-contact?name=%20%20MARIA%20%20%20santos%20&phone=0917%20555%200147",
+    "input_name": "  MARIA   santos ",
+    "input_phone": "0917 555 0147",
+    "status": 200,
+    "response": {
+      "name": "Maria Santos",
+      "phone": "+639175550147"
+    }
+  },
+  "request2": {
+    "url": "https://248176622.hs-sites-na2.com/hs/serverless/api/tidy-contact?name=ana&phone=12345",
+    "status": 200,
+    "response": {
+      "name": "Ana",
+      "phone": ""
+    }
+  },
+  "note": "the first deployed build returned a bare object and HubSpot answered 500 invalid response format; build 2 returns statusCode, body and headers"
+}

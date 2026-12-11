@@ -1,0 +1,12 @@
+{
+  "uid": "tidy_contact_endpoint",
+  "type": "app-function",
+  "config": {
+    "entrypoint": "/app/functions/tidy-contact.js",
+    "endpoint": {
+      "path": "/api/tidy-contact",
+      "methods": ["GET"]
+    },
+    "secretKeys": []
+  }
+}
