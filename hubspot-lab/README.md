@@ -72,12 +72,13 @@ Three small Python programs in [`crm-migration/`](crm-migration/), standard libr
 - **`migrate.py` loads a messy contact export.** [`data/legacy_contacts.csv`](crm-migration/data/legacy_contacts.csv) has 14 rows with the usual faults: shouting names, padded and `mailto:` emails, phone numbers in five shapes, blank statuses, three rows with no usable email and two people entered twice. It cleans each row, says why a row was dropped, merges duplicates on email (the fuller record wins), creates two custom properties (`legacy_id`, `migration_batch`), upserts in batches of 100 keyed on email, then reads every record back and compares the values. It is a dry run unless `--apply` is given. The live run ([docs/migration_live.json](docs/migration_live.json)) rejected 3 rows, merged 2 and created 9 contacts, and the read back matched; run again ([rerun](docs/migration_live_rerun.json)) it created 0 and updated 9.
 - **`pipelines.py` sets up the sales and support side.** A deal pipeline "Physio referrals" (five stages with win probabilities) and a ticket pipeline "Clinic support" (four stages, open and closed states), then three deals and two tickets in them, each linked to a migrated contact. Nothing is made twice ([docs/pipelines_live.json](docs/pipelines_live.json), then the [rerun](docs/pipelines_live_rerun.json) with nothing created). The first live run failed: a deal names its pipeline `pipeline` and a ticket names it `hs_pipeline`, and the code used the ticket field for both. The stand-in server in `tests/test_pipelines.py` now refuses a deal that uses the wrong one.
 - **`webhook_receiver.py` accepts HubSpot webhooks only when they are signed.** It checks the v3 signature (an HMAC of method, URL, body and timestamp), refuses a request older than five minutes and skips an event id it has seen, because HubSpot retries a batch that did not get a 200. It was written from HubSpot's webhook documentation and tested with requests the tests sign themselves; HubSpot has not called it.
+- **[`custom-code/normalise_contact.py`](custom-code/normalise_contact.py) is a custom coded workflow action.** A `main(event)` that tidies a phone and name with the rules from `migrate.py` and returns a `needs_review` flag for a workflow to branch on. It follows HubSpot's documented contract and runs on hand built events; it has not run in a workflow, since custom code actions need Operations Hub Professional.
 
 ```
 python -m unittest discover -s hubspot-lab/crm-migration/tests
 ```
 
-22 tests, offline, against stand-in servers; breaking the pipeline field name and the signature check each turned tests red.
+27 tests, offline, against stand-in servers; breaking the pipeline field name and the signature check each turned tests red.
 
 ## What broke
 
@@ -86,21 +87,6 @@ python -m unittest discover -s hubspot-lab/crm-migration/tests
 - **A published page keeps its pre rendered HTML.** After a template change the live page still showed the old markup until the page was published again (the response carries an `X-Hs-Prerendered` time). Changing a page's internal name and pressing Update re-rendered it.
 - **Headless browser submissions made no contact.** Two form submissions from headless Chromium got a 200 from the submit request and no contact appeared in 8 minutes of polling the CRM search. The same form filled in a real Edge window made the contact in under a minute. I do not know HubSpot's reason, so `scripts/submit_test_form.cjs` prints the submit status code and the README does not claim it creates a contact.
 - **Boolean overrides from a template were ignored.** `show_image=false` inside `dnd_module` left the image showing; setting it with `{% module_attribute "show_image" is_json=True %}false{% end_module_attribute %}` worked.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  F[theme fields.json] --> C[css/main.css as HubL]
-  T[templates] --> L[layouts/base.html]
-  L --> P[global partials]
-  P --> M[8 modules, each with fields.json]
-  T --> M
-  M --> H[(HubDB table)]
-  M --> FM[HubSpot form]
-  CLI[hs cms upload] --> T
-  CLI --> M
-```
 
 ## Run it
 
@@ -137,7 +123,7 @@ node hubspot-lab/scripts/submit_test_form.cjs <page url> <email> <out dir>
 - Built and tested on a free developer test account against an invented clinic: sample copy, sample testimonials (marked as sample on the page), a made up address and phone number. No client has used it and there is no conversion data, so nothing here claims a conversion result.
 - The CLI version used (8.19.0) has no `lint` command. The checks are the upload's own errors, `marketplace-validate` and `test_theme.py`. `marketplace-validate` reports 18 errors and 2 warnings ([docs/theme_validate.txt](docs/theme_validate.txt)); they are listing requirements for the HubSpot marketplace (the standard field names, separate blog templates, 5 sections, a `screenshotPath` per template, a module `icon`) and not pursued.
 - The pages are on a `hs-sites` address, which HubSpot serves with `X-Robots-Tag: none`, so search engines are told not to index them. The SEO audit scores the markup (title, description, canonical, Open Graph, JSON-LD) and not rankings. No custom domain is connected.
-- Tracking: the portal's script loader is in the page source (`standard_footer_includes`). I did not read any traffic report, because new traffic had not appeared when I looked; what I could read is the contact and its source.
+- No traffic report was read; the portal's script loader is in the page source.
 - The form has no reCAPTCHA and no consent field; the form editor warns about both, and a real site should add them.
 - The blog and the 404 page are not built. The testimonials field is `text`, because HubSpot refused `textarea`.
 - The workflow is built and on, and was run once by manual enrolment. Its form trigger has not been seen to fire from a real visitor's submission, and the task has no owner (see the follow-up workflow section).
