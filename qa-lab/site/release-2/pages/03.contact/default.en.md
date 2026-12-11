@@ -10,4 +10,4 @@ metadata:
 
 Email [hello@harborlane.example](mailto:hello@harborlane.example) and a coordinator answers within two working days.
 
-The sample address is 12 Harbor Lane, Exampleton. Back to [Treatment information](/en/treatment-information).
+The sample address is 12 Harbor Lane, Exampleton. Back to [Treatment information](/treatment-information).

@@ -9,4 +9,4 @@ metadata:
 
 Um site de exemplo para um centro de recuperação e bem-estar fictício. Todos os nomes, números e frases aqui são inventados para um laboratório de testes.
 
-Veja como funciona uma avaliação na página [Informação sobre o tratamento](/pt/tratamento), ou entre em contacto pela página [Contacto](/pt/contacto).
+Veja como funciona uma avaliação na página [Informação sobre o tratamento](/tratamento), ou entre em contacto pela página [Contacto](/contacto).

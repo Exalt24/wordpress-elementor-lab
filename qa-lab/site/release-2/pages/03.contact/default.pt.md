@@ -10,4 +10,4 @@ metadata:
 
 Envie um email para [hello@harborlane.example](mailto:hello@harborlane.example) e um coordenador responde em dois dias úteis.
 
-A morada de exemplo é Harbor Lane 12, Exampleton. Voltar a [Informação sobre o tratamento](/pt/tratamento).
+A morada de exemplo é Harbor Lane 12, Exampleton. Voltar a [Informação sobre o tratamento](/tratamento).

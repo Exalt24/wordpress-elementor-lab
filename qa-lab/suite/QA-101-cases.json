@@ -1,0 +1,102 @@
+{
+  "ticket": "QA-101",
+  "title": "Portuguese Treatment information page, regulated disclaimer and language switcher",
+  "cases": [
+    {
+      "id": "TC-01",
+      "ac": "AC1",
+      "title": "Treatment information exists in English and Portuguese on its own address",
+      "priority": "P1",
+      "steps": "1. Open /en/treatment-information.\n2. Open /pt/tratamento.\n3. On each page count the h1 headings and read the h1 text.",
+      "expected": "Both pages answer 200, each has exactly one h1, and the h1 is 'Treatment information' in English and 'Informação sobre o tratamento' in Portuguese."
+    },
+    {
+      "id": "TC-02",
+      "ac": "AC2",
+      "title": "English page shows the approved disclaimer, word for word, once",
+      "priority": "P1",
+      "steps": "1. Open /en/treatment-information.\n2. Select the page text and search for the approved disclaimer from the ticket.",
+      "expected": "The approved English wording appears exactly once and is not cut, reworded or merged with another sentence."
+    },
+    {
+      "id": "TC-03",
+      "ac": "AC2",
+      "title": "Portuguese page shows the approved disclaimer, word for word, once",
+      "priority": "P1",
+      "steps": "1. Open /pt/tratamento.\n2. Select the page text and search for the approved Portuguese disclaimer from the ticket.",
+      "expected": "The approved Portuguese wording appears exactly once. A health site that shows it in one language only is a compliance finding."
+    },
+    {
+      "id": "TC-04",
+      "ac": "AC2",
+      "title": "The disclaimer is visible and readable on desktop, tablet and phone, between the plan text and the contact link",
+      "priority": "P1",
+      "steps": "1. Open each Treatment information page at 1280, 768 and 390 pixels wide (browser device emulation).\n2. Check the disclaimer is not hidden, is at least 14 px, fits the screen width and sits after the 'What happens' section and before the contact link.",
+      "expected": "At all three widths, in both languages: visible, at least 14 px, inside the page width, in the stated place."
+    },
+    {
+      "id": "TC-05",
+      "ac": "AC3",
+      "title": "No guaranteed-outcome or cure claim in either language",
+      "priority": "P1",
+      "steps": "1. Read the text of every page in both languages.\n2. Search for guarantee, cure, miracle, 100 percent and their Portuguese forms.",
+      "expected": "None found. A regulated health site must not promise an outcome."
+    },
+    {
+      "id": "TC-06",
+      "ac": "AC4",
+      "title": "Language switcher on every page leads to the same page in the other language",
+      "priority": "P1",
+      "steps": "1. On Home, Treatment information and Contact, in English then in Portuguese, find the language switcher.\n2. Use it and note where it lands.",
+      "expected": "A switcher is on every page and lands on the translated version of the same page, with the right html lang."
+    },
+    {
+      "id": "TC-07",
+      "ac": "AC5",
+      "title": "Page language, title, description and menu labels are translated",
+      "priority": "P2",
+      "steps": "1. On each page read the html lang, the title, the meta description and the menu.\n2. Compare the two languages.",
+      "expected": "html lang matches the address, titles and descriptions differ between languages and are not empty, menu labels are in the page's language."
+    },
+    {
+      "id": "TC-08",
+      "ac": "AC6",
+      "title": "Whole-site link sweep: every internal link on every page answers 200",
+      "priority": "P1",
+      "steps": "1. Open all six pages (three pages, two languages).\n2. Follow every internal link and note any that does not load.",
+      "expected": "Every internal link loads (200)."
+    },
+    {
+      "id": "TC-09",
+      "ac": "AC7",
+      "title": "Sitemap lists every page in both languages with hreflang pairs and x-default",
+      "priority": "P2",
+      "steps": "1. Open /sitemap.\n2. For each page check the en and pt alternates and an x-default.\n3. Open every alternate address.",
+      "expected": "Six pages, each with en, pt and x-default alternates on this environment's own host, every address answering 200."
+    },
+    {
+      "id": "TC-10",
+      "ac": "AC7",
+      "title": "Canonical link on each page is its own address on this environment",
+      "priority": "P2",
+      "steps": "1. View the source of each page and read the canonical link.",
+      "expected": "The canonical equals the page's own address on this environment (not another language, not another host)."
+    },
+    {
+      "id": "TC-11",
+      "ac": "AC8",
+      "title": "No horizontal scroll, console error or failed request at desktop, tablet and phone widths",
+      "priority": "P2",
+      "steps": "1. Open each page at 1280, 768 and 390 pixels wide with the browser console and network tab open.\n2. Scroll sideways, watch for red console lines and failed requests.",
+      "expected": "No sideways scroll, no console errors, no failed or 4xx and 5xx requests, on all six pages at all three widths."
+    },
+    {
+      "id": "TC-12",
+      "ac": "AC9",
+      "title": "Contact page email link is the approved address in both languages",
+      "priority": "P3",
+      "steps": "1. Open /en/contact and /pt/contacto.\n2. Read the mailto link.",
+      "expected": "Exactly mailto:hello@harborlane.example on both pages."
+    }
+  ]
+}

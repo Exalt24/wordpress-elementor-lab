@@ -9,4 +9,4 @@ metadata:
 
 A sample site for a made-up recovery and wellbeing centre. Every name, number and sentence here is invented for a QA lab.
 
-Read about how an assessment works on the [Treatment information](/en/treatment-information) page, or get in touch from the [Contact](/en/contact) page.
+Read about how an assessment works on the [Treatment information](/treatment-information) page, or get in touch from the [Contact](/contact) page.

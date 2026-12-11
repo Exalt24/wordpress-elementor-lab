@@ -1,0 +1,109 @@
+{
+  "env": "live",
+  "base": "http://localhost:8102",
+  "started": "2026-12-11T13:05:25.805Z",
+  "finished": "2026-12-11T13:05:46.104Z",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Treatment information exists in English and Portuguese on its own address",
+      "status": "PASSED",
+      "detail": "both pages 200 with the right single h1",
+      "evidence": []
+    },
+    {
+      "id": "TC-02",
+      "title": "English page shows the approved disclaimer, word for word, once",
+      "status": "PASSED",
+      "detail": "approved en wording found once on /en/treatment-information",
+      "evidence": []
+    },
+    {
+      "id": "TC-03",
+      "title": "Portuguese page shows the approved disclaimer, word for word, once",
+      "status": "FAILED",
+      "detail": "approved pt wording found 0 times on /pt/tratamento (expected 1)",
+      "evidence": []
+    },
+    {
+      "id": "TC-04",
+      "title": "The disclaimer is visible and readable on desktop, tablet and phone, between the plan text and the contact link",
+      "status": "FAILED",
+      "detail": "desktop-1280/pt: disclaimer not on the page; tablet-768/pt: disclaimer not on the page; phone-390/pt: disclaimer not on the page",
+      "evidence": [
+        "TC-04-desktop-1280-en.png",
+        "TC-04-desktop-1280-pt.png",
+        "TC-04-tablet-768-en.png",
+        "TC-04-tablet-768-pt.png",
+        "TC-04-phone-390-en.png",
+        "TC-04-phone-390-pt.png"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "No guaranteed-outcome or cure claim in either language",
+      "status": "PASSED",
+      "detail": "no cure, guarantee, miracle or 100 percent wording on any of the six pages",
+      "evidence": []
+    },
+    {
+      "id": "TC-06",
+      "title": "Language switcher on every page leads to the same page in the other language",
+      "status": "PASSED",
+      "detail": "switcher on all six pages, each lands on the translated page with the right html lang",
+      "evidence": [
+        "TC-06-treatment-en-header.png"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Page language, title, description and menu labels are translated",
+      "status": "PASSED",
+      "detail": "html lang, title, description and menu right on all six pages",
+      "evidence": []
+    },
+    {
+      "id": "TC-08",
+      "title": "Whole-site link sweep: every internal link on every page answers 200",
+      "status": "PASSED",
+      "detail": "6 distinct internal links checked from six pages, all 200",
+      "evidence": [
+        "TC-08-links.txt"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Sitemap lists every page in both languages with hreflang pairs and x-default",
+      "status": "PASSED",
+      "detail": "6 entries, each with en, pt and x-default, all answering 200",
+      "evidence": [
+        "TC-09-sitemap.xml"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Canonical link on each page is its own address on this environment",
+      "status": "PASSED",
+      "detail": "canonical equals the page address on all six pages",
+      "evidence": []
+    },
+    {
+      "id": "TC-11",
+      "title": "No horizontal scroll, console error or failed request at desktop, tablet and phone widths",
+      "status": "PASSED",
+      "detail": "six pages at three widths: no sideways scroll, no console error, no failed request",
+      "evidence": [
+        "TC-11-desktop-1280-home-en.png",
+        "TC-11-tablet-768-home-en.png",
+        "TC-11-phone-390-home-en.png"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Contact page email link is the approved address in both languages",
+      "status": "PASSED",
+      "detail": "one mailto link with the approved address on both contact pages",
+      "evidence": []
+    }
+  ]
+}

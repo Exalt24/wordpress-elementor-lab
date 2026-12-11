@@ -1,0 +1,8 @@
+200 /en
+200 /en/treatment-information
+200 /en/contact
+200 /pt
+200 /pt/tratamento
+200 /pt/contacto
+404 /en/en/contact
+404 /pt/pt/contacto

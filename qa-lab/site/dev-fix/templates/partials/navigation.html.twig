@@ -1,0 +1,6 @@
+{% import 'macros/macros.html.twig' as macros %}
+
+<ul {{ tree ? 'class="tree navigation"' : 'class="navigation"' }}>
+    {{ macros.nav_loop(pages) }}
+    <li class="language-switch">{% include 'partials/langswitcher.html.twig' %}</li>
+</ul>

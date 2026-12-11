@@ -14,4 +14,4 @@ Uma primeira avaliação é uma conversa de cerca de uma hora com um clínico. F
 
 Recebe um plano escrito com as opções discutidas. Nada começa sem a sua concordância, e pode mudar de ideias em qualquer passo.
 
-Quer falar connosco? Use a página [Contacto](/pt/contacto).
+Quer falar connosco? Use a página [Contacto](/contacto).

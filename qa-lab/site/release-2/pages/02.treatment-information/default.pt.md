@@ -16,4 +16,4 @@ Recebe um plano escrito com as opções discutidas. Nada começa sem a sua conco
 
 > **Importante:** Esta página oferece apenas informação geral. Não constitui aconselhamento médico e não substitui a consulta com um profissional de saúde habilitado. Em caso de crise, ligue para o número de emergência da sua região.
 
-Quer falar connosco? Use a página [Contacto](/pt/contacto).
+Quer falar connosco? Use a página [Contacto](/contacto).

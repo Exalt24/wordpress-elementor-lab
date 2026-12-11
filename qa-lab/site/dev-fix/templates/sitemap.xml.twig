@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{% if config.plugins.sitemap.xsl_transform %}
+<?xml-stylesheet type="text/xsl" href="{{ uri.rootUrl }}/user/plugins/sitemap/sitemap.xsl"?>
+{% endif %}
+<urlset
+  xmlns="{{ config.plugins.sitemap.urlset }}"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="{{ config.plugins.sitemap.urlimageset }}"
+{% if config.plugins.sitemap.include_news_tags %}
+  xmlns:news="{{ config.plugins.sitemap.urlnewsset }}"
+{% endif %}>
+{% for entry in sitemap %}
+  <url>
+    <loc>{{ entry.location|e }}</loc>
+  {% for hreflang in entry.hreflangs %}
+    <xhtml:link rel="alternate" hreflang="{{ hreflang.hreflang }}" href="{{ hreflang.href }}" />
+    {# QA-101 fix: the plugin leaves out x-default when the default language has its own prefix, so add it beside the default language entry #}
+    {% if hreflang.hreflang == grav.language.default %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ hreflang.href }}" />
+    {% endif %}
+  {% endfor %}
+  {% if entry.lastmod %}
+    <lastmod>{{ entry.lastmod }}</lastmod>
+  {% endif %}
+  </url>
+{% endfor %}
+</urlset>

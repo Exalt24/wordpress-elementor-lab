@@ -16,4 +16,4 @@ You get a written plan with the options discussed. Nothing starts until you agre
 
 > **Important:** This page gives general information only. It is not medical advice and does not replace a consultation with a licensed clinician. If you are in crisis, call your local emergency number.
 
-Ready to talk? Use the [Contact](/en/contact) page.
+Ready to talk? Use the [Contact](/contact) page.
