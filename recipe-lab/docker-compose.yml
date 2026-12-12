@@ -1,0 +1,105 @@
+# LIFESPAN: permanent
+# Recipe lab: a live food blog and a staging copy of it, one MariaDB with two databases, GeneratePress with a child theme.
+# Ports: live 8110, staging 8111. The uploads folder is one volume mounted in both sites; plugins and themes are separate per site, so an update on staging cannot touch live.
+name: recipe-lab
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: wp-local-only
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp_live
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_ROOT_PASSWORD: root-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./scripts/init-databases.sql:/docker-entrypoint-initdb.d/10-databases.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  live:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8110:80"
+    environment:
+      <<: *wp-env
+      WORDPRESS_DB_NAME: wp_live
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'http://localhost:8110');
+        define('WP_SITEURL', 'http://localhost:8110');
+        define('DISALLOW_FILE_EDIT', true);
+    volumes:
+      - live_html:/var/www/html
+      - uploads:/var/www/html/wp-content/uploads
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./themes/recipe-child:/var/www/html/wp-content/themes/recipe-child:ro
+
+  staging:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8111:80"
+    environment:
+      <<: *wp-env
+      WORDPRESS_DB_NAME: wp_staging
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'http://localhost:8111');
+        define('WP_SITEURL', 'http://localhost:8111');
+        define('DISALLOW_FILE_EDIT', true);
+        define('RECIPE_LAB_STAGING', true);
+    volumes:
+      - staging_html:/var/www/html
+      - uploads:/var/www/html/wp-content/uploads
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./themes/recipe-child:/var/www/html/wp-content/themes/recipe-child:ro
+
+  cli-live:
+    image: wordpress:cli
+    depends_on:
+      - live
+    user: "33:33"
+    environment:
+      <<: *wp-env
+      WORDPRESS_DB_NAME: wp_live
+    volumes:
+      - live_html:/var/www/html
+      - uploads:/var/www/html/wp-content/uploads
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./themes/recipe-child:/var/www/html/wp-content/themes/recipe-child:ro
+      - ./scripts/seed_content.php:/seed/seed_content.php:ro
+      - ./backups:/backups
+    profiles: ["tools"]
+
+  cli-staging:
+    image: wordpress:cli
+    depends_on:
+      - staging
+    user: "33:33"
+    environment:
+      <<: *wp-env
+      WORDPRESS_DB_NAME: wp_staging
+    volumes:
+      - staging_html:/var/www/html
+      - uploads:/var/www/html/wp-content/uploads
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./themes/recipe-child:/var/www/html/wp-content/themes/recipe-child:ro
+      - ./backups:/backups
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  live_html:
+  staging_html:
+  uploads:

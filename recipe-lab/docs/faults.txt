@@ -1,0 +1,6 @@
+== deliberate faults on staging: each must be named by the check, then undone ==
+CAUGHT permalink structure changed to category/postname: 819 problem(s), first: post address lost: /creamy-apple-crumble/
+CAUGHT one post slug edited: 3 problem(s), first: post address lost: /creamy-apple-crumble/
+CAUGHT one post's recipe data deleted: 2 problem(s), first: http://localhost:8111/creamy-apple-crumble/: no Recipe structured data
+CAUGHT homepage layout switched back to latest: 2 problem(s), first: home: 0 category sections, expected at least 6
+after the undo: 0 problem(s)

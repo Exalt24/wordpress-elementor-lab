@@ -1,0 +1,6 @@
+== pending updates, applied on staging first ==
+classic-editor 1.6.2 -> 1.7.0
+dry run said:
+Available plugin updates:
+name	status	version	update_version
+classic-editor	active	1.6.2	1.7.0

@@ -1,0 +1,129 @@
+== staging with the Kadence theme and none of the child theme's code ==
+http://localhost:8111: 408 post addresses in the sitemap
+http://localhost:8110: 408 post addresses in the sitemap
+home (by_category): 8 sections, 32 recipe links, 32 pictures, 4 ad slots, 76294 bytes, first byte in 2.10 s, 4 blocking stylesheets, 0 blocking scripts
+posts: 30 sampled, features checked against http://localhost:8110
+PROBLEM: home: the ad script is missing from the head
+PROBLEM: home: 4 render blocking stylesheets, over 3
+PROBLEM: http://localhost:8111/creamy-apple-crumble/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-apple-crumble/: no ad slot in the recipe
+PROBLEM: /creamy-apple-crumble/: ad script changed from True to False
+PROBLEM: /creamy-apple-crumble/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-brownies/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-brownies/: no ad slot in the recipe
+PROBLEM: /creamy-brownies/: ad script changed from True to False
+PROBLEM: /creamy-brownies/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-corn-chowder/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-corn-chowder/: no ad slot in the recipe
+PROBLEM: /creamy-corn-chowder/: ad script changed from True to False
+PROBLEM: /creamy-corn-chowder/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-guacamole/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-guacamole/: no ad slot in the recipe
+PROBLEM: /creamy-guacamole/: ad script changed from True to False
+PROBLEM: /creamy-guacamole/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-miso-soup/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-miso-soup/: no ad slot in the recipe
+PROBLEM: /creamy-miso-soup/: ad script changed from True to False
+PROBLEM: /creamy-miso-soup/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-rice-pudding/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-rice-pudding/: no ad slot in the recipe
+PROBLEM: /creamy-rice-pudding/: ad script changed from True to False
+PROBLEM: /creamy-rice-pudding/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/creamy-stuffed-dates/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/creamy-stuffed-dates/: no ad slot in the recipe
+PROBLEM: /creamy-stuffed-dates/: ad script changed from True to False
+PROBLEM: /creamy-stuffed-dates/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-baked-salmon/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-baked-salmon/: no ad slot in the recipe
+PROBLEM: /easy-baked-salmon/: ad script changed from True to False
+PROBLEM: /easy-baked-salmon/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-biscuits-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-biscuits-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-biscuits-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-biscuits-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-caprese-salad/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-caprese-salad/: no ad slot in the recipe
+PROBLEM: /easy-caprese-salad/: ad script changed from True to False
+PROBLEM: /easy-caprese-salad/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-clam-chowder-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-clam-chowder-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-clam-chowder-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-clam-chowder-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-deviled-eggs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-deviled-eggs/: no ad slot in the recipe
+PROBLEM: /easy-deviled-eggs/: ad script changed from True to False
+PROBLEM: /easy-deviled-eggs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-granola-bowl-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-granola-bowl-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-granola-bowl-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-granola-bowl-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-iced-latte/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-iced-latte/: no ad slot in the recipe
+PROBLEM: /easy-iced-latte/: ad script changed from True to False
+PROBLEM: /easy-iced-latte/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-miso-soup-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-miso-soup-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-miso-soup-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-miso-soup-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-peach-pie/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-peach-pie/: no ad slot in the recipe
+PROBLEM: /easy-peach-pie/: ad script changed from True to False
+PROBLEM: /easy-peach-pie/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-rice-pudding-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-rice-pudding-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-rice-pudding-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-rice-pudding-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-shrimp-pasta/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-shrimp-pasta/: no ad slot in the recipe
+PROBLEM: /easy-shrimp-pasta/: ad script changed from True to False
+PROBLEM: /easy-shrimp-pasta/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-tomato-soup-with-herbs/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-tomato-soup-with-herbs/: no ad slot in the recipe
+PROBLEM: /easy-tomato-soup-with-herbs/: ad script changed from True to False
+PROBLEM: /easy-tomato-soup-with-herbs/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/easy-waldorf-salad/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/easy-waldorf-salad/: no ad slot in the recipe
+PROBLEM: /easy-waldorf-salad/: ad script changed from True to False
+PROBLEM: /easy-waldorf-salad/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-brownies/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-brownies/: no ad slot in the recipe
+PROBLEM: /smoky-brownies/: ad script changed from True to False
+PROBLEM: /smoky-brownies/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-cornbread/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-cornbread/: no ad slot in the recipe
+PROBLEM: /smoky-cornbread/: ad script changed from True to False
+PROBLEM: /smoky-cornbread/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-hot-chocolate/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-hot-chocolate/: no ad slot in the recipe
+PROBLEM: /smoky-hot-chocolate/: ad script changed from True to False
+PROBLEM: /smoky-hot-chocolate/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-panna-cotta/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-panna-cotta/: no ad slot in the recipe
+PROBLEM: /smoky-panna-cotta/: ad script changed from True to False
+PROBLEM: /smoky-panna-cotta/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-shakshuka/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-shakshuka/: no ad slot in the recipe
+PROBLEM: /smoky-shakshuka/: ad script changed from True to False
+PROBLEM: /smoky-shakshuka/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/smoky-veggie-omelet/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/smoky-veggie-omelet/: no ad slot in the recipe
+PROBLEM: /smoky-veggie-omelet/: ad script changed from True to False
+PROBLEM: /smoky-veggie-omelet/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/spicy-breakfast-burrito/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/spicy-breakfast-burrito/: no ad slot in the recipe
+PROBLEM: /spicy-breakfast-burrito/: ad script changed from True to False
+PROBLEM: /spicy-breakfast-burrito/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/spicy-coleslaw/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/spicy-coleslaw/: no ad slot in the recipe
+PROBLEM: /spicy-coleslaw/: ad script changed from True to False
+PROBLEM: /spicy-coleslaw/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/spicy-guacamole/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/spicy-guacamole/: no ad slot in the recipe
+PROBLEM: /spicy-guacamole/: ad script changed from True to False
+PROBLEM: /spicy-guacamole/: ad slot count changed from 1 to 0
+PROBLEM: http://localhost:8111/spicy-onion-soup/: the ad script is missing from the head
+PROBLEM: http://localhost:8111/spicy-onion-soup/: no ad slot in the recipe
+PROBLEM: /spicy-onion-soup/: ad script changed from True to False
+PROBLEM: /spicy-onion-soup/: ad slot count changed from 1 to 0
+122 problem(s)
+Reading: the post addresses, the recipe cards and the Recipe structured data (a plugin) survive the switch. The ad script and the ad slots inside recipes do not, because that code lived in the GeneratePress child theme, and Kadence loads more render blocking stylesheets than GeneratePress. A switch needs the ad code moved into a plugin first, or the ads stop.

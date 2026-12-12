@@ -6,3 +6,4 @@ shots/
 
 .wrangler/
 proxy-lab/docs/.worker.log
+recipe-lab/backups/*.sql

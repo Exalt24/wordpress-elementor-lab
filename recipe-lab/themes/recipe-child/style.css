@@ -1,0 +1,40 @@
+/*
+Theme Name:   Recipe Child
+Template:     generatepress
+Description:  GeneratePress child theme for the recipe lab: colours, fonts, menu, footer and the ad slots a food blog carries.
+Version:      1.0.0
+*/
+
+:root {
+  --recipe-ink: #2b2118;
+  --recipe-accent: #b4452a;
+  --recipe-paper: #fffaf3;
+  --recipe-line: #eadfce;
+}
+
+body {
+  background: var(--recipe-paper);
+  color: var(--recipe-ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1, h2, h3, .main-title, .main-navigation a {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+a { color: var(--recipe-accent); }
+
+.main-navigation, .main-navigation ul ul { background: var(--recipe-paper); }
+.main-navigation .main-nav ul li a { color: var(--recipe-ink); }
+
+.recipe-home .recipe-category-section { margin: 0 0 2.5rem; }
+.recipe-home h2 { border-bottom: 2px solid var(--recipe-line); padding-bottom: 0.4rem; }
+.recipe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.recipe-tile img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.recipe-tile h3 { font-size: 1rem; margin: 0.5rem 0 0; }
+.recipe-tile a { text-decoration: none; color: var(--recipe-ink); }
+@media (max-width: 768px) { .recipe-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.recipe-card { border: 1px solid var(--recipe-line); background: #fff; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.ad-slot { min-height: 90px; margin: 1.5rem 0; text-align: center; background: repeating-linear-gradient(45deg, #f4ece0, #f4ece0 8px, #fffaf3 8px, #fffaf3 16px); }

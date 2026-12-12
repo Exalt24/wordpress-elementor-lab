@@ -118,6 +118,12 @@ jobs:
           python proxy-lab/tests/test_proxy_check.py
           python proxy-lab/tests/test_content_audit.py
           python proxy-lab/tests/mutation_check.py
+      - name: Recipe lab, checker tests and deliberate breakage check
+        run: |
+          python recipe-lab/tests/test_redesign_check.py
+          python recipe-lab/tests/mutation_check.py
+      - name: Recipe lab, PHP syntax
+        run: find recipe-lab/mu-plugins recipe-lab/themes -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Security lab, offline tests (attack probes, scan summaries, investigation, cleanup plan)
         run: python security-lab/tests/test_security_lab.py
       - name: Security lab, plugin tests (the repaired plugin must resist, the vulnerable one must not)

@@ -1,0 +1,11 @@
+== live, before the redesign (homepage: latest posts) ==
+http://localhost:8110: 408 post addresses in the sitemap
+home (latest): 0 sections, 0 recipe links, 12 pictures, 0 ad slots, 93094 bytes, first byte in 2.09 s, 2 blocking stylesheets, 0 blocking scripts
+posts: 30 sampled, features checked
+0 problem(s)
+== staging, redesigned (homepage: by category), against live ==
+http://localhost:8111: 408 post addresses in the sitemap
+http://localhost:8110: 408 post addresses in the sitemap
+home (by_category): 8 sections, 32 recipe links, 32 pictures, 4 ad slots, 63786 bytes, first byte in 2.11 s, 2 blocking stylesheets, 0 blocking scripts
+posts: 30 sampled, features checked against http://localhost:8110
+0 problem(s)
