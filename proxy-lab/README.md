@@ -46,4 +46,4 @@ python proxy-lab/tests/mutation_check.py
 
 ## Limits
 
-The main site is a stand-in, so no Squarespace or WP Engine behaviour is shown here: no managed host's caching layer, SFTP or SSH access, and no custom domain or real certificate. Both origins and the Worker share one machine, so the latency and caching of a real edge are not measured. The scheme fault is simulated as described above. Only GET requests are crawled.
+The main site is a stand-in, so no hosted site builder is shown here, and WordPress is not on a managed host: no caching layer, SFTP or SSH access of one, and no custom domain or real certificate. Both origins and the Worker share one machine, so the latency and caching of a real edge are not measured. The scheme fault is simulated as described above. Only GET requests are crawled.
