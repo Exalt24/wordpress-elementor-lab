@@ -1,0 +1,74 @@
+# LIFESPAN: permanent
+# Proxy lab: one public host (the Worker, https://localhost:8787) in front of two origins. WordPress answers under /blog, a small main-site stand-in answers everywhere else.
+# Ports: WordPress 8090, main site 8091, the Worker 8787 (started with wrangler dev, not by this file).
+# LAB_BREAK picks a deliberate configuration fault for the checks to find: no-forwarded-proto or no-forwarded-host (WordPress is not told the public scheme or host),
+# or home-on-origin (WP_HOME points at the origin address).
+name: proxy-lab
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_ROOT_PASSWORD: root-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:80"
+    environment:
+      LAB_BREAK: ${LAB_BREAK:-}
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: |
+        $$public = 'https://localhost:8787/blog';
+        $$origin = 'http://127.0.0.1:8090/blog';
+        define('WP_HOME', getenv('LAB_BREAK') === 'home-on-origin' ? $$origin : $$public);
+        define('WP_SITEURL', getenv('LAB_BREAK') === 'home-on-origin' ? $$origin : $$public);
+        define('FORCE_SSL_ADMIN', true);
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+        if (getenv('LAB_BREAK') === 'no-forwarded-proto') { unset($$_SERVER['HTTPS']); }
+        if (getenv('LAB_BREAK') !== 'no-forwarded-host' && !empty($$_SERVER['HTTP_X_FORWARDED_HOST'])) { $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST']; }
+    volumes:
+      - wpdata:/var/www/html
+      - ./apache/blog-alias.conf:/etc/apache2/conf-enabled/blog-alias.conf:ro
+
+  site:
+    image: nginx:1-alpine
+    ports:
+      - "127.0.0.1:8091:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./site/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  cli:
+    image: wordpress:cli
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wpdata:/var/www/html
+      - ./scripts/seed_content.php:/seed/seed_content.php:ro
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  wpdata:

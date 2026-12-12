@@ -1,0 +1,20 @@
+run: no_forwarded_proto | WordPress LAB_BREAK='no-forwarded-proto' | Worker REWRITE_LOCATION=on
+ok   /
+ok   /about
+ok   /blogger
+FAIL /blog
+       mixed content: 17 plain http reference(s), first http://localhost:8787/blog/wp-includes/blocks/navigation/style.min.css?ver=7.2
+FAIL /blog/
+       mixed content: 17 plain http reference(s), first http://localhost:8787/blog/wp-includes/blocks/navigation/style.min.css?ver=7.2
+FAIL /blog/hello-world/
+       mixed content: 19 plain http reference(s), first http://localhost:8787/blog/wp-includes/blocks/navigation/style.min.css?ver=7.2
+ok   /blog/?p=1
+FAIL /blog/wp-login.php
+       redirect loop at https://localhost:8787/blog/wp-login.php
+FAIL /blog/wp-admin/
+       redirect loop at https://localhost:8787/blog/wp-admin/
+FAIL /blog/wp-sitemap.xml
+       redirect loop at https://localhost:8787/blog/wp-sitemap.xml
+ok   /blog/this-page-does-not-exist/
+ok   /not-a-page
+6 problem(s) across 12 paths

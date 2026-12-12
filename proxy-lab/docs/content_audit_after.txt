@@ -1,0 +1,4 @@
+after the search-replace: the two missing images are still named
+FAIL https://localhost:8787/blog/lab-post-70/: broken image https://localhost:8787/blog/wp-content/uploads/missing-70.png (status 404)
+FAIL https://localhost:8787/blog/lab-post-80/: broken image https://localhost:8787/blog/wp-content/uploads/missing-80.png (status 404)
+303 pages crawled, 603 unique targets fetched, 2 problem(s)

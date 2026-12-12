@@ -3,3 +3,6 @@ node_modules/
 __pycache__/
 shots/
 .lab_app_password
+
+.wrangler/
+proxy-lab/docs/.worker.log

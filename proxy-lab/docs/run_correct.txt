@@ -1,0 +1,14 @@
+run: correct | WordPress LAB_BREAK='' | Worker REWRITE_LOCATION=on
+ok   /
+ok   /about
+ok   /blogger
+ok   /blog
+ok   /blog/
+ok   /blog/hello-world/
+ok   /blog/?p=1
+ok   /blog/wp-login.php
+ok   /blog/wp-admin/
+ok   /blog/wp-sitemap.xml
+ok   /blog/this-page-does-not-exist/
+ok   /not-a-page
+0 problem(s) across 12 paths

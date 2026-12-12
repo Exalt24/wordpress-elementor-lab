@@ -1,0 +1,23 @@
+run: no_forwarded_host | WordPress LAB_BREAK='no-forwarded-host' | Worker REWRITE_LOCATION=on
+ok   /
+ok   /about
+ok   /blogger
+FAIL /blog
+       redirect loop at https://127.0.0.1:8787/blog/
+       redirect left the public host: https://127.0.0.1:8787/blog/
+FAIL /blog/
+       redirect loop at https://127.0.0.1:8787/blog/
+       redirect left the public host: https://127.0.0.1:8787/blog/
+FAIL /blog/hello-world/
+       redirect loop at https://127.0.0.1:8787/blog/hello-world/
+       redirect left the public host: https://127.0.0.1:8787/blog/hello-world/
+FAIL /blog/?p=1
+       expected a redirect to /blog/hello-world/, chain was ['https://localhost:8787/blog/?p=1']
+ok   /blog/wp-login.php
+ok   /blog/wp-admin/
+ok   /blog/wp-sitemap.xml
+FAIL /blog/this-page-does-not-exist/
+       redirect loop at https://127.0.0.1:8787/blog/this-page-does-not-exist/
+       redirect left the public host: https://127.0.0.1:8787/blog/this-page-does-not-exist/
+ok   /not-a-page
+9 problem(s) across 12 paths

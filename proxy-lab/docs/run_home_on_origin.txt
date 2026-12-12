@@ -1,0 +1,26 @@
+run: home_on_origin | WordPress LAB_BREAK='home-on-origin' | Worker REWRITE_LOCATION=on
+ok   /
+ok   /about
+ok   /blogger
+FAIL /blog
+       no usable answer from https://localhost:8090/blog/ (WRONG_VERSION_NUMBER)
+       redirect left the public host: https://localhost:8090/blog/
+FAIL /blog/
+       no usable answer from https://localhost:8090/blog/ (WRONG_VERSION_NUMBER)
+       redirect left the public host: https://localhost:8090/blog/
+FAIL /blog/hello-world/
+       no usable answer from https://localhost:8090/blog/hello-world/ (WRONG_VERSION_NUMBER)
+       redirect left the public host: https://localhost:8090/blog/hello-world/
+FAIL /blog/?p=1
+       expected a redirect to /blog/hello-world/, chain was ['https://localhost:8787/blog/?p=1']
+FAIL /blog/wp-login.php
+       a link or asset names the origin address 127.0.0.1:8090
+FAIL /blog/wp-admin/
+       no usable answer from https://127.0.0.1:8090/blog/wp-login.php?redirect_to=https%3A%2F%2Flocalhost%3A8787%2Fblog%2Fwp-admin%2F&reauth=1 (WRONG_VERSION_NUMBER)
+       redirect left the public host: https://127.0.0.1:8090/blog/wp-login.php?redirect_to=https%3A%2F%2Flocalhost%3A8787%2Fblog%2Fwp-admin%2F&reauth=1
+ok   /blog/wp-sitemap.xml
+FAIL /blog/this-page-does-not-exist/
+       no usable answer from https://localhost:8090/blog/this-page-does-not-exist/ (WRONG_VERSION_NUMBER)
+       redirect left the public host: https://localhost:8090/blog/this-page-does-not-exist/
+ok   /not-a-page
+12 problem(s) across 12 paths

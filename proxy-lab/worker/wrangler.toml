@@ -1,0 +1,9 @@
+name = "proxy-lab"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Local origins on this machine. WP_ORIGIN is WordPress, SITE_ORIGIN is the main site (a small stand-in, or a Squarespace address).
+[vars]
+WP_ORIGIN = "http://127.0.0.1:8090"
+SITE_ORIGIN = "http://127.0.0.1:8091"
+REWRITE_LOCATION = "on"

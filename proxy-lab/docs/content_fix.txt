@@ -1,0 +1,4 @@
+wp search-replace http://127.0.0.1:8090/blog https://localhost:8787/blog --all-tables --report-changed-only
+Table	Column	Replacements	Type
+wp_posts	post_content	12	SQL
+Success: Made 12 replacements.

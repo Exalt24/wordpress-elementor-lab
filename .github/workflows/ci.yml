@@ -112,6 +112,12 @@ jobs:
         run: python hosting-lab/tests/test_hosting_lab.py
       - name: Hosting lab, deliberate breakage check
         run: python hosting-lab/tests/mutation_check.py
+      - name: Proxy lab, Worker routing tests, checker tests and deliberate breakage check
+        run: |
+          node --test proxy-lab/worker/test/route.test.js
+          python proxy-lab/tests/test_proxy_check.py
+          python proxy-lab/tests/test_content_audit.py
+          python proxy-lab/tests/mutation_check.py
       - name: Security lab, offline tests (attack probes, scan summaries, investigation, cleanup plan)
         run: python security-lab/tests/test_security_lab.py
       - name: Security lab, plugin tests (the repaired plugin must resist, the vulnerable one must not)

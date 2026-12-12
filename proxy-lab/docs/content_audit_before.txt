@@ -1,0 +1,16 @@
+after seeding: six posts name the old origin address, two posts have a missing image
+FAIL https://localhost:8787/blog/lab-post-10/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-10/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-20/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-20/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-30/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-30/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-40/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-40/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-50/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-50/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-60/: a link or asset names the origin address 127.0.0.1:8090
+FAIL https://localhost:8787/blog/lab-post-60/: mixed content: 1 plain http reference(s), first http://127.0.0.1:8090/blog/wp-content/uploads/2026/12/lab-image.png
+FAIL https://localhost:8787/blog/lab-post-70/: broken image https://localhost:8787/blog/wp-content/uploads/missing-70.png (status 404)
+FAIL https://localhost:8787/blog/lab-post-80/: broken image https://localhost:8787/blog/wp-content/uploads/missing-80.png (status 404)
+303 pages crawled, 603 unique targets fetched, 14 problem(s)
