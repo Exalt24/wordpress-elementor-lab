@@ -1,4 +1,4 @@
 == backup and restore test ==
-dump live-20261213-032108.sql, 704795 bytes
+dump live-20261213-033402.sql, 718276 bytes
 live has 408 published posts, the dump restored 408
 0 problem(s)
