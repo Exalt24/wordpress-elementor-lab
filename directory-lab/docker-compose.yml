@@ -1,0 +1,62 @@
+# LIFESPAN: permanent
+# Directory lab: a local WordPress business directory on the free Directorist plugin with WooCommerce for the paid featured listing.
+# Port 8120 on loopback only. The database and the site files are named volumes, so `down -v` removes everything.
+name: directory-lab
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_ROOT_PASSWORD: root-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8120:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'http://localhost:8120');
+        define('WP_SITEURL', 'http://localhost:8120');
+        define('DISALLOW_FILE_EDIT', true);
+    volumes:
+      - html:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./php/memory.ini:/usr/local/etc/php/conf.d/zz-memory.ini:ro
+
+  cli:
+    image: wordpress:cli
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - html:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./scripts:/lab:ro
+      - ./php/memory.ini:/usr/local/etc/php/conf.d/zz-memory.ini:ro
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  html:
