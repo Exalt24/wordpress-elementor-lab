@@ -49,6 +49,12 @@ Six page loads made 72 feed calls before and 0 with the saved price. Time to fir
 Two broken trees were caught the same way. A widget type the editor does not have, and two elements sharing an id, were each dropped by the editor without a message (3 elements sent, 2 held), so the draft was deleted. A manifest with `#ff0000` instead of a colour name was refused before any request. The builder's output equals what Elementor 4.4.2 exported for the same page apart from the ids and the HTML the editor rewrites. Tests: 36 builder tests, 22 comparison checks, 46 PHP checks, 25 live checks and 46 more guards in `tests/mutation_check.py`. They found three defects, fixed and listed in [docs/elementor-manifest.md](elementor-manifest.md) with the limits.
 
 
+## What the directory lab shows
+
+A business directory has to put the site owner's company first and sell a featured slot without a paid add-on. `directory-lab/` does both on the free Directorist plugin with 35 invented listings: a pinned company sorts above featured and newer listings in the listing page, search and category results, and a WooCommerce product feeds Directorist's own featured flag when an order is paid and takes it back on a refund or after 30 days.
+
+23 browser checks passed on a from-scratch run, 37 PHP rule checks pass and all 25 deliberate guard breaks were caught. Details: [directory-lab/README.md](../directory-lab/README.md). Run it with `python directory-lab/scripts/run_lab.py` (Docker, Python 3, node with Playwright).
+
 ## Lab summaries
 
 Moved from the README intro on 2026-12-11 to keep it short.

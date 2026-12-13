@@ -1,0 +1,167 @@
+
+
+PASS  directory: the listings exist and the page loads them
+PASS  directory: the owner company is first on the all listings page
+PASS  setup: the owner company is the oldest listing, so only the pin can put it first
+PASS  search plumber: the owner company is first
+PASS  search plumber: the better matches follow it
+PASS  search cleaning: the owner company is first
+PASS  search sourdough: a search the owner does not match does not show it
+PASS  category Plumbing: five plumbing listings, the owner first
+PASS  before paying: Bobs Plumbing is not featured
+PASS  checkout: the cart line names the listing
+PASS  after ordering: a bank transfer order waits on hold
+PASS  after ordering: the listing is not featured before payment
+PASS  after ordering: Bobs Plumbing is still last in the plumber search
+PASS  after payment: the listing is featured
+PASS  after payment: the slot ends about thirty days ahead
+PASS  after payment: the owner company stays first and Bobs Plumbing is second
+PASS  after payment: the card shows the Featured badge
+PASS  hostile: another owner cannot put Bob's listing in a cart
+PASS  hostile: a logged out visitor cannot buy a slot
+PASS  hostile: a listing id that does not exist is refused
+PASS  after the end time: the daily job removes the feature
+PASS  after the end time: Bobs Plumbing is last again and the owner is still first
+PASS  refund: the listing is not featured
+
+ALL PASS
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-bfd53521229c Creating 
+ Container directory-lab-cli-run-bfd53521229c Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-dae2082c2ed8 Creating 
+ Container directory-lab-cli-run-dae2082c2ed8 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-1c42e9c10542 Creating 
+ Container directory-lab-cli-run-1c42e9c10542 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-78cff5bc823a Creating 
+ Container directory-lab-cli-run-78cff5bc823a Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-208344d84a9d Creating 
+ Container directory-lab-cli-run-208344d84a9d Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-e49687af73ba Creating 
+ Container directory-lab-cli-run-e49687af73ba Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-ed00a8a3093b Creating 
+ Container directory-lab-cli-run-ed00a8a3093b Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-0fb6727a35a5 Creating 
+ Container directory-lab-cli-run-0fb6727a35a5 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-89437aadf62d Creating 
+ Container directory-lab-cli-run-89437aadf62d Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-870be49dac04 Creating 
+ Container directory-lab-cli-run-870be49dac04 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-9a5604a2075e Creating 
+ Container directory-lab-cli-run-9a5604a2075e Created 
+sendmail: can't connect to remote host (127.0.0.1): Connection refused
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-fbeac8f9e5fb Creating 
+ Container directory-lab-cli-run-fbeac8f9e5fb Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-9352299cde14 Creating 
+ Container directory-lab-cli-run-9352299cde14 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-1fd9c39b9d4c Creating 
+ Container directory-lab-cli-run-1fd9c39b9d4c Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-3f39aed6b98b Creating 
+ Container directory-lab-cli-run-3f39aed6b98b Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-1cdf31a15b70 Creating 
+ Container directory-lab-cli-run-1cdf31a15b70 Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-517783a45878 Creating 
+ Container directory-lab-cli-run-517783a45878 Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-7a084eeae8de Creating 
+ Container directory-lab-cli-run-7a084eeae8de Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-89de58529e0d Creating 
+ Container directory-lab-cli-run-89de58529e0d Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-87da44c8d512 Creating 
+ Container directory-lab-cli-run-87da44c8d512 Created 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-ab65aac311aa Creating 
+ Container directory-lab-cli-run-ab65aac311aa Created 
+sendmail: can't connect to remote host (127.0.0.1): Connection refused
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-c962e636de8b Creating 
+ Container directory-lab-cli-run-c962e636de8b Created 
+ Container directory-lab-db-1 Running 
+ Container directory-lab-wordpress-1 Running 
+ Container directory-lab-db-1 Waiting 
+ Container directory-lab-db-1 Healthy 
+ Container directory-lab-cli-run-1d19c31db8aa Creating 
+ Container directory-lab-cli-run-1d19c31db8aa Created 

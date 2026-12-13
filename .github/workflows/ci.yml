@@ -102,6 +102,11 @@ jobs:
         run: python checkout-lab/tests/test_checkout_check.py
       - name: Checkout lab, deliberate breakage check
         run: python checkout-lab/tests/mutation_check.py
+      - name: Directory lab, PHP syntax, rule tests and deliberate breakage check
+        run: |
+          find directory-lab/mu-plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+          php directory-lab/tests/test_logic.php
+          python directory-lab/tests/mutation_check.py
       - name: Marketing lab, copy check and the shipped copy
         run: python marketing-lab/scripts/copy_check.py
       - name: Marketing lab, tests
