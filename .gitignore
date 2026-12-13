@@ -7,3 +7,4 @@ shots/
 .wrangler/
 proxy-lab/docs/.worker.log
 recipe-lab/backups/*.sql
+lovable-lab/.tree.json

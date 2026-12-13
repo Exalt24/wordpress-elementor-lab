@@ -1,0 +1,10 @@
+<label>Name
+[text* your-name autocomplete:name]</label>
+
+<label>Email
+[email* your-email autocomplete:email]</label>
+
+<label>Message or order
+[textarea* your-message]</label>
+
+[submit "Send message"]
