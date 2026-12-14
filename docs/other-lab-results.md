@@ -71,3 +71,14 @@ A two language WordPress site in [`multilingual-lab/`](multilingual-lab/docs/mul
 
 A three page sample site in [`wix-lab/`](wix-lab/README.md) was built in the Wix editor on the free plan and published at https://danielalexiscruzpr.wixsite.com/refill-corner: a home page with a campaign sign up form, an outlets page with a call button per outlet and a pricing page with three plans, each with its own page title and description. I loaded it at 1280 and 390 wide, ran this repo's SEO audit on the live pages (12 to 13 of 15) and submitted the form once, which showed up in the Wix dashboard. It is a sample on the free plan with invented content, a Wix banner and no client.
 
+## Full lab rows moved from the README
+
+The README keeps one short row for each lab; the longer wording is kept here.
+
+| `hubspot-lab/` | A custom HubSpot CMS theme written in HubL: 5 page templates (home, landing page, services, blog listing, blog post), 3 global partials and 8 modules with fields, uploaded with the HubSpot CLI and published as 3 live pages and a blog. Lighthouse 13.8.0 ran ten times over the live pages (mobile performance 91 to 97, desktop 100), 15 of 15 on the SEO audit, 0 axe violations, 10 of 10 deliberate breaks caught by `hubspot-lab/tests/test_theme.py`. CRM API programs, portal workflows, a sequence, lead scoring, a dashboard and a private app with a serverless function are in its README: [hubspot-lab/README.md](hubspot-lab/README.md) |
+
+| `recipe-lab/` | A food blog redesign run like a client job: 408 recipe posts on free GeneratePress with a child theme, a backup restored into a scratch database, a staging copy where the redesign (recipes shown by category) and a plugin update go first, and `scripts/redesign_check.py`, which compares staging with live: post addresses, recipe cards, Recipe data, ad slots and loading hints. Four deliberate faults and a Kadence switch that drops the child theme's ad code are named, 50 of 50 checker breaks caught: [recipe-lab/README.md](recipe-lab/README.md) |
+
+| `security-lab/` | A penetration test, a fix and a compromise clean-up on a WordPress I own, loopback only: a plugin with five planted flaws and an old Contact Form 7 attacked with WPScan, sqlmap, ZAP and 11 hand written probes, then nine planted signs of a compromise found with checksum checks and cleaned up; 110 deliberate breaks, all caught. Burp Suite Community used by hand, no scanner: [security-lab/docs/security-lab.md](security-lab/docs/security-lab.md) |
+
+| `marketing-lab/` | Ad copy, email subject lines and banner text for the checkout lab's shop, a script that checks them against channel limits and the shop's prices, three social media graphics drawn from the same words after a palette contrast check, and a clip cutter that turns a long video into captioned 9:16 clips with ffmpeg; 41 deliberate breaks, all caught: [marketing-lab/docs/marketing-lab.md](marketing-lab/docs/marketing-lab.md) |
