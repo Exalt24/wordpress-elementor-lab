@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.abspath(os.path.join(HERE, ".."))
 CC = "scripts/copy_check.py"
 RA = "scripts/render_assets.py"
+CV = "scripts/clip_video.py"
 MUTANTS = [
     ("the length limit is exclusive", CC, "if limit and len(t) > limit:", "if limit and len(t) >= limit:"),
     ("lengths are no longer checked", CC, "if limit and len(t) > limit:", "if False:"),
@@ -34,12 +35,36 @@ MUTANTS = [
     ("the button label is no longer checked", RA, "(\"button_label\", \"accent\")", "(\"text\", \"background\")"),
     ("text in the markup is no longer escaped", RA, "e = {k: html.escape(v) for k, v in banner.items()}", "e = dict(banner)"),
     ("the markup drops the call to action", RA, "<div class=\"cta\">%s</div>", "<div class=\"cta\"></div>"),
+    ("a cut past the end of the source is allowed", CV, "if end > source_seconds:", "if False:"),
+    ("a clip of exactly 60 seconds is refused", CV, "if length > MAX_CLIP_SECONDS:", "if length >= MAX_CLIP_SECONDS:"),
+    ("a cue may end after its clip", CV, "if b > length:", "if False:"),
+    ("overlapping cues are allowed", CV, "if a < last_to:", "if False:"),
+    ("a long caption line is allowed", CV, "if any(len(line) > MAX_LINE_CHARS for line in lines):", "if False:"),
+    ("a cue may have any number of lines", CV, "if len(lines) > MAX_CUE_LINES:", "if False:"),
+    ("braces in cue text are allowed", CV, "if any(ch in text for ch in FORBIDDEN_TEXT):", "if False:"),
+    ("two clips may share a name", CV, "if len(set(names)) != len(names):", "if False:"),
+    ("the crop is anchored to the corner", CV, "return cw, ch, (width - cw) // 2, (height - ch) // 2", "return cw, ch, 0, 0"),
+    ("the crop width may be odd", CV, "cw -= cw % 2", "pass"),
+    ("the minutes in a time stamp run past 59", CV, "cs // 6000 % 60", "cs // 6000"),
+    ("a line break in a cue is lost", CV, 'c["text"].replace("\\n", "\\\\N")', 'c["text"]'),
+    ("the cue ends where it starts", CV, 'stamp(c["from"]), stamp(c["to"])', 'stamp(c["from"]), stamp(c["from"])'),
+    ("the cut seeks after the input", CV, '"-ss", "%.3f" % start, "-i", source,', '"-i", source, "-ss", "%.3f" % start,'),
+    ("the cut length is the end time", CV, '"-t", "%.3f" % (end - start)', '"-t", "%.3f" % end'),
+    ("the clip is not cropped", CV, '"crop=%d:%d:%d:%d,scale=%d:%d,subtitles=%s" % (cw, ch, x, y, WIDTH, HEIGHT, ass_name)', '"scale=%d:%d,subtitles=%s" % (WIDTH, HEIGHT, ass_name)'),
+    ("the sound is dropped", CV, '"-c:a", "aac", "-b:a", "128k",', '"-an",'),
+    ("a wrong output size is not reported", CV, 'if (info["width"], info["height"]) != (WIDTH, HEIGHT):', "if False:"),
+    ("a wrong codec is not reported", CV, 'if info["codec"] != "h264":', "if False:"),
+    ("a missing sound track is not reported", CV, 'if not info["has_audio"]:', "if False:"),
+    ("a wrong length is not reported", CV, 'if abs(info["seconds"] - want_seconds) > LENGTH_TOLERANCE:', "if False:"),
+    ("a bad spec still runs ffmpeg", CV, "if bad:", "if False:"),
 ]
 
-
 def run_tests(folder):
-    r = subprocess.run([sys.executable, os.path.join(folder, "tests", "test_marketing_lab.py")], capture_output=True, text=True, encoding="utf-8", timeout=60)
-    return r.returncode == 0
+    for name in ("test_marketing_lab.py", "test_clip_video.py"):
+        r = subprocess.run([sys.executable, os.path.join(folder, "tests", name)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+        if r.returncode != 0:
+            return False
+    return True
 
 
 def main():

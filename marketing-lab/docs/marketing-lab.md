@@ -1,6 +1,6 @@
 # Marketing lab
 
-Ad, email and banner copy for the invented shop in `checkout-lab/` (Barako coffee, calamansi honey, a tea sampler and a gift box), a script that checks the copy against channel limits and against the shop's own prices, and a script that draws three promotional graphics from the same words. Nothing here was run as a live campaign: no ad account, no spend and no audience were used, and no click or sales figure is claimed.
+Ad, email and banner copy for the invented shop in `checkout-lab/` (Barako coffee, calamansi honey, a tea sampler and a gift box), a script that checks the copy against channel limits and against the shop's own prices, a script that draws three promotional graphics from the same words, and a script that cuts short vertical clips with burned-in captions out of a long video. Nothing here was run as a live campaign: no ad account, no spend and no audience were used, and no click or sales figure is claimed.
 
 ## The copy
 
@@ -37,15 +37,27 @@ python marketing-lab/scripts/copy_check.py
 |---|---|---|
 | ![feed](assets/feed_1080x1080.png) | ![story](assets/story_1080x1920.png) | ![banner](assets/banner_1200x628.png) |
 
+## The video clip cutter
+
+`scripts/clip_video.py` takes a long video and a list of clips (a name, a start, an end and caption cues counted from the start of the clip, see `clips.example.json`) and writes one 1080 by 1920 MP4 per clip: cut with ffmpeg, cropped to 9:16 around the middle of the frame, with the cues burned in from a generated `.ass` file and the sound kept as AAC. It reads the source with ffprobe first and writes nothing when the list is wrong: a cut past the end of the source, a clip over 60 seconds, a cue outside its clip, cues that overlap, a caption line over 42 characters or more than two lines, braces or a backslash in caption text (they start styling codes in the subtitle format), two clips with one name. After each cut it reads the file back and reports a wrong size, a codec that is not H.264, a missing sound track and a length more than a quarter of a second off.
+
+```bash
+python marketing-lab/scripts/clip_video.py marketing-lab/clips.example.json out
+```
+
+The tests build a 12 second sample video with ffmpeg's own test sources (a grey frame with a red bar on the left edge and a green bar in the middle, and a tone), cut it twice, once with a cue and once with none, and compare the pictures: the red bar must be gone, the green bar must stay, the caption must show while its cue is on and be gone after it, and nothing outside the caption area may change. The checks on the list and the crop maths run without ffmpeg; the group that cuts needs ffmpeg built with libass and says it was skipped when that is missing. CI installs ffmpeg.
+
+It has been run on generated test video only. No real footage, no speech and no face tracking are involved: the crop is always the middle of the frame, and the captions are the text you give it, not a transcript.
 ## Tests
 
-`tests/test_marketing_lab.py` runs offline checks on the limits (both sides of each one), the price, percentage and code rules, the contrast formula and the markup, which must carry every banner line and escape markup in a line. `tests/mutation_check.py` breaks 19 rules in the two scripts one at a time and every break turns a test red.
+`tests/test_marketing_lab.py` runs offline checks on the limits (both sides of each one), the price, percentage and code rules, the contrast formula and the markup, which must carry every banner line and escape markup in a line. `tests/test_clip_video.py` holds the clip cutter's checks. `tests/mutation_check.py` breaks 41 rules in the three scripts one at a time and every break turns a test red.
 
 ```bash
 python marketing-lab/tests/test_marketing_lab.py
+python marketing-lab/tests/test_clip_video.py
 python marketing-lab/tests/mutation_check.py
 ```
 
 ## Limits
 
-The shop and its products are invented and the copy has never run as a live ad, so there is no click-through, conversion or return on spend. The channel limits are the ones the platforms publish today and change from time to time. The graphics are plain text on a colour block, not photography or a drawn brand mark.
+The shop and its products are invented and the copy has never run as a live ad, so there is no click-through, conversion or return on spend. The channel limits are the ones the platforms publish today and change from time to time. The graphics are plain text on a colour block, not photography or a drawn brand mark. The clip cutter ran on generated test video only.
