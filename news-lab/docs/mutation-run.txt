@@ -1,0 +1,42 @@
+PASS baseline: the unbroken lab passes
+PASS the link carries the wrong medium: a test caught it
+PASS the placement is not in the link: a test caught it
+PASS the site is not in the link: a test caught it
+PASS the ranking puts the smallest first: a test caught it
+PASS ties are not in site order: a test caught it
+PASS an inquiry with no site is ranked: a test caught it
+PASS untagged inquiries are counted wrong: a test caught it
+PASS the report hides untagged inquiries: a test caught it
+PASS the report total is wrong: a test caught it
+PASS a blank log line breaks the reader: a test caught it
+PASS a topic match needs every keyword: a test caught it
+PASS a topic match is case sensitive: a test caught it
+PASS an empty keyword list drops everything: a test caught it
+PASS matching is case sensitive: a test caught it
+PASS keywords keep their spaces: a test caught it
+FAIL blank keywords are kept: the tests passed on a broken lab
+PASS the excerpt is not read: a test caught it
+PASS the title is not read: a test caught it
+PASS an item already dropped crashes the filter: a test caught it
+PASS a keyword has to start the text: a test caught it
+PASS the filter keeps everything: a test caught it
+PASS the filter drops everything: a test caught it
+PASS the prune count is not kept: a test caught it
+PASS the prune reads only the title: a test caught it
+PASS the prune deletes matching posts: a test caught it
+PASS every story has the same id: a test caught it
+PASS a batch can be published twice: a test caught it
+PASS an unknown batch is accepted: a test caught it
+PASS the team feed carries every story: a test caught it
+PASS the banner can be cached: a test caught it
+PASS an unknown banner version is taken: a test caught it
+PASS the banner never changes: a test caught it
+PASS reset keeps the logs: a test caught it
+PASS reset keeps the published batches: a test caught it
+PASS an inquiry loses its placement: a test caught it
+PASS a quote page load is not logged: a test caught it
+FAIL the quote form drops the tracking fields: the tests passed on a broken lab
+PASS the banner is not a PNG: a test caught it
+PASS the feed has no dates: a test caught it
+
+37/39 breaks caught

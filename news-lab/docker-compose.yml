@@ -1,0 +1,102 @@
+# Five small WordPress sites and one stand-in publisher in Docker, for two jobs a multi-site content manager does:
+#   1. keep an automated news feed on topic (WP RSS Aggregator on site-1, the publisher's mixed feed from `stub`)
+#   2. run one promotion across all five sites (Advanced Ads, one banner file served by `stub`, one tracking tag per site and placement)
+# The same pattern as maintenance-lab: one MariaDB, WordPress 6 on Apache, WP-CLI as a tools profile.
+name: newslab
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root-local-only
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./scripts/init-databases.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # the publisher's feeds, the banner artwork and the brand's quote request page, all in one small Python server
+  stub:
+    image: python:3.12-slim
+    command: ["python", "-u", "/stub/stub_server.py", "--port", "8200"]
+    ports:
+      - "8200:8200"
+    volumes:
+      - ./stub:/stub
+      - ./logs:/logs
+
+  site-1: &site
+    image: wordpress:6-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8191:80"
+    environment: &wpenv
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp_1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data1:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+  site-2:
+    <<: *site
+    ports: ["8192:80"]
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_2 }
+    volumes: [data2:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  site-3:
+    <<: *site
+    ports: ["8193:80"]
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_3 }
+    volumes: [data3:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  site-4:
+    <<: *site
+    ports: ["8194:80"]
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_4 }
+    volumes: [data4:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  site-5:
+    <<: *site
+    ports: ["8195:80"]
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_5 }
+    volumes: [data5:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+
+  # WP-CLI against each site's own files and database (run with --profile tools)
+  cli-1: &cli
+    image: wordpress:cli
+    profiles: [tools]
+    depends_on: [db]
+    user: "33:33"
+    environment: *wpenv
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: [data1:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  cli-2:
+    <<: *cli
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_2 }
+    volumes: [data2:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  cli-3:
+    <<: *cli
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_3 }
+    volumes: [data3:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  cli-4:
+    <<: *cli
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_4 }
+    volumes: [data4:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+  cli-5:
+    <<: *cli
+    environment: { <<: *wpenv, WORDPRESS_DB_NAME: wp_5 }
+    volumes: [data5:/var/www/html, "./mu-plugins:/var/www/html/wp-content/mu-plugins:ro"]
+
+volumes:
+  dbdata:
+  data1:
+  data2:
+  data3:
+  data4:
+  data5:

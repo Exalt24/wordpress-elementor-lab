@@ -1,0 +1,78 @@
+== python scripts/newslab.py feed-fix
+{
+  "before": 7,
+  "off_topic_before": 4,
+  "removed": 4,
+  "after": 4,
+  "after_off_topic": 0,
+  "new_team_story_present": true,
+  "page_shows_new_team_story": true,
+  "page_shows_off_topic": false
+}
+
+== python scripts/newslab.py promo
+{
+  "sites": {
+    "1": {
+      "banner_urls": [
+        "http://host.docker.internal:8200/banners/promo.png"
+      ],
+      "links": [
+        "http://host.docker.internal:8200/quote?utm_source=site-1&utm_medium=banner&utm_campaign=winter-promo&utm_content=end-of-post",
+        "http://host.docker.internal:8200/quote?utm_source=site-1&utm_medium=banner&utm_campaign=winter-promo&utm_content=top-of-post"
+      ]
+    },
+    "2": {
+      "banner_urls": [
+        "http://host.docker.internal:8200/banners/promo.png"
+      ],
+      "links": [
+        "http://host.docker.internal:8200/quote?utm_source=site-2&utm_medium=banner&utm_campaign=winter-promo&utm_content=end-of-post",
+        "http://host.docker.internal:8200/quote?utm_source=site-2&utm_medium=banner&utm_campaign=winter-promo&utm_content=top-of-post"
+      ]
+    },
+    "3": {
+      "banner_urls": [
+        "http://host.docker.internal:8200/banners/promo.png"
+      ],
+      "links": [
+        "http://host.docker.internal:8200/quote?utm_source=site-3&utm_medium=banner&utm_campaign=winter-promo&utm_content=end-of-post",
+        "http://host.docker.internal:8200/quote?utm_source=site-3&utm_medium=banner&utm_campaign=winter-promo&utm_content=top-of-post"
+      ]
+    },
+    "4": {
+      "banner_urls": [
+        "http://host.docker.internal:8200/banners/promo.png"
+      ],
+      "links": [
+        "http://host.docker.internal:8200/quote?utm_source=site-4&utm_medium=banner&utm_campaign=winter-promo&utm_content=end-of-post",
+        "http://host.docker.internal:8200/quote?utm_source=site-4&utm_medium=banner&utm_campaign=winter-promo&utm_content=top-of-post"
+      ]
+    },
+    "5": {
+      "banner_urls": [
+        "http://host.docker.internal:8200/banners/promo.png"
+      ],
+      "links": [
+        "http://host.docker.internal:8200/quote?utm_source=site-5&utm_medium=banner&utm_campaign=winter-promo&utm_content=end-of-post",
+        "http://host.docker.internal:8200/quote?utm_source=site-5&utm_medium=banner&utm_campaign=winter-promo&utm_content=top-of-post"
+      ]
+    }
+  },
+  "artwork_now": "v2",
+  "distinct_banner_urls": 1
+}
+
+== python scripts/newslab.py traffic
+25 inquiries sent
+
+== python scripts/newslab.py report
+Inquiries by site and placement (25 in total)
+
+1. site-2, top-of-post: 9
+2. site-3, end-of-post: 6
+3. site-1, top-of-post: 4
+4. site-5, end-of-post: 3
+5. site-2, end-of-post: 2
+6. site-4, top-of-post: 1
+

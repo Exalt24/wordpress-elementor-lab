@@ -92,6 +92,10 @@ jobs:
         run: python maintenance-lab/tests/mutation_check.py
       - name: Maintenance lab, PHP syntax
         run: find maintenance-lab/mu-plugins maintenance-lab/feed-src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: News lab, offline tests (tracking links, ranking, the stand-in publisher, the PHP topic filter)
+        run: pip install pytest && python -m pytest news-lab/tests -q -p no:cacheprovider
+      - name: News lab, deliberate breakage check
+        run: python news-lab/tests/mutation_check.py
       - name: Multilingual lab, hreflang audit tests
         run: python multilingual-lab/tests/test_hreflang_audit.py
       - name: Multilingual lab, deliberate breakage check on the audit
