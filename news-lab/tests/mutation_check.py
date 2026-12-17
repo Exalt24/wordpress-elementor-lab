@@ -61,22 +61,31 @@ MUTANTS = [
 ]
 
 
+LAST_OUTPUT = ""
+
+
 def run_tests(folder):
+    global LAST_OUTPUT
     try:
-        return subprocess.run([sys.executable, "-m", "pytest", os.path.join(folder, "tests"), "-q", "-x", "-p", "no:cacheprovider"],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240, cwd=folder).returncode
+        p = subprocess.run([sys.executable, "-m", "pytest", os.path.join(folder, "tests"), "-q", "-x", "-p", "no:cacheprovider"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240, cwd=folder)
+        LAST_OUTPUT = p.stdout[-2000:] + p.stderr[-1000:]
+        return p.returncode
     except subprocess.TimeoutExpired:
         return 124
 
 
 def main():
     base = tempfile.mkdtemp(prefix="news-mut-base-")
+    # mkdtemp makes the folder private (0700); the PHP test mounts it into a docker container that runs as another user
+    os.chmod(base, 0o755)
     failed = []
     try:
         for part in ("scripts", "stub", "mu-plugins", "tests"):
             shutil.copytree(os.path.join(ROOT, part), os.path.join(base, part), ignore=shutil.ignore_patterns("__pycache__"))
         if run_tests(base) != 0:
             print("BASELINE FAIL: the unbroken lab does not pass its tests")
+            print(LAST_OUTPUT)
             return 1
         print("PASS baseline: the unbroken lab passes")
         for rel, name, old, new in MUTANTS:
