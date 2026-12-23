@@ -1,1 +1,3 @@
 build/
+scorm/dist/
+scorm/__pycache__/

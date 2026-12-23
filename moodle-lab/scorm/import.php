@@ -20,6 +20,18 @@ if ($argv[1] === 'grade') {
     exit;
 }
 
+if ($argv[1] === 'setup') {   // setup <shortname> <username>, password in LAB_PW: a fresh course with one enrolled student
+    require_once($CFG->dirroot . '/course/lib.php');
+    require_once($CFG->dirroot . '/user/lib.php');
+    $course = create_course((object)['fullname' => 'SCORM package check', 'shortname' => $argv[2], 'category' => 1, 'numsections' => 1]);
+    $userid = user_create_user((object)['username' => $argv[3], 'password' => getenv('LAB_PW'), 'firstname' => 'Sam', 'lastname' => 'Student',
+        'email' => $argv[3] . '@example.com', 'auth' => 'manual', 'confirmed' => 1, 'mnethostid' => $CFG->mnet_localhost_id]);
+    $manual = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', MUST_EXIST);
+    enrol_get_plugin('manual')->enrol_user($manual, $userid, $DB->get_field('role', 'id', ['shortname' => 'student'], MUST_EXIST));
+    echo json_encode(['courseid' => (int)$course->id]), "\n";
+    exit;
+}
+
 $course = get_course((int)$argv[1]);
 $draft = file_get_unused_draft_itemid();
 get_file_storage()->create_file_from_pathname(['contextid' => context_user::instance($USER->id)->id, 'component' => 'user',
