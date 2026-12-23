@@ -19,7 +19,7 @@ const h = (title, tag, o = {}) => ({ w: 'heading', title, tag, ...o });
 const p = (html, o = {}) => ({ w: 'text', html, ...o });
 const btn = (text, url, o = {}) => ({ w: 'button', text, url, ...o });
 const img = (name) => ({ w: 'image', name });
-const list = (items) => ({ w: 'list', items });
+const list = (items, o = {}) => ({ w: 'list', items, ...o });
 const row = (cols) => ({ row: cols });
 const col = (width, nodes, o = {}) => ({ width, nodes, ...o });
 
@@ -27,7 +27,7 @@ const nav = { bg: C.deep, pad: 18, nodes: [row([
   col(40, [h('Tidewell Kitchens and Baths', 'div', { color: C.white, size: 18, align: 'left' })]),
   col(56, [p('<p style="text-align:right"><a href="/" style="color:#ffffff">Home</a> &nbsp;&nbsp; <a href="/bathrooms/" style="color:#ffffff">Bathrooms</a> &nbsp;&nbsp; <a href="/free-design" style="color:#ffd2b8">Free design</a></p>', { color: C.white })]),
 ])] };
-const foot = { bg: C.deep, pad: 24, nodes: [p('<p style="text-align:center;font-size:13px">Tidewell is an invented brand, built to show an Elementor page and funnel build. It is not a business. Photos from Unsplash.</p>', { color: '#9fb6bc' })] };
+const foot = { bg: C.deep, pad: 24, nodes: [p('<p style="text-align:center;font-size:13px">Tidewell is an invented brand and sells nothing. Photos from Unsplash.</p>', { color: '#9fb6bc' })] };
 
 const card = (title, text) => col(31, [h(title, 'h3', { color: C.ink, size: 22, align: 'left' }), p(`<p>${text}</p>`, { color: C.muted })], { bg: C.white, card: true });
 
@@ -49,7 +49,7 @@ const PAGES = {
       'You send the room and what bothers you about it',
       'A designer measures the room at your home',
       'You get the 3D drawing and a written price to keep',
-    ]), btn('Start your design', '/free-design')] },
+    ], { align: 'center' }), btn('Start your design', '/free-design')] },
     foot,
   ],
   bathrooms: [
@@ -87,11 +87,20 @@ const PAGES = {
   'thank-you': [
     nav,
     { bg: C.sand, pad: 120, nodes: [h('Thank you, your request is in', 'h1', { color: C.ink, size: 40 }),
-      p('<p style="text-align:center">On a live site a designer would now contact you. This one is a demonstration, so nobody will.</p>', { color: C.muted, size: 19 }),
+      p('<p style="text-align:center">Your details are saved. Tidewell is an invented brand, so no visit will be booked.</p>', { color: C.muted, size: 19 }),
       btn('Back to the home page', '/')] },
     foot,
   ],
 };
+
+// Poll every 300 ms and say what was being waited for if it never appears.
+async function until(what, check, tries = 200) {
+  for (let i = 0; i < tries; i++) {
+    if (await Promise.resolve().then(check).catch(() => false)) return;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  throw new Error('gave up waiting for ' + what);
+}
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
@@ -101,12 +110,14 @@ const PAGES = {
   await page.goto(BASE + '/wp-login.php');
   await page.fill('#user_login', 'admin');
   await page.fill('#user_pass', 'admin-local-only');
-  await page.click('#wp-submit');
-  await page.waitForURL(/wp-admin/);
+  await page.click('#wp-submit', { noWaitAfter: true });
+  await until('the admin after sign-in', () => /wp-admin/.test(page.url()));
+  console.log('signed in');
   for (const [slug, sections] of Object.entries(PAGES)) {
     if (only.length && !only.includes(slug)) continue;
-    await page.goto(`${BASE}/wp-admin/post.php?post=${state.pages[slug]}&action=elementor`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.elementor && window.$e && elementor.documents && elementor.documents.getCurrent() && elementor.getPreviewContainer && document.querySelector('#elementor-preview-iframe')?.contentDocument?.querySelector('.elementor'), null, { timeout: 90000 });
+    await page.goto(`${BASE}/wp-admin/post.php?post=${state.pages[slug]}&action=elementor`, { waitUntil: 'commit' });
+    await until(`the editor for ${slug}`, () => page.evaluate(() => !!(window.elementor && window.$e && elementor.documents && elementor.documents.getCurrent() && elementor.getPreviewContainer && document.querySelector('#elementor-preview-iframe')?.contentDocument?.querySelector('.elementor'))));
+    console.log(`editor open for ${slug}`);
     await page.waitForTimeout(3000); // fixed-wait-ok: the editor finishes wiring its command handlers after the preview appears
     const count = await page.evaluate(({ sections, C, images }) => {
       const px = (n) => ({ unit: 'px', size: n });
@@ -130,7 +141,7 @@ const PAGES = {
         if (n.w === 'text') widget(parent, 'text-editor', { editor: n.html, text_color: n.color, ...type(n.size) });
         if (n.w === 'button') widget(parent, 'button', { text: n.text, link: { url: n.url }, align: n.align || 'center', background_color: C.accent, button_text_color: '#ffffff', ...type(17, '700'), border_radius: box(8, 8, 8, 8), text_padding: box(16, 30, 16, 30) });
         if (n.w === 'image') widget(parent, 'image', { image: images[n.name], image_size: 'large', width: { unit: '%', size: 100 }, height: px(n.name === 'bathroom' ? 460 : 360), 'object-fit': 'cover', image_border_radius: box(14, 14, 14, 14) });
-        if (n.w === 'list') widget(parent, 'icon-list', { icon_list: n.items.map((text, i) => ({ text, selected_icon: { value: 'fas fa-check', library: 'fa-solid' }, _id: `li${i}a${text.length}` })), icon_color: C.accent, text_color: C.ink, text_indent: px(10), space_between: px(10) });
+        if (n.w === 'list') widget(parent, 'icon-list', { icon_list: n.items.map((text, i) => ({ text, selected_icon: { value: 'fas fa-check', library: 'fa-solid' }, _id: `li${i}a${text.length}` })), icon_color: C.accent, text_color: C.ink, text_indent: px(10), space_between: px(10), ...(n.align ? { icon_align: n.align } : {}) });
         if (n.w === 'html') widget(parent, 'html', { html: n.html });
       };
       const root = elementor.getPreviewContainer();
@@ -143,8 +154,11 @@ const PAGES = {
       }
       return root.children.length;
     }, { sections, C, images: state.images });
-    await page.evaluate(async () => { await $e.run('document/save/publish'); });
-    await page.waitForFunction(() => !elementor.saver.isSaving && !elementor.saver.isEditorChanged(), null, { timeout: 60000 });
+    console.log(`${slug}: ${count} sections added, publishing`);
+    // The command's own promise resolves when the save request has been answered; the editor's "changed" flag is not a reliable signal
+    // here, so the proof that it saved is the published page read back by scripts/export_site.py.
+    const saved = await page.evaluate(async () => { await $e.run('document/save/publish'); return elementor.documents.getCurrent().config.status.value; });
+    if (saved !== 'publish') throw new Error(`${slug} saved with status ${saved}`);
     await page.waitForTimeout(1500); // fixed-wait-ok: the preview repaints after the save
     await page.screenshot({ path: path.join(out, `editor-${slug}.png`) });
     console.log(`${slug}: ${count} sections published from the editor`);

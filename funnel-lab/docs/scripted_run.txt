@@ -1,0 +1,35 @@
+Scripted run against https://tidewell-funnel.pages.dev on 2026-12-23. All traffic below is the script's own (utm_source=scripted_test),
+so it shows that the split, storage and report work, not which page converts better.
+
+PASS  home on desktop: "A kitchen or bathroom drawn around the way you use it", 200, overflow 0px, broken images 0
+PASS  bathrooms on desktop: "Bathroom design", 200, overflow 0px, broken images 0
+PASS  lp-a on desktop: "Get a free design for your kitchen or bathroom", 200, overflow 0px, broken images 0
+PASS  lp-b on desktop: "Book a designer to measure your room", 200, overflow 0px, broken images 0
+PASS  thank-you on desktop: "Thank you, your request is in", 200, overflow 0px, broken images 0
+PASS  home on phone: "A kitchen or bathroom drawn around the way you use it", 200, overflow 0px, broken images 0
+PASS  bathrooms on phone: "Bathroom design", 200, overflow 0px, broken images 0
+PASS  lp-a on phone: "Get a free design for your kitchen or bathroom", 200, overflow 0px, broken images 0
+PASS  lp-b on phone: "Book a designer to measure your room", 200, overflow 0px, broken images 0
+PASS  thank-you on phone: "Thank you, your request is in", 200, overflow 0px, broken images 0
+PASS  200 new visitors split a=98 b=102
+PASS  20 returns with the b cookie all got b
+PASS  lead 1: version a, direct, reached /thank-you/
+PASS  lead 2: version a, via-home, reached /thank-you/
+PASS  lead 3: version b, direct, reached /thank-you/
+PASS  lead 4: version b, via-home, reached /thank-you/
+PASS  a bad email is refused with 422
+PASS  an unknown version is refused with 422
+PASS  a filled honeypot gets the usual redirect (and must not be stored)
+all checks passed
+
+python funnel-lab/scripts/report.py
+Last 7 days
+  Version A: 98 visitors, 2 leads, 2.0%
+  Version B: 102 visitors, 2 leads, 2.0%
+No winner yet: each version needs at least 100 visitors.
+
+python funnel-lab/scripts/report.py --exclude scripted_test
+Last 7 days
+  Version A: 0 visitors, 0 leads, 0.0%
+  Version B: 0 visitors, 0 leads, 0.0%
+No winner yet: each version needs at least 100 visitors.

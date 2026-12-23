@@ -149,3 +149,10 @@ jobs:
         run: python security-lab/tests/mutation_check.py
       - name: Security lab, shell script syntax
         run: for f in security-lab/scripts/*.sh; do bash -n "$f"; done
+      - name: Funnel lab, split and lead rules, report verdict and deliberate breakage check
+        run: |
+          node --test funnel-lab/tests/funnel.test.js
+          python funnel-lab/tests/test_report.py
+          python funnel-lab/tests/mutation_check.py
+          node --check funnel-lab/scripts/build_funnel.cjs
+          node --check funnel-lab/scripts/live_check.cjs
