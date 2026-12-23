@@ -1,0 +1,58 @@
+{
+  "id": "sop-from-a-recording",
+  "title": "Turn a recorded walkthrough into an SOP",
+  "pass_score": 80,
+  "lessons": [
+    {
+      "title": "Watch once for the outcome",
+      "objective": "Name what is true when the task is finished.",
+      "paragraphs": [
+        "Play the recording from start to end without writing steps. Write one sentence that says what is true when the task is done, for example: the new client has a folder, an invoice and a kickoff date.",
+        "That sentence is the test for every step you write later. A step that does not move the reader toward it belongs in a note or gets cut."
+      ]
+    },
+    {
+      "title": "Write one action per step",
+      "objective": "Split speech into steps a reader can tick off.",
+      "paragraphs": [
+        "Watch again and pause at every click or decision. Start each step with a verb and name the screen or button exactly as it is labelled.",
+        "Where the speaker says \"it depends\", write the question and give each answer its own short branch."
+      ]
+    },
+    {
+      "title": "Test it without the video",
+      "objective": "Prove the document works on its own.",
+      "paragraphs": [
+        "Close the recording and follow your own document on a test record. Mark every place where you had to remember something from the video.",
+        "Add the missing detail, then ask a second person to run it. Their first question is your next edit."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What do you write before any step?",
+      "options": ["The list of tools on screen", "One sentence saying what is true when the task is done", "The name of the person in the recording"],
+      "answer": 1
+    },
+    {
+      "question": "How should a step start?",
+      "options": ["With a verb", "With the date", "With a warning"],
+      "answer": 0
+    },
+    {
+      "question": "The speaker says \"it depends\". What goes in the document?",
+      "options": ["Skip that part", "Copy the words as spoken", "The question, with a short branch for each answer"],
+      "answer": 2
+    },
+    {
+      "question": "How do you know the SOP is finished?",
+      "options": ["Someone follows it without the video and reaches the result", "It is longer than the recording is", "The spelling check passes"],
+      "answer": 0
+    },
+    {
+      "question": "Where do you test the steps?",
+      "options": ["On a live client record", "On a test record", "In your head"],
+      "answer": 1
+    }
+  ]
+}
