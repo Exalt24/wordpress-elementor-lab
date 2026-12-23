@@ -1,0 +1,4 @@
+.pages.json
+__pycache__/
+
+.wrangler/
