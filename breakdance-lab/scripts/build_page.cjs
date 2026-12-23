@@ -44,6 +44,7 @@ const shots = process.argv[2] || path.join(lab, 'docs');
         await page.locator('.v-field').filter({ has: page.locator('input[role=combobox]') }).first().click();
         await page.getByText('h1', { exact: true }).last().click();
       }
+      if (item.link) await page.getByPlaceholder('Paste or type an URL').fill(item.link);
       await canvas.getByText(item.text, { exact: true }).waitFor();
     }
   }
