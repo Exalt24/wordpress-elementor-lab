@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Stand up the local WordPress for the funnel pages: the repo's docker-compose services, Elementor, Hello Elementor, the two photos and
-the five empty page shells. Writes funnel-lab/.pages.json (page ids and media URLs) for scripts/build_funnel.cjs. Safe to run twice."""
+the five empty page shells. Writes funnel-lab/.pages.json (page ids and media URLs) for scripts/build_funnel.cjs. Safe to run twice.
+With --shop it also installs WooCommerce, CartFlows and Split Test For Elementor and builds the design visit checkout flow."""
 import json
 import subprocess
 import sys
@@ -30,7 +31,20 @@ def compose(*args, check=True):
 
 
 def wp(*args, check=True):
-    return compose("run", "--rm", "-T", "cli", "wp", "--path=/var/www/html", *args, check=check).stdout.strip()
+    # WooCommerce needs more memory than the cli image gives PHP, and some commands start a second PHP process, so the limit is an ini file.
+    ini = f"{LAB / 'php-memory.ini'}:/usr/local/etc/php/conf.d/memory.ini:ro"
+    return compose("run", "--rm", "-T", "-v", ini, "cli", "wp", "--path=/var/www/html", *args, check=check).stdout.strip()
+
+
+def shop():
+    """The job asks for CartFlows with WooCommerce and for Split Test For Elementor; all three are the free plugins."""
+    compose("cp", str(LAB / "php-memory.ini"), "wordpress:/usr/local/etc/php/conf.d/memory.ini")
+    compose("restart", "wordpress")
+    # The newest WooCommerce asks for a newer WordPress than the lab image runs.
+    wp("plugin", "install", "woocommerce", "--version=10.4.3", "--activate")
+    wp("plugin", "install", "cartflows", "split-test-for-elementor", "--activate")
+    compose("cp", str(LAB / "scripts" / "cartflows_setup.php"), "wordpress:/var/www/html/cartflows_setup.php")
+    print(wp("eval-file", "/var/www/html/cartflows_setup.php"))
 
 
 def main():
@@ -65,6 +79,8 @@ def main():
     wp("option", "update", "page_on_front", str(state["pages"]["home"]))
     (LAB / ".pages.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
     print(json.dumps(state))
+    if "--shop" in sys.argv[1:]:
+        shop()
 
 
 if __name__ == "__main__":

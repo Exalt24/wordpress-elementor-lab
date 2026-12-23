@@ -1,0 +1,8 @@
+name = "crumb-and-co-bakery"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tidewell-funnel"
+database_id = "fd6d4cbe-7eec-4a55-9f5d-de7e9bf6de86"

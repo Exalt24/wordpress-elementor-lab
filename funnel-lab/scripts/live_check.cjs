@@ -32,7 +32,8 @@ const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'F
       const problems = [];
       page.on('pageerror', (e) => problems.push(e.message));
       page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
-      page.on('requestfailed', (r) => problems.push(`failed ${r.url()} ${r.failure()?.errorText}`));
+      // GA4 and Clarity beacons are cut off when the page closes, so only this site's own files count.
+      page.on('requestfailed', (r) => r.url().startsWith(BASE) && problems.push(`failed ${r.url()} ${r.failure()?.errorText}`));
       const response = await page.goto(`${BASE}${url}?${TAG}`);
       await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
       const seen = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, broken: [...document.images].filter((i) => !i.naturalWidth).length, h1: document.querySelector('h1')?.textContent.trim() }));
@@ -79,7 +80,8 @@ const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'F
       await page.selectOption('select[name="room"]', variant === 'a' ? 'kitchen' : 'bathroom');
       await page.click('.tw-form button[type="submit"]');
       await page.waitForURL(/thank-you/);
-      check(true, `lead ${n}: version ${variant}, ${route}, reached ${new URL(page.url()).pathname}`);
+      const reached = new URL(page.url());
+      check(reached.searchParams.get('v') === variant, `lead ${n}: version ${variant}, ${route}, reached ${reached.pathname}${reached.search}`);
       await context.close();
     }
   }

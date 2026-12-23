@@ -4,6 +4,7 @@
 Every stylesheet, script, image and font the pages load from WordPress is downloaded and the addresses are rewritten to the site root.
 The two landing page versions are written to /lp-a/ and /lp-b/; functions/free-design.js serves one of them at /free-design.
 Run scripts/build_funnel.cjs first. Exit 1 if any referenced file is missing or a local address is left in the output."""
+import contextlib
 import posixpath
 import re
 import shutil
@@ -21,9 +22,12 @@ PAGES = {"home": "", "bathrooms": "bathrooms", "lp-a": "lp-a", "lp-b": "lp-b", "
 ASSET = re.compile(r"""(?:http:\\?/\\?/localhost:8087)?((?:\\?/)(?:wp-content|wp-includes)\\?/[^"'\s()<>,?#]{1,300}\.[a-zA-Z0-9]{2,5})(\?[^"'\s()<>,]{0,200})?""")
 CSS_URL = re.compile(r"""url\(\s{0,20}['"]?(?!data:|https?:)([^'")?#]{1,300})[^'")]{0,300}['"]?\s{0,20}\)""")
 
+HEADERS = {}
+
 
 def fetch(path):
-    with urllib.request.urlopen(BASE + urllib.parse.quote(path, safe="/%"), timeout=60) as response:
+    request = urllib.request.Request(BASE + urllib.parse.quote(path, safe="/%"), headers=HEADERS)
+    with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
 
@@ -48,24 +52,27 @@ def script_chunks():
     return [f"/{folder}/{name}" for name in run.stdout.split() if name.endswith(".min.js")]
 
 
-def main():
-    shutil.rmtree(OUT, ignore_errors=True)
-    queue, seen, missing = [], set(), []
+@contextlib.contextmanager
+def only_plugins(*keep):
+    """The shop, checkout and split test plugins add their own styles and scripts to every page, so the export's requests load without them.
+
+    wp/mu-plugins/export-plugins.php filters the plugin list for requests that carry the header, so nothing is switched off in the database."""
+    HEADERS["X-Export-Plugins"] = ",".join(keep)
+    try:
+        yield
+    finally:
+        HEADERS.clear()
+
+
+def download(queue, out):
+    """Fetch every queued asset, and whatever its stylesheets point at, into the output folder. Returns what was missing."""
+    seen, missing = set(), []
 
     def localise(text):
         for match in ASSET.finditer(text):
             queue.append(match.group(1).replace("\\/", "/"))
         return text.replace("http:\\/\\/localhost:8087", "").replace("http://localhost:8087", "")
 
-    for slug, folder in PAGES.items():
-        html = fetch(f"/{folder}/" if folder else "/").decode("utf-8")
-        html = localise(clean_head(html))
-        if slug.startswith("lp-"):
-            html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-        target = OUT / folder / "index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html, encoding="utf-8", newline="\n")
-    queue.extend(script_chunks())
     while queue:
         path = queue.pop()
         if path in seen:
@@ -84,9 +91,39 @@ def main():
                     ref = posixpath.normpath(posixpath.join(posixpath.dirname(path), ref))
                 queue.append(ref)
             body = localise(text).encode("utf-8")
-        target = OUT / path.lstrip("/")
+        target = out / path.lstrip("/")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
+    return missing
+
+
+def main():
+    with only_plugins("elementor"):
+        export()
+
+
+def export():
+    shutil.rmtree(OUT, ignore_errors=True)
+    queue = []
+
+    def localise(text):
+        for match in ASSET.finditer(text):
+            queue.append(match.group(1).replace("\\/", "/"))
+        return text.replace("http:\\/\\/localhost:8087", "").replace("http://localhost:8087", "")
+
+    for slug, folder in PAGES.items():
+        html = fetch(f"/{folder}/" if folder else "/").decode("utf-8")
+        html = localise(clean_head(html))
+        variant = ""
+        if slug.startswith("lp-"):
+            html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+            variant = f' data-variant="{slug[-1]}"'
+        html = html.replace("</head>", f'<script src="/track.js"{variant}></script>\n</head>', 1)
+        target = OUT / folder / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8", newline="\n")
+    queue.extend(script_chunks())
+    missing = download(queue, OUT)
     shutil.copytree(LAB / "static", OUT, dirs_exist_ok=True)
     left = [str(p.relative_to(OUT)) for p in OUT.rglob("*.html") if "localhost" in p.read_text(encoding="utf-8")]
     files = [p for p in OUT.rglob("*") if p.is_file()]

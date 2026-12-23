@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-12-14
+updated: 2026-12-23
 ---
 *A site designed by Lovable, rebuilt as a real Elementor page on the lab WordPress: same layout, fonts, colours, hover and scroll animations, a working contact form, and a phone layout.*
 
@@ -22,6 +22,8 @@ A Lovable project was generated from one prompt (a one page site for a neighbour
 `bash lovable-lab/scripts/run_lab.sh` stands up the lab and does all of it. On the last runs it took 55 to 58 seconds, Docker images already pulled.
 
 ![The same two pages at phone width](docs/side_by_side_phone.png)
+
+The Elementor page is also live as a static copy at https://crumb-and-co-bakery.pages.dev. `python lovable-lab/scripts/export_static.py` writes it, its form posts to a Cloudflare Pages function (`live/functions/api/message.js`) that stores the message in D1, and `node lovable-lab/scripts/live_check.cjs ./shots` checks it at 1280 and 390 pixels and sends one tagged message.
 
 ## What matched and what did not
 

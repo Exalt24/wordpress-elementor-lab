@@ -156,3 +156,11 @@ jobs:
           python funnel-lab/tests/mutation_check.py
           node --check funnel-lab/scripts/build_funnel.cjs
           node --check funnel-lab/scripts/live_check.cjs
+          node --check funnel-lab/scripts/analytics_run.cjs
+          node --check funnel-lab/scripts/split_plugin_run.cjs
+          node --check funnel-lab/scripts/cartflows_order.cjs
+          node --check funnel-lab/static/track.js
+          node --check funnel-lab/functions/api/lead.js
+          node --check lovable-lab/scripts/live_check.cjs
+          node --check lovable-lab/live/functions/api/message.js
+          python -m py_compile funnel-lab/scripts/export_site.py funnel-lab/scripts/setup.py lovable-lab/scripts/export_static.py
