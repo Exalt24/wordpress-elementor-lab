@@ -21,3 +21,10 @@ PASS
 ## The same topic in Articulate Rise 360
 
 A one lesson Rise course (a numbered list block), published from Rise as a standard SCORM 1.2 package, imported into the same Moodle and read as a student. Moodle recorded cmi.core.lesson_status as passed and kept the lesson location.
+
+## Course materials for the same topic in Canva
+
+Two learner materials made in Canva on the free plan, each starting from a free Canva template with the text written for this course:
+
+- [a one page infographic](../canva/sop-infographic.png) of the six steps
+- [a four slide deck](../canva/sop-slides.pdf): cover, objectives, the six steps and a practice task
