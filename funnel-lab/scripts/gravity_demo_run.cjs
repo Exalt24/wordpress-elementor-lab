@@ -23,7 +23,7 @@ const SHOWN = { kitchen: ['Kitchen layout'], bathroom: ['Bathroom change'], both
     const page = await context.newPage();
     await page.goto(`${url}?v=${variant}&utm_source=scripted_test&utm_medium=demo&utm_campaign=gravity`, { waitUntil: 'networkidle' });
     const form = page.locator('.gform_wrapper');
-    const sample = { Name: `Scripted Test ${i + 1}`, Email: `scripted-gravity-${i + 1}@example.com`, Postcode: '0000 AA' };
+    const sample = { Name: `Scripted Test ${i + 1}`, Email: `scripted-gravity-${i + 1}@example.org`, Postcode: '0000 AA' };
     for (const [label, value] of Object.entries(sample)) await form.getByLabel(label).fill(value);
     await form.getByLabel('Which room?').selectOption(room);
     const shown = [];
@@ -39,7 +39,10 @@ const SHOWN = { kitchen: ['Kitchen layout'], bathroom: ['Bathroom change'], both
     console.log(`${ok ? 'PASS' : 'FAIL'}  entry ${i + 1}: version ${variant}, room ${room}, extra questions shown: ${shown.join(' + ')}`);
     if (room === 'both') await form.screenshot({ path: path.join(out, 'gravity-form-filled.png') });
     await form.getByRole('button', { name: 'Request my free design' }).click();
-    await page.getByText('Thank you, your request is in.').waitFor({ timeout: 10000 });
+    await page.getByText('Thank you, your request is in.').waitFor({ timeout: 10000 }).catch(async (e) => {
+      await page.screenshot({ path: path.join(out, 'gravity-failed.png'), fullPage: true });
+      throw e;
+    });
     await context.close();
   }
   await browser.close();

@@ -159,6 +159,8 @@ jobs:
           node --check funnel-lab/scripts/analytics_run.cjs
           node --check funnel-lab/scripts/split_plugin_run.cjs
           node --check funnel-lab/scripts/cartflows_order.cjs
+          node --check funnel-lab/scripts/gravity_demo_run.cjs
+          python -m json.tool funnel-lab/gravity-form.json > /dev/null
           node --check funnel-lab/static/track.js
           node --check funnel-lab/functions/api/lead.js
           node --check lovable-lab/scripts/live_check.cjs

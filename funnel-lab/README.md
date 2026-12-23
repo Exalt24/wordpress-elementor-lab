@@ -24,6 +24,12 @@ The same two landing pages also run under Split Test For Elementor (free), with 
 
 ![The CartFlows checkout step for the design visit](docs/cartflows-checkout.png)
 
+## Gravity Forms
+
+The same lead form is also built in Gravity Forms 3.3.0: version and UTM source, medium and campaign in hidden fields filled from the address, a kitchen or bathroom question shown by conditional logic, and an email notification to the site owner. It ran on a temporary 7-day demo site from GravityKit, a Gravity Forms certified developer, not on the live funnel. The export is [gravity-form.json](gravity-form.json) and the four test entries are [docs/gravity_entries.csv](docs/gravity_entries.csv).
+
+![One Gravity Forms entry with its test version and UTM source](docs/gravity-entry.png)
+
 ## Checked
 
 All traffic on 2026-12-23 was scripted and tagged `scripted_test`, so none of it says which page converts better.
@@ -32,6 +38,7 @@ All traffic on 2026-12-23 was scripted and tagged `scripted_test`, so none of it
 - GA4 Realtime report after 16 visits and 6 submissions: 16 `variant_view`, 7 `generate_lead`, 8 users on version a and 8 on version b.
 - Clarity live recordings listed the same visits, landing page and `/thank-you/?v=` entries included.
 - Split Test For Elementor: its statistics screen matched the 40 scripted visitors and 10 conversions.
+- Gravity Forms: 4 entries from `gravity_demo_run.cjs` read back with the right version and source, and each room choice showed only its own questions. Each entry notes that WordPress passed the notification to the sending server; no email reached the inbox from the demo site.
 - CartFlows: scripted orders read back from WooCommerce as processing, €45.00, cash on delivery, with the flow and checkout step ids.
 
 ## Run it
@@ -51,7 +58,8 @@ To deploy, create a D1 database, put its id in `wrangler.toml`, apply `schema.sq
 
 ## Limits
 
-- Elementor Pro, Gravity Forms and ConvertBox are paid and not used: the form is an HTML widget.
+- Elementor Pro and ConvertBox are paid and not used. Elementor's pricing page shows no free trial, only a 30-day money-back guarantee on annual plans.
+- The live funnel's form is an HTML widget, since Gravity Forms needs a licence on a site of your own.
 - No CRM is connected, and leads stay in D1. On the Bitrix24 free plan the inbound webhook, local apps and CRM forms answer "Not available on your current plan" or ask for a paid plan.
 - The live split is the Pages function. The plugin and the CartFlows checkout need a running WordPress, so they are on the local copy only.
 - GA4 and Clarity load without a consent banner; a site with real European visitors needs one.

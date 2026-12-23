@@ -1,0 +1,5 @@
+Entry Id,Entry Date,Name,Email,Postcode,Which room?,Kitchen layout,Bathroom change,Test version,UTM source,UTM medium,UTM campaign
+9856,2026-12-23 07:27:53,Scripted Test 1,scripted-gravity-1@example.org,0000 AA,kitchen,l-shape,,a,scripted_test,demo,gravity
+9857,2026-12-23 07:27:57,Scripted Test 2,scripted-gravity-2@example.org,0000 AA,bathroom,,walk-in-shower,a,scripted_test,demo,gravity
+9858,2026-12-23 07:28:01,Scripted Test 3,scripted-gravity-3@example.org,0000 AA,both,l-shape,walk-in-shower,b,scripted_test,demo,gravity
+9859,2026-12-23 07:28:04,Scripted Test 4,scripted-gravity-4@example.org,0000 AA,kitchen,l-shape,,b,scripted_test,demo,gravity
