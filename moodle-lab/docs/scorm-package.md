@@ -17,3 +17,7 @@ player says: You scored 100%. Passed.
 gradebook: 100
 PASS
 ```
+
+## The same topic in Articulate Rise 360
+
+A one lesson Rise course (a numbered list block), published from Rise as a standard SCORM 1.2 package, imported into the same Moodle and read as a student. Moodle recorded cmi.core.lesson_status as passed and kept the lesson location.
