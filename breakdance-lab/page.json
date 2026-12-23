@@ -1,0 +1,13 @@
+{
+  "sections": [
+    [
+      {"element": "Heading", "tag": "h1", "text": "Website care for busy small businesses"},
+      {"element": "Text", "text": "Updates, backups and fixes for your WordPress site, with one person who answers when something breaks."},
+      {"element": "Button", "text": "Ask about a care plan"}
+    ],
+    [
+      {"element": "Heading", "tag": "h2", "text": "What happens each month"},
+      {"element": "Text", "text": "Plugins and themes are updated after a backup, the forms are sent a test message, and you get a short note of what changed."}
+    ]
+  ]
+}
