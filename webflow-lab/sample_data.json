@@ -1,0 +1,17 @@
+{
+  "collection": {
+    "displayName": "Workshops",
+    "singularName": "Workshop",
+    "slug": "workshops",
+    "fields": [
+      {"displayName": "Summary", "type": "PlainText"},
+      {"displayName": "Price", "type": "Number"},
+      {"displayName": "Starts On", "type": "DateTime"}
+    ]
+  },
+  "items": [
+    {"name": "Wheel throwing for beginners", "slug": "wheel-throwing-beginners", "summary": "Centre, open and pull a first bowl. Clay and firing included.", "price": 48, "starts-on": "2027-01-16T10:00:00.000Z"},
+    {"name": "Hand built planters", "slug": "hand-built-planters", "summary": "Slab building a planter with a drainage tray.", "price": 36, "starts-on": "2027-01-23T13:00:00.000Z"},
+    {"name": "Glazing evening", "slug": "glazing-evening", "summary": "Dip and brush glazes on bisque pieces from an earlier class.", "price": 22, "starts-on": "2027-02-04T18:30:00.000Z"}
+  ]
+}

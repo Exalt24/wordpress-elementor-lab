@@ -47,6 +47,12 @@ jobs:
         run: |
           node --check scripts/verify_in_editor.cjs
           node --check scripts/editor_compare.cjs
+      - name: Webflow lab, client and webhook receiver tests, seeded runs and deliberate breakage check
+        run: |
+          python webflow-lab/tests/test_webflow.py
+          python webflow-lab/tests/test_properties.py
+          python webflow-lab/tests/mutation_check.py
+          node --check webflow-lab/tests/sdk_crosscheck.cjs
       - name: Breakdance lab, published page check and browser script syntax
         run: |
           python breakdance-lab/tests/test_check_page.py
