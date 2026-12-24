@@ -157,6 +157,12 @@ def similar_text(a, b):
     return difflib.SequenceMatcher(None, " ".join(words_of(a)), " ".join(words_of(b))).ratio()
 
 
+def said_keys(words):
+    """Every token of the transcript, and every neighbouring two written as one, folded as a code is."""
+    toks = [x["t"] for x in tokens(words)]
+    return {code_key(t) for t in toks} | {code_key(a + b) for a, b in zip(toks, toks[1:])}
+
+
 # ---------- screen events ----------
 
 def same_reading(a, b):

@@ -32,7 +32,7 @@ FPS = 5.0
 OCR_SHORT_SIDE = 720      # frames are read with their shorter side at this many pixels, so landscape text is not shrunk away
 BRIGHT = 190              # captions are read as white or yellow text: pixels with red and green both above this become ink
 MIN_CONFIDENCE = 50.0
-MIN_CONFIDENCE_WITH_DIGIT = 30.0   # a code such as PAWS15 is no dictionary word, so Tesseract scores a correct reading low
+MIN_CONFIDENCE_IF_SAID = 30.0     # a code such as PAWS15 is no dictionary word, so Tesseract scores a correct reading low
 MIN_WORD_HEIGHT = 12
 STROKE_RADIUS = 14        # bright areas wider than twice this are background, not letter strokes
 
@@ -62,9 +62,10 @@ def probe(path):
 
 # ---------- screen ----------
 
-def lines_from_tsv(tsv):
+def lines_from_tsv(tsv, said=frozenset()):
     """Tesseract's word table as lines of text, each with the height of its middle in pixels. Words are grouped by where they sit, since sparse
-    reading often puts each word in a block of its own."""
+    reading often puts each word in a block of its own. A doubtful reading of a word with a digit is kept only when the voice says the same
+    (said, from qc_rules.said_keys). Keeping every doubtful one let misreadings through."""
     words = []
     for row in tsv.splitlines()[1:]:
         cell = row.split("\t")
@@ -72,8 +73,8 @@ def lines_from_tsv(tsv):
             continue
         text = cell[11].strip()
         left, top, width, height, conf = int(cell[6]), int(cell[7]), int(cell[8]), int(cell[9]), float(cell[10])
-        floor = MIN_CONFIDENCE_WITH_DIGIT if len(text) >= 3 and any(c.isdigit() for c in text) else MIN_CONFIDENCE
-        if conf < floor or height < MIN_WORD_HEIGHT or not any(c.isalnum() for c in text):
+        confirmed = conf >= MIN_CONFIDENCE_IF_SAID and any(c.isdigit() for c in text) and rules.code_key(text) in said
+        if (conf < MIN_CONFIDENCE and not confirmed) or height < MIN_WORD_HEIGHT or not any(c.isalnum() for c in text):
             continue
         words.append({"text": text, "x": left, "y": top + height / 2.0, "h": height})
     lines = []
@@ -101,11 +102,11 @@ def ink_filter(fps, width, height):
     last step a bright bar behind a caption becomes a black block that upsets Tesseract's page layout."""
     scale = "%d:-2" % OCR_SHORT_SIDE if width <= height else "-2:%d" % OCR_SHORT_SIDE
     solid = ",".join(["erosion"] * STROKE_RADIUS + ["dilation"] * STROKE_RADIUS)
-    return ("fps=%g,scale=%s,format=gbrp,extractplanes=g+r[g][r];[g][r]blend=all_mode=darken,lut=y='if(gt(val,%d),255,0)',"
+    return ("fps=%g,scale=%s,format=gbrp,extractplanes=r+g[r][g];[r][g]blend=all_mode=darken,lut=y='if(gt(val,%d),255,0)',"
             "split[all][copy];[copy]%s[solid];[all][solid]blend=all_mode=subtract,negate" % (fps, scale, BRIGHT, solid))
 
 
-def read_screen(video, media, fps, band_top, work):
+def read_screen(video, media, fps, band_top, work, said=frozenset()):
     run_tool(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", ink_filter(fps, media["width"], media["height"]), os.path.join(work, "f%05d.png")])
     height = OCR_SHORT_SIDE * max(1.0, media["height"] / media["width"])
     names = sorted(n for n in os.listdir(work) if n.endswith(".png"))
@@ -119,7 +120,7 @@ def read_screen(video, media, fps, band_top, work):
 
     def read(item):
         digest, name = item
-        return digest, lines_from_tsv(run_tool([exe, os.path.join(work, name), "stdout", "--psm", "11", "-l", "eng", "tsv"], env=env))
+        return digest, lines_from_tsv(run_tool([exe, os.path.join(work, name), "stdout", "--psm", "11", "-l", "eng", "tsv"], env=env), said)
 
     with ThreadPoolExecutor(max_workers=max(2, (os.cpu_count() or 4) // 2)) as pool:
         read_lines = dict(pool.map(read, unique.items()))
@@ -229,7 +230,7 @@ def run_check(video, brief_path, out_dir, model_name="small.en", fps=FPS, hear=N
     media = probe(video)
     words = rules.trim_to_sound((hear or transcribe)(video, model_name), silences(video)) if media["has_audio"] else []
     with tempfile.TemporaryDirectory(prefix="videoqc_") as work:
-        events = read_screen(video, media, fps, brief.get("caption_band_top", rules.DEFAULTS["caption_band_top"]), work)
+        events = read_screen(video, media, fps, brief.get("caption_band_top", rules.DEFAULTS["caption_band_top"]), work, rules.said_keys(words))
     issues = rules.check(media, words, events, brief)
     for i in issues:
         i["thumbnail"] = thumbnail(video, (i["start"] + i["end"]) / 2.0, media)

@@ -2,7 +2,9 @@
 """Deliberate breakage check for the marketing lab.   python marketing-lab/tests/mutation_check.py
 
 Copies the lab to a temporary folder, breaks one rule in one of its scripts at a time and runs the offline tests.
-A break is caught only when a test goes red. The unbroken copy must pass first and each break must match exactly one place in its file.
+A break is caught only when a test goes red. The unbroken copy must pass every test file first and each break must match exactly one place in
+its file. A broken copy then runs only the test file of the script it broke, and renders the checker's video only where nothing else would see
+the break, so the whole check stays inside a CI job.
 """
 import os
 import shutil
@@ -96,18 +98,26 @@ MUTANTS = [
     ("an unknown id is accepted", QR, "if unknown:", "if False:"),
     ("a second run forgets the decisions", VQ, "issues = rules.carry_over(issues, old[\"issues\"])", "pass"),
     ("headline text is read as a caption", VQ, "if x[\"y\"] >= band_top * height)", "if x[\"y\"] >= 0)"),
-    ("low confidence words are kept", VQ, "if conf < floor or", "if"),
-    ("a code read with low confidence is dropped", VQ, "MIN_CONFIDENCE_WITH_DIGIT = 30.0", "MIN_CONFIDENCE_WITH_DIGIT = 50.0"),
+    ("low confidence words are kept", VQ, "if (conf < MIN_CONFIDENCE and not confirmed) or", "if"),
+    ("a doubtful code the voice says is dropped", VQ, "if (conf < MIN_CONFIDENCE and not confirmed) or", "if conf < MIN_CONFIDENCE or"),
+    ("every doubtful code is kept", VQ, "and rules.code_key(text) in said", ""),
+    ("a code said as two words does not confirm the reading", QR, "| {code_key(a + b) for a, b in zip(toks, toks[1:])}", ""),
     ("text in the report is not escaped", VQ, "e = lambda v: html.escape(str(v), quote=True)", "e = lambda v: str(v)"),
     ("rejected issues are not saved", VQ, "if i[\"status\"] == \"rejected\"]", "if False]"),
     ("the frames are no longer made black on white", VQ, "blend=all_mode=subtract,negate", "blend=all_mode=subtract"),
     ("solid bright areas stay in the frames", VQ, "[all][solid]blend=all_mode=subtract,", "[solid]nullsink;[all]"),
-    ("the frames are read by one colour alone", VQ, "[g][r]blend=all_mode=darken,", "[r]nullsink;[g]"),
+    ("the frames are read by one colour alone", VQ, "[r][g]blend=all_mode=darken,", "[g]nullsink;[r]"),
+    ("the frames are read by the other colour alone", VQ, "[r][g]blend=all_mode=darken,", "[r]nullsink;[g]"),
 ]
 
-def run_tests(folder):
-    for name in ("test_marketing_lab.py", "test_clip_video.py", "test_video_qc.py"):
-        r = subprocess.run([sys.executable, os.path.join(folder, "tests", name)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+TESTS = {CC: "test_marketing_lab.py", RA: "test_marketing_lab.py", CV: "test_clip_video.py", QR: "test_video_qc.py", VQ: "test_video_qc.py"}
+NEEDS_VIDEO = {"a second run forgets the decisions"}
+
+
+def run_tests(folder, names, video=True):
+    env = dict(os.environ, QC_NO_MEDIA="" if video else "1")
+    for name in names:
+        r = subprocess.run([sys.executable, os.path.join(folder, "tests", name)], capture_output=True, text=True, encoding="utf-8", timeout=120, env=env)
         if r.returncode != 0:
             return False
     return True
@@ -118,7 +128,7 @@ def main():
     try:
         clean = os.path.join(base, "clean")
         shutil.copytree(LAB, clean, ignore=shutil.ignore_patterns("__pycache__", "docs"))
-        if not run_tests(clean):
+        if not run_tests(clean, sorted(set(TESTS.values()))):
             print("FAIL  the unbroken copy does not pass its own tests")
             return 1
         caught = 0
@@ -131,7 +141,7 @@ def main():
                 print("FAIL  %s: the text to break matches %d places, not 1" % (name, src.count(old)))
                 return 1
             open(path, "w", encoding="utf-8", newline="").write(src.replace(old, new))
-            red = not run_tests(folder)
+            red = not run_tests(folder, [TESTS[rel]], name in NEEDS_VIDEO)
             caught += red
             shutil.rmtree(folder, ignore_errors=True)
             print(("CAUGHT  " if red else "SURVIVED  ") + name)

@@ -192,8 +192,10 @@ def screen_and_report():
     head = "level\tpage\tblock\tpar\tline\tword\tleft\ttop\twidth\theight\tconf\ttext\n"
     row = lambda left, top, conf, text: "5\t1\t1\t1\t1\t1\t%d\t%d\t50\t40\t%s\t%s\n" % (left, top, conf, text)  # noqa: E731
     lines = vq.lines_from_tsv(head + row(200, 100, 95, "OFF") + row(100, 104, 95, "25%") + row(100, 900, 95, "hello") + row(300, 900, 10, "noise") + row(400, 900, 95, "|"))
-    codes = vq.lines_from_tsv(head + row(100, 900, 40, "PAWS15") + row(300, 900, 40, "noise") + row(500, 900, 20, "X9Z1"))
-    check("a code read with low confidence is kept, a plain word or a very unsure code is not", [x["text"] for x in codes], ["PAWS15"])
+    doubtful = head + row(100, 900, 40, "PAWS15") + row(300, 900, 40, "noise") + row(500, 900, 40, "CARRY2Z0") + row(700, 900, 20, "TUNE50")
+    said_aloud = q.said_keys(said("type code paws 15 or tune 50 with no noise"))
+    check("a doubtful code is kept only when the voice says it and it is not too doubtful", [x["text"] for x in vq.lines_from_tsv(doubtful, said_aloud)], ["PAWS15"])
+    check("with nothing said no doubtful word is kept", vq.lines_from_tsv(doubtful), [])
     check("words are joined into lines from left to right", [x["text"] for x in lines], ["25% OFF", "hello"])
     check("the lower band is captions and the rest is other text", vq.split_band(lines, 1280, 0.6), ("hello", "25% OFF"))
     check("minutes and seconds", vq.clock(75.25), "1:15.2")
@@ -217,22 +219,25 @@ def screen_and_report():
 
 
 def frame_preparation():
-    """What the reader is given: a solid bright box, then thin white, yellow and cyan strokes, on a dark ground."""
+    """What the reader is given: a solid bright box, then thin white, yellow, cyan and magenta strokes, on a dark ground."""
     if not shutil.which("ffmpeg"):
         print("SKIP  the frame preparation check: ffmpeg is missing")
         return
-    boxes = ",".join("drawbox=x=%d:y=100:w=%d:h=200:color=%s:t=fill" % b for b in ((50, 200, "white"), (400, 8, "white"), (500, 8, "yellow"), (600, 8, "cyan")))
+    boxes = ",".join("drawbox=x=%d:y=100:w=%d:h=200:color=%s:t=fill" % b for b in ((50, 200, "white"), (400, 8, "white"), (500, 8, "yellow"), (600, 8, "cyan"), (650, 8, "magenta")))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0x102040:s=720x1280:d=0.4,format=rgb24," + boxes, "-vf", vq.ink_filter(5, 720, 1280),
                           "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True, timeout=60).stdout
 
     def ink(x):
         return raw[200 * 720 + x] < 128
 
-    check("a solid bright area is not ink, a thin white or yellow stroke is, cyan and the ground are not", [ink(150), ink(404), ink(504), ink(604), ink(700)],
-          [False, True, True, False, False])
+    check("a solid bright area is not ink, a thin white or yellow stroke is, cyan, magenta and the ground are not", [ink(150), ink(404), ink(504), ink(604), ink(654), ink(700)],
+          [False, True, True, False, False, False])
 
 
 def with_media():
+    if os.environ.get("QC_NO_MEDIA"):
+        print("SKIP  the video group: QC_NO_MEDIA is set")
+        return
     have = shutil.which("ffmpeg") and shutil.which("ffprobe")
     filters = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, encoding="utf-8", timeout=30).stdout if have else ""
     try:

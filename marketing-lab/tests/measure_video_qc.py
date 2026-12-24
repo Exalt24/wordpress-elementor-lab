@@ -141,7 +141,7 @@ def hard_set():
         V("x_clean_noisy_voice", PETS, pets(), noise=0.06, voice=ZIRA),
         V("x_clean_mandelbrot", LAMP, lamp(), bg="mandelbrot"),
         V("x_clean_mid_captions", COFFEE, coffee(), margin_v=900),
-        V("x_clean_brand", PETS, put(pets(), 0, say="Zylkene keeps your Weimaraner calm.", cap="Zylkene keeps your Weimaraner calm.")),
+        V("x_clean_brand", PETS, put(pets(), 0, say="Quorvex keeps your Weimaraner calm.", cap="Quorvex keeps your Weimaraner calm.")),
         V("x_missing_noisy", COFFEE, put(coffee(), 2, cap=None), [("missing_caption", 2)], noise=0.06),
         V("x_swap_yellow", COURSE, put(course(), 0, cap="Learn spreadsheets in one evening."), [("caption_mismatch", 0)], colour="&H0000FFFF"),
         V("x_head_light_bg", COFFEE, coffee(), [("wrong_offer", "head")], bg="color=c=0xf0f0f0", headline="35% OFF THIS WEEK"),
