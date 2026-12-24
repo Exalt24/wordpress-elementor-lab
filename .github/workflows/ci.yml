@@ -123,12 +123,13 @@ jobs:
           python directory-lab/tests/mutation_check.py
       - name: Marketing lab, copy check and the shipped copy
         run: python marketing-lab/scripts/copy_check.py
-      - name: Marketing lab, ffmpeg for the clip cutter
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Marketing lab, ffmpeg for the clip cutter and Tesseract for the ad video checker
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr
       - name: Marketing lab, tests
         run: |
           python marketing-lab/tests/test_marketing_lab.py
           python marketing-lab/tests/test_clip_video.py
+          python marketing-lab/tests/test_video_qc.py
       - name: Marketing lab, deliberate breakage check
         run: python marketing-lab/tests/mutation_check.py
       - name: Hosting lab, DNS and certificate rule tests

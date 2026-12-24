@@ -1,7 +1,7 @@
 # LIFESPAN: permanent
 """Deliberate breakage check for the marketing lab.   python marketing-lab/tests/mutation_check.py
 
-Copies the lab to a temporary folder, breaks one rule in scripts/copy_check.py or scripts/render_assets.py at a time and runs the offline tests.
+Copies the lab to a temporary folder, breaks one rule in one of its scripts at a time and runs the offline tests.
 A break is caught only when a test goes red. The unbroken copy must pass first and each break must match exactly one place in its file.
 """
 import os
@@ -15,6 +15,8 @@ LAB = os.path.abspath(os.path.join(HERE, ".."))
 CC = "scripts/copy_check.py"
 RA = "scripts/render_assets.py"
 CV = "scripts/clip_video.py"
+QR = "scripts/qc_rules.py"
+VQ = "scripts/video_qc.py"
 MUTANTS = [
     ("the length limit is exclusive", CC, "if limit and len(t) > limit:", "if limit and len(t) >= limit:"),
     ("lengths are no longer checked", CC, "if limit and len(t) > limit:", "if False:"),
@@ -57,10 +59,54 @@ MUTANTS = [
     ("a missing sound track is not reported", CV, 'if not info["has_audio"]:', "if False:"),
     ("a wrong length is not reported", CV, 'if abs(info["seconds"] - want_seconds) > LENGTH_TOLERANCE:', "if False:"),
     ("a bad spec still runs ffmpeg", CV, "if bad:", "if False:"),
+    ("number words are no longer read", QR, "if t in UNITS or t in TENS:", "if False:"),
+    ("a near word no longer counts", QR, "ratio() >= 0.8", "ratio() >= 1.0"),
+    ("a glued code word stays glued", QR, "out += [\"code\", raw[4:]]", "out.append(raw)"),
+    ("one word on screen and two said reads as a mismatch", QR, "code_key(toks[i]) in pairs_there or ", ""),
+    ("two words on screen and one said reads as a mismatch", QR, "or any(0 <= a < len(toks) - 1", "and any(0 <= a < len(toks) - 1"),
+    ("a word start in a pause stays there", QR, "start = b\n", "pass\n"),
+    ("a different number may count as the same", QR, "return mixed and code_key(a) == code_key(b)", "return True"),
+    ("a partial reading starts a new caption", QR, "len(pairs) >= 0.7 * min(len(ta), len(tb))", "False"),
+    ("captions that differ in a price are merged", QR, "if number_left(ta, {i for i, _ in pairs}) and number_left(tb, {j for _, j in pairs}):", "if False:"),
+    ("a tie goes to the run of speech that matches fewer words", QR, "-len(pairs), len(window))", "len(window))"),
+    ("codes are checked with no offer in the brief", QR, "elif t in CODE_WORDS and offer:", "elif t in CODE_WORDS:"),
+    ("an unknown brief key passes", QR, "out = [\"unknown key in the brief: %s\" % k for k in sorted(set(brief) - BRIEF_KEYS)]", "out = []"),
+    ("a wrong price passes", QR, "if t not in money:", "if False:"),
+    ("a wrong percentage passes", QR, "if t not in percents:", "if False:"),
+    ("a wrong code after the word code passes", QR, "if code_key(found) != want_key and code_key(names[j]) != want_key:", "if False:"),
+    ("a changed caption word passes", QR, "if extra or dropped:", "if False:"),
+    ("words dropped from a caption are ignored", QR, "if extra or dropped:", "if extra:"),
+    ("a caption for words never said passes", QR, "if p is None or p[\"score\"] < NOT_SAID_SCORE:", "if p is None:"),
+    ("a short caption passes", QR, "if seconds < least - 1e-9:", "if False:"),
+    ("a caption too fast to read passes", QR, "elif chars / seconds > fastest:", "elif False:"),
+    ("a late caption passes", QR, "if late > tol or (late < -tol and head_read):", "if late < -tol and head_read:"),
+    ("an early caption passes", QR, "if late > tol or (late < -tol and head_read):", "if late > tol:"),
+    ("a lost first word reads as early", QR, "if late > tol or (late < -tol and head_read):", "if abs(late) > tol:"),
+    ("a caption leaving early passes", QR, "elif last[\"end\"] - c[\"end\"] > tol and seconds >= least and tail_read:", "elif False:"),
+    ("uncaptioned speech passes", QR, "covered[k] or gap:\n            if stretch and (", "covered[k] or gap:\n            if False and ("),
+    ("a long pause no longer splits a stretch", QR, "w[\"start\"] - stretch[-1][\"end\"] > WORD_GAP_SECONDS", "False"),
+    ("a short video passes", QR, "if seconds < span[0]:", "if False:"),
+    ("a long video passes", QR, "elif seconds > span[1]:", "elif False:"),
+    ("the wrong aspect passes", QR, "> ASPECT_TOLERANCE:", "> 10:"),
+    ("one frame is enough for an offer issue", QR, "if e[\"frames\"] < MIN_OFFER_FRAMES:", "if False:"),
+    ("a flickering offer is reported twice", QR, "if again:", "if False:"),
+    ("a missing call to action passes", QR, "if brief.get(\"cta\"):", "if False:"),
+    ("accepted issues no longer fail the video", QR, "return \"fail\" if \"accepted\" in states else \"pass\"", "return \"pass\""),
+    ("a rejection is not marked as a false positive", QR, "i[\"false_positive\"] = i[\"id\"] in reject", "i[\"false_positive\"] = False"),
+    ("an unknown id is accepted", QR, "if unknown:", "if False:"),
+    ("a second run forgets the decisions", VQ, "issues = rules.carry_over(issues, old[\"issues\"])", "pass"),
+    ("headline text is read as a caption", VQ, "if x[\"y\"] >= band_top * height)", "if x[\"y\"] >= 0)"),
+    ("low confidence words are kept", VQ, "if conf < floor or", "if"),
+    ("a code read with low confidence is dropped", VQ, "MIN_CONFIDENCE_WITH_DIGIT = 30.0", "MIN_CONFIDENCE_WITH_DIGIT = 50.0"),
+    ("text in the report is not escaped", VQ, "e = lambda v: html.escape(str(v), quote=True)", "e = lambda v: str(v)"),
+    ("rejected issues are not saved", VQ, "if i[\"status\"] == \"rejected\"]", "if False]"),
+    ("the frames are no longer made black on white", VQ, "blend=all_mode=subtract,negate", "blend=all_mode=subtract"),
+    ("solid bright areas stay in the frames", VQ, "[all][solid]blend=all_mode=subtract,", "[solid]nullsink;[all]"),
+    ("the frames are read by one colour alone", VQ, "[g][r]blend=all_mode=darken,", "[r]nullsink;[g]"),
 ]
 
 def run_tests(folder):
-    for name in ("test_marketing_lab.py", "test_clip_video.py"):
+    for name in ("test_marketing_lab.py", "test_clip_video.py", "test_video_qc.py"):
         r = subprocess.run([sys.executable, os.path.join(folder, "tests", name)], capture_output=True, text=True, encoding="utf-8", timeout=120)
         if r.returncode != 0:
             return False

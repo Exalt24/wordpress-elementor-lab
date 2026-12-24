@@ -1,0 +1,3 @@
+# For scripts/video_qc.py. It also needs ffmpeg built with libass and the Tesseract program on the machine.
+faster-whisper>=1.2
+PyYAML>=6

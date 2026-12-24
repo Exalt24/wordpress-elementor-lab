@@ -1,0 +1,12 @@
+offer:
+  price: "$29"
+  was_price: "$39"
+  discount: "25%"
+  code: "SAVE25"
+required_phrases:
+  - free shipping
+cta: shop now
+length_seconds: [6, 40]
+aspect: "9:16"
+tolerance_seconds: 0.5
+min_caption_seconds: 0.8
