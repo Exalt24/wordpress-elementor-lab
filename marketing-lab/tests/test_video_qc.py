@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.abspath(os.path.join(HERE, ".."))
@@ -281,6 +282,40 @@ def with_media():
         shutil.rmtree(base, ignore_errors=True)
 
 
+def watch_folder():
+    """The drop folder: each file checked once, a failure retried and recorded, a changed file checked again."""
+    base = tempfile.mkdtemp(prefix="videoqc_watch_")
+    try:
+        drop, out = os.path.join(base, "drop"), os.path.join(base, "out")
+        os.makedirs(drop)
+        for name, body in (("a.mp4", b"one"), ("broken.mp4", b"two"), ("notes.txt", b"skip")):
+            with open(os.path.join(drop, name), "wb") as fh:
+                fh.write(body)
+        calls, sent = [], []
+
+        def fake(video, brief, out_dir):
+            calls.append(os.path.basename(video))
+            if video.endswith("broken.mp4"):
+                raise RuntimeError("no video stream")
+            return {"result": "fail", "issues": [{}, {}]}
+
+        later = lambda: time.time() + 60
+        first = vq.watch_once(drop, "brief.json", out, check=fake, notify=sent.append, now=later)
+        check("both videos are handled and the text file is left alone", [line.split(":")[0] for line in first], ["a.mp4", "broken.mp4"])
+        check("a failing file is tried twice and the good one once", calls, ["a.mp4", "broken.mp4", "broken.mp4"])
+        check("the result and the failure are both sent", ["2 issue(s)" in sent[0], "CHECK FAILED after 2 tries" in sent[1]], [True, True])
+        check("nothing is checked twice", vq.watch_once(drop, "brief.json", out, check=fake, now=later), [])
+        with open(os.path.join(drop, "a.mp4"), "wb") as fh:
+            fh.write(b"a new cut")
+        check("a changed file is checked again", [line.split(":")[0] for line in vq.watch_once(drop, "brief.json", out, check=fake, now=later)], ["a.mp4"])
+        with open(os.path.join(drop, "fresh.mp4"), "wb") as fh:
+            fh.write(b"still copying")
+        check("a file written a moment ago waits", vq.watch_once(drop, "brief.json", out, check=fake), [])
+        check("a webhook that cannot be reached is reported, not raised", vq.post_slack("http://127.0.0.1:9/none", "x"), False)
+    finally:
+        shutil.rmtree(base, ignore_errors=True)
+
+
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
@@ -293,5 +328,6 @@ if __name__ == "__main__":
     screen_and_report()
     frame_preparation()
     with_media()
+    watch_folder()
     print("\n%d failed" % len(FAILS) if FAILS else "\nall passed")
     sys.exit(1 if FAILS else 0)

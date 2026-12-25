@@ -22,6 +22,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -261,6 +263,69 @@ def show(report):
     print("%d issue(s), result: %s" % (len(report["issues"]), report["result"]))
 
 
+VIDEO_TYPES = (".mp4", ".mov", ".m4v", ".webm")
+
+
+def post_slack(url, text):
+    """Send one line to a Slack incoming webhook. A failed post is reported and never loses the report on disk."""
+    try:
+        request = urllib.request.Request(url, json.dumps({"text": text}).encode("utf-8"), {"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            response.read()
+        return True
+    except (OSError, ValueError) as error:
+        print("NOT POSTED  %s" % error, file=sys.stderr)
+        return False
+
+
+def file_digest(path):
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def watch_once(folder, brief_path, out_root, check=run_check, notify=None, tries=2, settle=5.0, now=None):
+    """Check every video in the folder that has no result for its current content. Returns one line per file handled."""
+    lines = []
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if not name.lower().endswith(VIDEO_TYPES) or not os.path.isfile(path):
+            continue
+        if (now or time.time)() - os.path.getmtime(path) < settle:
+            continue  # still being written or synced: take it on a later pass
+        out = os.path.join(out_root, name)
+        digest = file_digest(path)
+        seen = os.path.join(out, "seen.txt")
+        if os.path.exists(seen):
+            with open(seen, encoding="utf-8") as fh:
+                if fh.read().strip() == digest:
+                    continue
+        for attempt in range(1, tries + 1):
+            try:
+                report = check(path, brief_path, out)
+                line = "%s: %s, %d issue(s). Report: %s" % (name, report["result"], len(report["issues"]), os.path.join(out, "report.html"))
+                break
+            except Exception as error:  # a broken file must not stop the other files in the folder
+                line = "%s: CHECK FAILED after %d tries: %s" % (name, attempt, error)
+        os.makedirs(out, exist_ok=True)
+        with open(seen, "w", encoding="utf-8") as fh:
+            fh.write(digest)
+        lines.append(line)
+        if notify:
+            notify(line)
+    return lines
+
+
+def watch(folder, brief_path, out_root, every=30.0, once=False, settle=5.0):
+    url = os.environ.get("SLACK_WEBHOOK_URL", "")
+    notify = (lambda line: post_slack(url, line)) if url else None
+    while True:
+        for line in watch_once(folder, brief_path, out_root, notify=notify, settle=settle):
+            print(line, flush=True)
+        if once:
+            return 0
+        time.sleep(every)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="video_qc.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -275,10 +340,19 @@ def main(argv=None):
     r.add_argument("--accept", nargs="+", default=[])
     r.add_argument("--reject", nargs="+", default=[])
     r.add_argument("--note", default="")
+    w = sub.add_parser("watch", help="check each new video in a folder; SLACK_WEBHOOK_URL posts the result")
+    w.add_argument("folder")
+    w.add_argument("brief")
+    w.add_argument("out_root")
+    w.add_argument("--every", type=float, default=30.0)
+    w.add_argument("--settle", type=float, default=5.0)
+    w.add_argument("--once", action="store_true")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
     try:
+        if args.command == "watch":
+            return watch(args.folder, args.brief, args.out_root, args.every, args.once, args.settle)
         if args.command == "check":
             report = run_check(args.video, args.brief, args.out_dir, args.model, args.fps)
         else:

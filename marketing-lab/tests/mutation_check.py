@@ -108,6 +108,11 @@ MUTANTS = [
     ("solid bright areas stay in the frames", VQ, "[all][solid]blend=all_mode=subtract,", "[solid]nullsink;[all]"),
     ("the frames are read by one colour alone", VQ, "[r][g]blend=all_mode=darken,", "[g]nullsink;[r]"),
     ("the frames are read by the other colour alone", VQ, "[r][g]blend=all_mode=darken,", "[r]nullsink;[g]"),
+    ("the watcher checks a file again every pass", VQ, "if fh.read().strip() == digest:", "if False:"),
+    ("a file still being written is taken", VQ, "< settle:", "< 0:"),
+    ("a failed check is not retried", VQ, "range(1, tries + 1)", "range(1, 2)"),
+    ("the watcher posts nothing", VQ, "if notify:\n            notify(line)", "if False:\n            notify(line)"),
+    ("other files are checked as video", VQ, "not name.lower().endswith(VIDEO_TYPES) or ", ""),
 ]
 
 TESTS = {CC: "test_marketing_lab.py", RA: "test_marketing_lab.py", CV: "test_clip_video.py", QR: "test_video_qc.py", VQ: "test_video_qc.py"}
