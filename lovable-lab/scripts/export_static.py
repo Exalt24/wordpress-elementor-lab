@@ -30,6 +30,13 @@ def static_form(html):
     return html
 
 
+def own_site_name(html):
+    """The local WordPress is shared with the funnel lab, whose setup.py names the whole site, so that name must not reach the bakery export."""
+    html = re.sub(r"<title>Crumb and Co bakery &#8211; [^<]{0,100}</title>", "<title>Crumb and Co bakery</title>", html)
+    html = re.sub(r"Crumb%20and%20Co%20bakery%20%E2%80%93%20[^\"]{0,100}(?=\")", "Crumb%20and%20Co%20bakery", html)
+    return html.replace("Tidewell Kitchens and Baths", "Crumb and Co")
+
+
 def main():
     with export_site.only_plugins("elementor", "contact-form-7"):
         html = export_site.fetch("/crumb-and-co/").decode("utf-8")
@@ -39,6 +46,7 @@ def main():
         for match in export_site.ASSET.finditer(html):
             queue.append(match.group(1).replace("\\/", "/"))
         html = html.replace("http:\\/\\/localhost:8087", "").replace("http://localhost:8087", "").replace('href="/crumb-and-co/"', 'href="/"')
+        html = own_site_name(html)
         OUT.mkdir(parents=True)
         (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
         queue.extend(export_site.script_chunks())
