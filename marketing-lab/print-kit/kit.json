@@ -1,0 +1,35 @@
+{
+  "firm": "Maple Row Tax Co.",
+  "tagline": "Tax preparation for households and small businesses",
+  "phone": "(555) 010-0142",
+  "email": "book@maplerowtax.example",
+  "address": "120 Example Street, Suite 4, Springfield, ST 00000",
+  "landing_url": "https://tax-season-preview.pages.dev/",
+  "campaign": "tax-season",
+  "headline": "File your taxes with someone who reads every line",
+  "offer": "Free 20 minute review of last year's return",
+  "season_line": "Book before the filing season rush",
+  "badge_big": "Free",
+  "badge_small": "20 minute review of last year's return",
+  "steps": ["Book a time that suits you", "Bring or upload your documents", "Review the return together, then file"],
+  "services": [
+    "Individual and family returns",
+    "Self-employed and gig income",
+    "Small business and rental schedules",
+    "Prior year and amended returns"
+  ],
+  "bring": [
+    "Photo ID and Social Security cards",
+    "W-2 and 1099 forms",
+    "Last year's return",
+    "Receipts for deductions and credits",
+    "Bank details for direct deposit"
+  ],
+  "palette": {
+    "ink": "#13283f",
+    "paper": "#fbf8f2",
+    "accent": "#8a3b12",
+    "band": "#13283f",
+    "band_text": "#fbf8f2"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maple Row Tax Co. | Tax preparation appointments</title>
+<meta name="description" content="Tax preparation for households and small businesses. Free 20 minute review of last year&#x27;s return.">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#fbf8f2;color:#13283f;line-height:1.55}
+header{background:#13283f;color:#fbf8f2;padding:20px}
+main,.wrap{max-width:860px;margin:0 auto}main{padding:24px 20px 56px}
+h1{font-family:Georgia,serif;font-size:clamp(28px,6vw,46px);line-height:1.12;margin:8px 0 12px}
+.offer{color:#8a3b12;font-weight:700;font-size:20px}
+.cta{display:inline-block;background:#8a3b12;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:8px;margin:6px 10px 6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+footer{font-size:14px;margin-top:36px}
+</style></head><body>
+<header><div class="wrap"><strong>Maple Row Tax Co.</strong><br>Tax preparation for households and small businesses</div></header>
+<main>
+<h1>File your taxes with someone who reads every line</h1>
+<p class="offer">Free 20 minute review of last year&#x27;s return</p>
+<p><a class="cta" href="tel:5550100142">Call (555) 010-0142</a><a class="cta" id="mail" href="mailto:book@maplerowtax.example?subject=Tax%20appointment">Email to book</a></p>
+<div class="cols"><section><h2>What we prepare</h2><ul><li>Individual and family returns</li><li>Self-employed and gig income</li><li>Small business and rental schedules</li><li>Prior year and amended returns</li></ul></section><section><h2>What to bring</h2><ul><li>Photo ID and Social Security cards</li><li>W-2 and 1099 forms</li><li>Last year&#x27;s return</li><li>Receipts for deductions and credits</li><li>Bank details for direct deposit</li></ul></section></div>
+<footer>120 Example Street, Suite 4, Springfield, ST 00000</footer>
+</main>
+<script>
+// carry the printed piece that was scanned into the email subject, so a booking says where it came from
+var from = new URLSearchParams(location.search).get("utm_content");
+if (from && /^[a-z_]+$/.test(from)) document.getElementById("mail").href += "%20(" + from + ")";
+</script>
+</body></html>

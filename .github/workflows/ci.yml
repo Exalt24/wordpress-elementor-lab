@@ -130,6 +130,11 @@ jobs:
           python marketing-lab/tests/test_marketing_lab.py
           python marketing-lab/tests/test_clip_video.py
           python marketing-lab/tests/test_video_qc.py
+      - name: Marketing lab, print kit test (renders the PDFs and scans their QR codes)
+        run: |
+          pip install segno pymupdf opencv-python-headless playwright
+          python -m playwright install --with-deps chromium
+          python marketing-lab/tests/test_print_kit.py
       - name: Marketing lab, deliberate breakage check
         run: python marketing-lab/tests/mutation_check.py
       - name: Hosting lab, DNS and certificate rule tests

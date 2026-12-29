@@ -115,6 +115,20 @@ python marketing-lab/tests/test_video_qc.py
 python marketing-lab/tests/mutation_check.py
 ```
 
+## Print kit for a tax preparation season
+
+`scripts/render_print.py` builds a print kit for a sample tax firm from `print-kit/kit.json` into `docs/print-kit/`: an Every Door Direct Mail postcard (9 x 6.25 inches, two sides, with the EDDM Retail indicia and the simplified address), a letter flyer and a landing page, live at https://tax-season-preview.pages.dev. The PDFs carry 0.125 inch bleed. Each piece has its own QR code whose link is tagged `utm_source=print`, `utm_medium=eddm` or `flyer`, and `utm_content=<piece>`, and the landing page puts that tag into the booking email's subject.
+
+| Postcard front | Postcard back | Flyer |
+|---|---|---|
+| ![front](print-kit/postcard_front.png) | ![back](print-kit/postcard_back.png) | ![flyer](print-kit/flyer.png) |
+
+```bash
+python marketing-lab/scripts/render_print.py
+python marketing-lab/tests/test_print_kit.py
+```
+
+The test renders the kit, scans each PDF's QR code with OpenCV and compares it with the link that piece should carry, checks page size with bleed, the text safe margin, the printed size of the code and the EDDM flat size rule. The postcard size rule is from the USPS DMM quick service guide for EDDM Retail. Nothing was printed or mailed.
 ## Limits
 
 The shop and its products are invented and the copy has never run as a live ad, so there is no click-through, conversion or return on spend. The channel limits are the ones the platforms publish today and change from time to time. The graphics are plain text on a colour block, not photography or a drawn brand mark. The clip cutter and the ad video checker ran on generated test video only.
