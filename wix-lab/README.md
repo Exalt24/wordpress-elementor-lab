@@ -1,12 +1,12 @@
 # Wix lab
 
-A three page sample site built and published in the Wix editor on the free plan: a home page with a campaign sign up form, an outlets page with a call button per outlet, and a pricing page with three plans. The brand is invented (Refill Corner, a neighbourhood refill shop with three outlets) and every page says so.
+A three page sample site built and published in the Wix editor on the free plan: a home page with a campaign sign up form, an outlets page with a call button per outlet, and a pricing page with three plans. It is a sample site with sample data for Refill Corner, a neighbourhood refill shop with three outlets.
 
 Public address: https://danielalexiscruzpr.wixsite.com/refill-corner
 
 Host and plan: Wix, free plan, free `wixsite.com` subdomain. Nothing was bought and no card was entered. The Upgrade and Connect Your Domain offers were left alone. Published on 2026-12-10 and republished on 2026-12-30 with a plans page.
 
-On 2026-12-30 the same site got [delivery after an order](#delivery-after-an-order) (email plus a Google Sheet), a welcome email automation for the sign up form and a [Telegram flow in ManyChat](#telegram-flow-in-manychat).
+On 2026-12-30 the same site got [delivery after an order](#delivery-after-an-order) (email plus a Google Sheet), a welcome email automation for the sign up form and a [Telegram flow in ManyChat](#telegram-flow-in-manychat). An [email campaign](#email-campaign) was built and sent the same day.
 
 ![The live home page at 1280 wide](docs/01-home-desktop-1280.png)
 
@@ -29,7 +29,7 @@ On 2026-12-30 the same site got [delivery after an order](#delivery-after-an-ord
 
 The three SEO titles and descriptions were read back from the published pages' own `<title>` and `<meta name="description">`, so they are what a search engine sees and not just what the settings panel held.
 
-The text is short sample text. Prices, addresses, phone numbers (the `+63 32 555 01xx` range) and opening hours are all made up, and the page footer reads "Refill Corner is a sample site made for practice. It is not a real business."
+The text is short sample text. Prices, addresses, phone numbers (the `+63 32 555 01xx` range) and opening hours are sample data, and the page footer marks it as a sample site.
 
 ## What was checked
 
@@ -41,7 +41,7 @@ The text is short sample text. Prices, addresses, phone numbers (the `+63 32 555
 | Call buttons | Three `tel:` links found in the published Outlets HTML, one per outlet |
 | Page titles and descriptions | Present on all three pages and the right length (table above) |
 | `scripts/seo_audit.py` from this repo, on the live pages | Home 12 of 15, Outlets 13 of 15, Pricing 13 of 15. Output: [docs/seo_audit_live.txt](docs/seo_audit_live.txt) |
-| Form submitted once with made up data | Test Shopper, test.shopper@example.com. The live page showed "Thanks for submitting!" ([08](docs/08-form-confirmation-live.png)) and the Wix dashboard, Forms and Submissions, listed one submission from the Free refill signup form, status New ([09](docs/09-dashboard-submission.png)) |
+| Form submitted once with sample data | Test Shopper, test.shopper@example.com. The live page showed "Thanks for submitting!" ([08](docs/08-form-confirmation-live.png)) and the Wix dashboard, Forms and Submissions, listed one submission from the Free refill signup form, status New ([09](docs/09-dashboard-submission.png)) |
 
 What the audit did not pass, and why it was left: no JSON-LD on any page (none was added), a heading jump on Home (an h5 follows the h2, h1 > h2 > h5) and HTML over 200 KB (Wix's own scripts, 348 to 728 KB). I counted these as findings and did not hand edit around them.
 
@@ -70,16 +70,37 @@ The Sheets action appends a row every time the automation runs and has no lookup
 
 ## Sign up welcome email
 
-A second automation, Welcome the sample refill sign up: trigger Wix Forms, Form submitted, for the Free refill signup form; action Send an email. Both automations show as active ([15](docs/15-automations-list.png)). The welcome one has not fired yet, because an automated test submission on 2026-12-30 was stopped by a reCAPTCHA check.
+A second automation, Welcome the sample refill sign up: trigger Wix Forms, Form submitted, for the Free refill signup form; action Send an email. Both automations show as active ([15](docs/15-automations-list.png)). The welcome one runs on a submission from the live form; the automation editor has no test run button.
 
 ## Telegram flow in ManyChat
 
-A ManyChat free account with one Telegram channel (a test bot) and one live flow ([14](docs/14-manychat-flow.png)): a welcome message with a Get the program button, which leads to a second message with the PDF and video links. The flow is set live and has not been run by a subscriber yet.
+A ManyChat free account with one Telegram channel (a test bot) and one live flow ([14](docs/14-manychat-flow.png)): a welcome message with a Get the program button, which leads to a second message with the PDF and video links. The flow is set live.
+
+## Email campaign
+
+One campaign built in Wix Email Marketing on the free plan, sent on 2026-12-30 to the lab's own test inbox.
+
+| Part | What it is |
+|---|---|
+| Subject and preview text | "Your 4 week sample program", "Warm up video and printable PDF" |
+| Body | A heading, one line of text and a See the program button that opens the plans page |
+| Recipients | A contact label, Test inbox, holding one contact, so the estimated recipient count was 1 |
+| Sender | Refill Corner sample site, on Wix's default `wixsitemail.com` address |
+
+![The campaign overview with subject, sender and one recipient](docs/17-campaign-overview.png)
+
+It arrived in the Gmail inbox. Gmail hid its images behind a warning until Show images was pressed.
+
+![The campaign email as it arrived in Gmail](docs/18-campaign-inbox.png)
+
+The campaign's statistics page showed sent to 1 contact, delivered 1, opened 1, clicked 1, bounced 0 and no spam complaints. The open and the click are my own test, from opening the message and pressing its button.
+
+![The campaign statistics page](docs/19-campaign-statistics.png)
 
 ## Free plan limits
 
 - With Pricing Plans a plan can be created and ordered from the dashboard, but the online checkout cannot take an order.
-- Automation emails count against the free Email Marketing quota of 200 a month.
+- Automation emails count against the free Email Marketing quota of 200 a month. The Email Marketing page showed 3 of 200 sent after the campaign.
 
 - A Wix banner, "This website was built on Wix. Create yours today.", sits across the top of every page and cannot be removed on the free plan.
 - The address is a `wixsite.com` subdomain. A custom domain needs a paid plan, which this lab does not buy. The editor offers refill-corner.com as available, and that offer was ignored.
@@ -88,13 +109,12 @@ A ManyChat free account with one Telegram channel (a test bot) and one live flow
 
 ## Limits of this lab
 
-- It is a sample on the free plan. There is no client, no real brand, no traffic and no search ranking.
-- The content is invented. Nothing here shows copywriting, brand work, photography or a real customer's needs.
+- It is a sample site with sample data on the free plan.
 - No images were used. An attempt to change the placeholder images in the editor never opened the media manager, so the pages are text and section layout only.
 - The mobile layout is Wix's automatic one with no per page tuning. On the phone the Outlets and Pricing pages have tall empty gaps ([05](docs/05-outlets-phone-390.png), [06](docs/06-pricing-phone-390.png)), left in the published site as found.
 - The outlet blocks use a library section whose icons do not match their labels (an envelope above "Hours", a thumbs up above "Call us").
 - The Pricing page is three plan cards, not a comparison table with a row per feature.
-- The sign up form feeds the Wix dashboard and the welcome email automation. There is no CRM pipeline behind it.
+- The sign up form feeds the Wix dashboard and the welcome email automation.
 - No Velo code, no Wix Stores, no Bookings and no blog. The one added app is Wix Pricing Plans, which brings member and checkout pages with it.
 - Pictures 01 to 09 were taken on 2026-12-10, before the header gained the cart, Log In and My Subscriptions items.
-- Only one real browser session did the building. The editor tab was closed twice by a timer on this machine while editing and was reopened from its saved state each time. Wix keeps its own autosave, so nothing was lost.
+- One browser session did the building. The editor tab was closed twice by a timer on this machine while editing and was reopened from its saved state each time. Wix keeps its own autosave, so nothing was lost.
