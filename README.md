@@ -21,13 +21,10 @@ The other labs are in the table below, each with its own page and numbers; summa
 | `elementor/`, `scripts/elementor_draft.py`, `scripts/manifest_to_elementor.py`, `wp/mu-plugins/elementor-draft-route.php` | A layout manifest of design token names becomes Elementor's element tree, is saved as a draft through a small REST route and read back in the real editor: [docs/elementor-manifest.md](docs/elementor-manifest.md) |
 | `scripts/seo_audit.py` | A 15-check technical SEO audit: status and redirects, title and meta description length, one h1, heading order, image alt text, canonical, language, viewport, Open Graph, valid JSON-LD, broken links, response time, page weight. Standard library only |
 | `wp/mu-plugins/seo-basics.php` | The fix for what the audit found: meta description from the page excerpt, Open Graph tags and a Service JSON-LD block |
-| `tests/test_seo_audit.py` | Ten offline tests: a clean page passes everything, eight pages with exactly one defect each fail exactly that check, and a relative link is checked against the page's `<base href>` |
 | `scripts/keyword_research.py` | Keyword and topic research from Google, Bing and DuckDuckGo autocomplete (no key): expands seeds with question and modifier words, scores them, groups them into pages and writes a content map with internal links and title and meta drafts |
 | `scripts/ai_visibility.py` | Asks a model a list of questions several times and counts how often named organisations appear in the answers, with a 95 percent Wilson interval. Runs on a local Ollama model, any OpenAI compatible endpoint or the Perplexity Sonar API |
-| `tests/test_keyword_research.py`, `tests/test_ai_visibility.py`, `tests/mutation_check.py` | 37 and 36 offline checks, and a script that breaks the guards one at a time (Python and PHP) and needs a test to go red each time; the 21 visibility script breaks were all caught on 2026-12-11 (the rest not rerun). CI runs all |
 | `scripts/backlink_audit.py`, `tests/test_backlink_audit.py`, `tests/mutation_backlink_audit.py` | A backlink audit of a links export (CSV from Search Console, Ahrefs, Semrush or Moz): anchor classes, a sitewide domain, missing directories, domains lost since the last export. [docs/backlink-audit.md](docs/backlink-audit.md) |
 | `opencart/` | A stock OpenCart 4.1 store in Docker (PHP 8.2, MariaDB) with a six product sample catalogue, and the fix as an OpenCart extension, `opencart/extension/seolab/`, wired in with six events so no core file is edited: canonical links, meta descriptions, Open Graph, JSON-LD, a home page `h1`, heading order, a title length rule and an XML sitemap |
-| `opencart/tests/test_markup.php` | 29 offline PHP checks on the markup builders, each on a good input and a hostile or empty one (a product name that tries to close the JSON-LD script tag, an out of stock product). CI runs them on Linux |
 | `bullion-shop/` | A local WooCommerce shop in Docker with twelve invented gold and silver products priced live from a stand-in metals feed, with a cached price reading, Product and Offer markup, a Merchant Center feed and hardening. Every number: [bullion-shop/docs/bullion-shop.md](bullion-shop/docs/bullion-shop.md) |
 | `moodle-lab/` | A local Moodle 5.0 LMS in Docker with a course, a teacher and a student made through its web service API, and five Tier 1 support tickets reproduced, diagnosed, fixed and checked as the student: [moodle-lab/docs/moodle-support-cases.md](moodle-lab/docs/moodle-support-cases.md). A SCORM 1.2 course package built from scratch, with the instructional design written down (an objective per lesson and a scored check): [moodle-lab/docs/scorm-package.md](moodle-lab/docs/scorm-package.md) |
 | `hubspot-lab/` | A custom HubSpot CMS theme written in HubL (5 page templates, 3 partials, 8 modules) uploaded with the HubSpot CLI and published as 3 live pages and a blog; Lighthouse, the SEO audit, axe and 10 deliberate breaks are in its README, with the CRM API programs, workflows, lead scoring and a private app: [hubspot-lab/README.md](hubspot-lab/README.md) |
@@ -48,6 +45,7 @@ The other labs are in the table below, each with its own page and numbers; summa
 | `news-lab/` | Five WordPress sites and a stand-in publisher: an automated news feed kept on topic with WP RSS Aggregator, and one Advanced Ads promotion run across all five with the inquiries told apart by site and placement: [news-lab/README.md](news-lab/README.md) |
 | `directory-lab/` | A Directorist business directory with one company pinned first in every search and a paid featured slot sold through WooCommerce: [directory-lab/README.md](directory-lab/README.md) |
 | `lovable-lab/` | A Lovable bakery site rebuilt in Elementor, matched side by side, live at https://crumb-and-co-bakery.pages.dev: [lovable-lab/README.md](lovable-lab/README.md) |
+| `wix-lab/` | A three page sample site published on Wix's free plan at https://danielalexiscruzpr.wixsite.com/refill-corner. A plan order sends the program by email and writes one order row to a Google Sheet, the sign up form starts a welcome email, one campaign went out through Wix Email Marketing and a ManyChat welcome flow runs on Telegram: [wix-lab/README.md](wix-lab/README.md) |
 | `docs/launched-site.md` | A public six page WordPress.com site on the free plan, built in the block editor from the keyword map: https://emergencycaretrainingguidesample.wordpress.com/ . Audited with the same 15 checks, then a design pass against three medical education sites, and `scripts/contrast_check.cjs` for contrast, tap size and overflow |
 | `qa-lab/` | Kiwi TCMS (test plan, runs, executions with screenshots, bugs) and a two language Grav site in two environments, with a ticket analysis, twelve numbered cases run by Playwright with device emulation, four test runs and a break check: [qa-lab/README.md](qa-lab/README.md) |
 | `docs/qa-defect-report.md` | A QA defect report from testing the launched site and a second sample site at 1280 and 390 pixels wide: 9 reproduced defects with steps, expected and actual results, cropped screenshots and a suggested fix each, then what was found clean |
@@ -75,22 +73,7 @@ python scripts/seo_audit.py http://localhost:8087/seller-audit/
 python tests/test_seo_audit.py
 ```
 
-The keyword and AI answer scripts need only Python 3 (the AI one also a local Ollama model or an OpenAI compatible endpoint). Details: [docs/seo-keyword-and-ai-visibility.md](docs/seo-keyword-and-ai-visibility.md).
-
-```
-python scripts/keyword_research.py "emergency medicine cme" "acls recertification online" "ultrasound course for emergency physicians" --replay tests/fixtures/suggestions.json
-python scripts/ai_visibility.py --questions tests/fixtures/questions.txt --entities "ACEP,Medscape" --model qwen3.5:9b
-python tests/test_keyword_research.py && python tests/test_ai_visibility.py && python tests/mutation_check.py
-```
-
-The manifest builder and its tests need only Python 3; the draft and editor check also need the running lab and Playwright.
-
-```
-python scripts/manifest_to_elementor.py elementor/seller-audit.layout.json
-python scripts/elementor_draft.py push elementor/seller-audit.layout.json
-python tests/test_manifest_to_elementor.py && node tests/test_editor_compare.cjs && php tests/test_elementor_route.php
-python tests/live_elementor_pipeline.py
-```
+The tests, the keyword and AI answer scripts and the manifest builder have their own commands: [docs/running.md](docs/running.md).
 
 The local login is `admin` / `admin-local-only` at `http://localhost:8087/wp-admin`, a site that `scripts/setup.sh` creates.
 
