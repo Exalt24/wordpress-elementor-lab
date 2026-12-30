@@ -17,9 +17,28 @@ EVENTS = [{"eventId": 1, "subscriptionType": "contact.propertyChange", "objectId
           {"eventId": 2, "subscriptionType": "contact.creation", "objectId": 12}]
 
 
+class FakeHub:
+    """One contact as HubSpot holds it, plus the writes made to it."""
+
+    def __init__(self, properties, status=200):
+        self.properties, self.status, self.writes, self.reads = properties, status, [], []
+
+    def call(self, method, path, body=None):
+        if method == "GET":
+            self.reads.append(path)
+            return self.status, {"properties": dict(self.properties)}
+        self.writes.append((path, body["properties"]))
+        self.properties.update(body["properties"])
+        return 200, {}
+
+
 class Server:
+    def __init__(self, hub=None):
+        self.hub = hub
+
     def __enter__(self):
         wr.Handler.secret, wr.Handler.public_base, wr.Handler.seen, wr.Handler.handled = SECRET, "", set(), []
+        wr.Handler.hub = self.hub
         self.httpd = HTTPServer(("127.0.0.1", 0), wr.Handler)
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.port = self.httpd.server_port
@@ -66,6 +85,33 @@ class Receiver(unittest.TestCase):
             code, out = s.post(EVENTS)
             self.assertEqual((code, out["received"]), (200, 0))
             self.assertEqual(len(wr.Handler.handled), 2)
+
+    def test_a_new_contact_is_tidied_once_and_only_the_changed_fields_are_written(self):
+        hub = FakeHub({"email": "maria@example.com", "firstname": "  MARIA  ", "lastname": "Santos", "phone": "0917 555 0147"})
+        with Server(hub) as s:
+            s.post(EVENTS)
+            s.post(EVENTS)
+        self.assertEqual(hub.writes, [("/crm/v3/objects/contacts/12", {"phone": "+639175550147", "firstname": "Maria"})])
+        self.assertEqual(len(hub.reads), 1)  # the property change event and the retry do not tidy
+
+    def test_the_generic_creation_event_for_a_contact_is_tidied_and_one_for_a_company_is_not(self):
+        self.assertTrue(wr.is_new_contact({"subscriptionType": "object.creation", "objectTypeId": "0-1"}))
+        self.assertFalse(wr.is_new_contact({"subscriptionType": "object.creation", "objectTypeId": "0-2"}))
+
+    def test_a_phone_that_cannot_be_cleaned_is_left_as_typed(self):
+        hub = FakeHub({"firstname": "Ana", "lastname": "Cruz", "phone": "12345"})
+        self.assertEqual(wr.tidy(hub, 5), {})
+        self.assertEqual(hub.writes, [])
+
+    def test_a_failed_read_answers_500_and_the_retry_is_tidied(self):
+        hub = FakeHub({"firstname": "ANA"}, status=429)
+        with Server(hub) as s:
+            code, _ = s.post(EVENTS[1:])
+            self.assertEqual(code, 500)
+            hub.status = 200
+            code, out = s.post(EVENTS[1:])
+        self.assertEqual((code, out["received"]), (200, 1))
+        self.assertEqual(hub.writes, [("/crm/v3/objects/contacts/12", {"firstname": "Ana"})])
 
     def test_a_body_changed_after_signing_is_refused(self):
         ok, why = wr.check(SECRET, "POST", "http://x/hooks", "[1]", wr.sign(SECRET, "POST", "http://x/hooks", "[2]", "5"), "5", now_ms=5)
