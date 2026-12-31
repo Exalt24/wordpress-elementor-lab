@@ -87,5 +87,5 @@ All photos are CC0; the addresses are in [photos/sources.json](photos/sources.js
 
 - The company, towns, address and phone number are invented, and nothing is sold. The wear on each "before" picture was painted onto the same photo in code.
 - Requests are stored in D1. No email or CRM notification is connected.
-- Only free Elementor widgets are used. The form and the header are HTML widgets.
+- Only free Elementor widgets are used. The header, footer and quote form are HTML widgets.
 - The form has a honeypot field and no rate limit.
