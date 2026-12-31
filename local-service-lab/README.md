@@ -71,7 +71,7 @@ To deploy under another account, create a D1 database, put its id in `live/wrang
 
 ## Photos
 
-All photos are CC0; the addresses are in [photos/sources.json](photos/sources.json).
+All photos are CC0. The Wikimedia Commons and StockSnap ones say so on their own sites, and the rawpixel ones are listed as CC0 in the Openverse index. The addresses are in [photos/sources.json](photos/sources.json).
 
 | File | Title and author |
 |---|---|
