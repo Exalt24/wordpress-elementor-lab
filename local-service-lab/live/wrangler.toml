@@ -1,0 +1,8 @@
+name = "quillstone-refinishing"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "quillstone-leads"
+database_id = "bcb373fa-156c-41c4-b7f5-501c5e9cb665"

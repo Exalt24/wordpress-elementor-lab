@@ -1,0 +1,224 @@
+{
+  "https://quillstone-refinishing.pages.dev/": {
+    "lighthouse_version": "13.9.1",
+    "median": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "runs": [
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:06:29.669Z",
+        "url": "https://quillstone-refinishing.pages.dev/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 1018,
+          "lcp_ms": 1168,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1338,
+          "tti_ms": 1168,
+          "page_bytes": 143520
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:06:41.574Z",
+        "url": "https://quillstone-refinishing.pages.dev/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 984,
+          "lcp_ms": 1134,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1020,
+          "tti_ms": 1134,
+          "page_bytes": 143448
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:06:54.203Z",
+        "url": "https://quillstone-refinishing.pages.dev/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 992,
+          "lcp_ms": 1142,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 992,
+          "tti_ms": 1142,
+          "page_bytes": 143493
+        },
+        "failed_audits": []
+      }
+    ]
+  },
+  "https://quillstone-refinishing.pages.dev/quote/": {
+    "lighthouse_version": "13.9.1",
+    "median": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "runs": [
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:07:06.207Z",
+        "url": "https://quillstone-refinishing.pages.dev/quote/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 975,
+          "lcp_ms": 975,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1052,
+          "tti_ms": 975,
+          "page_bytes": 20636
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:07:18.095Z",
+        "url": "https://quillstone-refinishing.pages.dev/quote/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 982,
+          "lcp_ms": 982,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1035,
+          "tti_ms": 982,
+          "page_bytes": 20633
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:07:30.127Z",
+        "url": "https://quillstone-refinishing.pages.dev/quote/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 992,
+          "lcp_ms": 992,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1064,
+          "tti_ms": 992,
+          "page_bytes": 20598
+        },
+        "failed_audits": []
+      }
+    ]
+  },
+  "https://quillstone-refinishing.pages.dev/before-after/": {
+    "lighthouse_version": "13.9.1",
+    "median": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "runs": [
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:07:41.835Z",
+        "url": "https://quillstone-refinishing.pages.dev/before-after/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 991,
+          "lcp_ms": 1366,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1035,
+          "tti_ms": 1389,
+          "page_bytes": 287558
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:07:53.858Z",
+        "url": "https://quillstone-refinishing.pages.dev/before-after/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 985,
+          "lcp_ms": 1135,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1043,
+          "tti_ms": 1135,
+          "page_bytes": 287582
+        },
+        "failed_audits": []
+      },
+      {
+        "preset": "mobile",
+        "ran_at": "2026-12-31T16:08:05.883Z",
+        "url": "https://quillstone-refinishing.pages.dev/before-after/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "fcp_ms": 985,
+          "lcp_ms": 1135,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1011,
+          "tti_ms": 1135,
+          "page_bytes": 287625
+        },
+        "failed_audits": []
+      }
+    ]
+  }
+}

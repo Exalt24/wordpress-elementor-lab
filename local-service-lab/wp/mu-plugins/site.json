@@ -1,0 +1,74 @@
+{
+  "public_url": "https://quillstone-refinishing.pages.dev",
+  "business": {
+    "name": "Quillstone Refinishing",
+    "description": "Sample website for an invented bathtub, shower and countertop refinishing company.",
+    "telephone": "+1-555-010-0142",
+    "telephone_display": "(555) 010-0142",
+    "email": "quotes@example.com",
+    "street": "100 Sample Street",
+    "locality": "Alder Flats",
+    "country": "US",
+    "areas": ["Alder Flats", "Birchmont", "Copper Hollow", "Dunmore Ridge", "Eastfield Park", "Fern Landing"],
+    "opens": "07:00",
+    "closes": "18:00",
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "image": "bathtub-white-tub"
+  },
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Next-Day Tub and Counter Refinishing | Quillstone",
+      "description": "Bathtub, shower and countertop refinishing for vacant units. Refinished today, ready to use the next morning. Request a turnover quote."
+    },
+    "property-managers": {
+      "path": "/property-managers/",
+      "title": "Apartment Turnover Refinishing | Quillstone",
+      "description": "Refinishing for property managers: fast vacant-unit turns, a next-morning return to service and one quote for a whole list of units."
+    },
+    "fix-and-flip": {
+      "path": "/fix-and-flip/",
+      "title": "Fix and Flip Refinishing for Investors | Quillstone",
+      "description": "Refresh tubs, showers and counters before listing for less than replacement. Project quotes for flippers, investors and agents."
+    },
+    "bathtub-refinishing": {
+      "path": "/bathtub-refinishing/",
+      "title": "Bathtub Refinishing | Quillstone Refinishing",
+      "description": "Bathtub refinishing for worn, stained or chipped tubs: surface repair, bonding primer and a gloss topcoat, ready the next morning.",
+      "service": "Bathtub refinishing"
+    },
+    "shower-refinishing": {
+      "path": "/shower-refinishing/",
+      "title": "Shower and Tile Refinishing | Quillstone",
+      "description": "Shower and tile refinishing that covers stained grout and dated colours without a tear-out. Walls, pans and surrounds in one visit.",
+      "service": "Shower refinishing"
+    },
+    "countertop-refinishing": {
+      "path": "/countertop-refinishing/",
+      "title": "Countertop Refinishing | Quillstone Refinishing",
+      "description": "Countertop refinishing for kitchens and vanities: repair burns and chips, then coat in a new colour without removing the cabinets.",
+      "service": "Countertop refinishing"
+    },
+    "before-after": {
+      "path": "/before-after/",
+      "title": "Before and After Gallery | Quillstone Refinishing",
+      "description": "Before and after pictures of bathtub, shower and countertop refinishing. Sample gallery with the wear on each before picture added in code."
+    },
+    "service-areas": {
+      "path": "/service-areas/",
+      "title": "Service Areas | Quillstone Refinishing",
+      "description": "Where the refinishing crews work: Alder Flats, Birchmont, Copper Hollow, Dunmore Ridge, Eastfield Park and Fern Landing."
+    },
+    "quote": {
+      "path": "/quote/",
+      "title": "Request a Refinishing Quote | Quillstone",
+      "description": "Request a bathtub, shower or countertop refinishing quote. Homeowners fill in four fields. Property managers and investors can add project details."
+    },
+    "thank-you": {
+      "path": "/thank-you/",
+      "title": "Request Received | Quillstone Refinishing",
+      "description": "Your quote request was received. This is a sample site for an invented business, so no visit will be booked.",
+      "noindex": true
+    }
+  }
+}

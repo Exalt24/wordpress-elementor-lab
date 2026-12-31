@@ -1,0 +1,53 @@
+<form class="lsl-form" id="quote-form" action="/api/lead" method="post" aria-label="Quote request">
+  <fieldset>
+    <legend>I am a</legend>
+    <div class="lsl-types">
+      <label><input type="radio" name="lead_type" value="homeowner" checked> Homeowner</label>
+      <label><input type="radio" name="lead_type" value="property_manager"> Property manager</label>
+      <label><input type="radio" name="lead_type" value="flipper"> Flipper or investor</label>
+    </div>
+  </fieldset>
+  <label class="lsl-field">Name<input name="name" required autocomplete="name" maxlength="80"></label>
+  <label class="lsl-field">Phone<input name="phone" type="tel" required autocomplete="tel" maxlength="30"></label>
+  <label class="lsl-field">ZIP code<input name="zip" required inputmode="numeric" autocomplete="postal-code" pattern="\d{5}(-\d{4})?" maxlength="10"></label>
+  <label class="lsl-field">What needs refinishing
+    <select name="surface" required>
+      <option value="">Choose one</option>
+      <option value="bathtub">Bathtub</option>
+      <option value="shower">Shower</option>
+      <option value="countertop">Countertop</option>
+      <option value="several">More than one</option>
+    </select>
+  </label>
+  <fieldset class="lsl-extra" data-for="property_manager" hidden disabled>
+    <label class="lsl-field">Company or community (optional)<input name="company" autocomplete="organization" maxlength="120"></label>
+    <label class="lsl-field">Units to turn (optional)<input name="units" type="number" min="1" max="999"></label>
+    <label class="lsl-field">Move-in date to hit (optional)<input name="ready_date" type="date"></label>
+  </fieldset>
+  <fieldset class="lsl-extra" data-for="flipper" hidden disabled>
+    <label class="lsl-field">Properties in this project (optional)<input name="units" type="number" min="1" max="999"></label>
+    <label class="lsl-field">Planned listing date (optional)<input name="ready_date" type="date"></label>
+  </fieldset>
+  <label class="lsl-field">Email (optional)<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+  <label class="lsl-field">Notes (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+  <label class="lsl-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button type="submit">Request my quote</button>
+  <p class="lsl-note">Sample site: use made-up details. Nothing is sold.</p>
+</form>
+<script>
+(function () {
+  var form = document.getElementById('quote-form');
+  function show(type) {
+    form.querySelectorAll('.lsl-extra').forEach(function (set) {
+      var on = set.getAttribute('data-for') === type;
+      set.hidden = !on;
+      set.disabled = !on;
+    });
+  }
+  var wanted = new URLSearchParams(location.search).get('lead');
+  var preset = wanted && form.querySelector('input[name="lead_type"][value="' + wanted.replace(/[^a-z_]/g, '') + '"]');
+  if (preset) preset.checked = true;
+  form.addEventListener('change', function (e) { if (e.target.name === 'lead_type') show(e.target.value); });
+  show(form.querySelector('input[name="lead_type"]:checked').value);
+})();
+</script>

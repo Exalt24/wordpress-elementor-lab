@@ -1,0 +1,41 @@
+node local-service-lab/scripts/live_check.cjs <screenshots>   (https://quillstone-refinishing.pages.dev, run 2026-12-31 16:05 UTC)
+PASS  desktop /: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /property-managers/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /fix-and-flip/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /bathtub-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /shower-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /countertop-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /before-after/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /service-areas/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /quote/: 200, 0 broken pictures, overflow 0px 
+PASS  desktop /thank-you/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /: 200, 0 broken pictures, overflow 0px 
+PASS  phone /property-managers/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /fix-and-flip/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /bathtub-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /shower-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /countertop-refinishing/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /before-after/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /service-areas/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /quote/: 200, 0 broken pictures, overflow 0px 
+PASS  phone /thank-you/: 200, 0 broken pictures, overflow 0px 
+PASS  homeowner: extra fields shown []
+PASS  homeowner: sent, thank-you page says "It is marked as a home request"
+PASS  property_manager: extra fields shown [company, units, ready_date]
+PASS  property_manager: sent, thank-you page says "It is marked for the turnover desk"
+PASS  flipper: extra fields shown [units, ready_date]
+PASS  flipper: sent, thank-you page says "It is marked for investor projects"
+PASS  a bad submission is refused: 422 Please check: phone, ZIP code, what needs refinishing
+PASS  a filled honeypot is answered but not stored
+run tag 2026-12-31T16:05
+all checks passed
+
+python local-service-lab/scripts/check_site.py --url https://quillstone-refinishing.pages.dev
+10 pages checked, 0 fault(s)
+
+The three requests of that run, read back from the D1 table with wrangler d1 execute:
+id lead_type        route             surface company                 units ready_date utm_source
+-- ---------        -----             ------- -------                 ----- ---------- ----------
+10 homeowner        residential       bathtub                                          scripted_test
+11 property_manager turnover-desk     bathtub Sample Court Apartments 6     2027-01-15 scripted_test
+12 flipper          investor-projects bathtub                         2     2027-02-01 scripted_test

@@ -1,0 +1,5 @@
+# Laid over ../docker-compose.yml: the same WordPress and MariaDB, with this lab's must-use plugin in place of the shared one.
+services:
+  wordpress:
+    volumes:
+      - ./local-service-lab/wp/mu-plugins:/var/www/html/wp-content/mu-plugins:ro

@@ -1,0 +1,62 @@
+{
+  "bathtub-unit": {
+    "source_bytes": 214501,
+    "webp_bytes": 47998,
+    "width": 900,
+    "height": 700
+  },
+  "bathtub-unit-before": {
+    "source_bytes": 214501,
+    "webp_bytes": 39992,
+    "width": 900,
+    "height": 700
+  },
+  "shower-stall": {
+    "source_bytes": 449928,
+    "webp_bytes": 148682,
+    "width": 1200,
+    "height": 1263
+  },
+  "shower-stall-before": {
+    "source_bytes": 449928,
+    "webp_bytes": 113458,
+    "width": 1200,
+    "height": 1263
+  },
+  "counter-kitchen": {
+    "source_bytes": 196898,
+    "webp_bytes": 24698,
+    "width": 840,
+    "height": 423
+  },
+  "counter-kitchen-before": {
+    "source_bytes": 196898,
+    "webp_bytes": 32534,
+    "width": 840,
+    "height": 423
+  },
+  "bathtub-faucet": {
+    "source_bytes": 146436,
+    "webp_bytes": 14622,
+    "width": 1024,
+    "height": 683
+  },
+  "bathtub-white-tub": {
+    "source_bytes": 145134,
+    "webp_bytes": 29518,
+    "width": 1024,
+    "height": 576
+  },
+  "shower-glass": {
+    "source_bytes": 890758,
+    "webp_bytes": 59826,
+    "width": 960,
+    "height": 1438
+  },
+  "counter-island": {
+    "source_bytes": 221872,
+    "webp_bytes": 42838,
+    "width": 1024,
+    "height": 683
+  }
+}

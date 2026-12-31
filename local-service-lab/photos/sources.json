@@ -1,0 +1,104 @@
+{
+  "bathtub-unit": {
+    "title": "Phoenix bathroom Residence Inn Marriott hotel with towels and shower",
+    "creator": "Tomwsulcer",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Phoenix_bathroom_Residence_Inn_Marriott_hotel_with_towels_and_shower.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Phoenix_bathroom_Residence_Inn_Marriott_hotel_with_towels_and_shower.JPG/1280px-Phoenix_bathroom_Residence_Inn_Marriott_hotel_with_towels_and_shower.JPG",
+    "alt": "Cream tub and shower surround beside a toilet in an apartment style bathroom",
+    "brighten": 1.14,
+    "crop": [40, 260, 940, 960],
+    "wear": {
+      "regions": [
+        [[78, 32], [712, 62], [690, 150], [682, 600], [642, 596], [190, 690], [120, 420]],
+        [[182, 694], [640, 598], [668, 722], [662, 750], [600, 748], [520, 764], [500, 758], [292, 820], [296, 862], [500, 800], [520, 790], [640, 752], [640, 850], [420, 958], [215, 958]]
+      ],
+      "tone": [176, 132, 66],
+      "strength": 0.38,
+      "blotch": 0.18,
+      "dirt": 0.5,
+      "grime": [[420, 640, 130], [320, 905, 90], [610, 612, 60], [240, 690, 60]],
+      "rust": [[398, 590, 90], [378, 316, 70], [560, 770, 40]],
+      "chips": [[355, 668, 9], [470, 640, 6], [560, 742, 11], [262, 878, 8], [612, 604, 5]]
+    }
+  },
+  "shower-stall": {
+    "title": "Renmark Hotel Museum 20250717-141228",
+    "creator": "RegionVisitor90",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Renmark_Hotel_Museum_20250717-141228.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Renmark_Hotel_Museum_20250717-141228.jpg/1280px-Renmark_Hotel_Museum_20250717-141228.jpg",
+    "alt": "White tiled walk-in shower with a chrome shower head under a tall window",
+    "brighten": 1.22,
+    "crop": [0, 360, 1280, 1707],
+    "wear": {
+      "regions": [
+        [[0, 300], [410, 442], [440, 1325], [335, 1707], [0, 1707]],
+        [[864, 442], [1280, 196], [1280, 1707], [944, 1707], [842, 1330]],
+        [[422, 724], [852, 724], [848, 1325], [440, 1325]],
+        [[440, 1327], [848, 1327], [944, 1707], [336, 1707]]
+      ],
+      "tone": [150, 122, 70],
+      "strength": 0.45,
+      "blotch": 0.28,
+      "dirt": 0.7,
+      "grime": [[440, 1310, 170], [850, 1320, 190], [640, 1600, 230], [120, 1500, 200], [1180, 1450, 200], [640, 900, 130]],
+      "rust": [[578, 900, 130], [666, 902, 150], [628, 1500, 70]],
+      "chips": [[520, 1120, 12], [760, 1010, 9], [300, 980, 14], [1010, 1150, 13], [600, 1420, 11]]
+    }
+  },
+  "counter-kitchen": {
+    "title": "Free white kitchen interior design",
+    "creator": "rawpixel",
+    "license": "CC0 1.0",
+    "page": "https://www.rawpixel.com/image/5919940/photo-image-light-public-domain-shadow",
+    "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2s2MTUwLWltYWdlLWt3dng4dzV4LmpwZw.jpg",
+    "alt": "Kitchen with white countertops, a farmhouse sink and grey lower cabinets",
+    "crop": [0, 260, 840, 683],
+    "wear": {
+      "regions": [
+        [[0, 480], [122, 459], [200, 459], [203, 471], [250, 471], [278, 459], [378, 459], [368, 474], [356, 506], [140, 511], [0, 564]],
+        [[590, 459], [762, 459], [832, 490], [833, 505], [620, 506], [606, 478]]
+      ],
+      "tone": [112, 92, 66],
+      "strength": 0.72,
+      "speckle": 0.55,
+      "grime": [[300, 490, 40], [690, 490, 46], [90, 510, 40]],
+      "rust": [[470, 462, 14]],
+      "burn": [[160, 484, 20], [740, 484, 15]],
+      "chips": [[60, 538, 6], [240, 509, 5], [660, 504, 6], [800, 503, 4]]
+    }
+  },
+  "bathtub-faucet": {
+    "title": "Free white bathtub image",
+    "creator": "rawpixel",
+    "license": "CC0 1.0",
+    "page": "https://www.rawpixel.com/image/5927358/photo-image-light-public-domain-shadow",
+    "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNzExOS1pbWFnZS1rd3Z5aGtvbi5qcGc.jpg",
+    "alt": "Glossy white bathtub rim with a chrome tap and a folded towel"
+  },
+  "bathtub-white-tub": {
+    "title": "Free bathtub photo",
+    "creator": "rawpixel",
+    "license": "CC0 1.0",
+    "page": "https://www.rawpixel.com/image/5925131/photo-image-public-domain-room-interior",
+    "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMTY5MTU2LWltYWdlLWt3dnk0c3I0LmpwZw.jpg",
+    "alt": "White freestanding bathtub against white subway tile under a window"
+  },
+  "shower-glass": {
+    "title": "Modern Bathroom",
+    "creator": "Travel Adventures",
+    "license": "CC0 1.0",
+    "page": "https://stocksnap.io/photo/modern-bathroom-SX2H0BU5EG",
+    "url": "https://cdn.stocksnap.io/img-thumbs/960w/SX2H0BU5EG.jpg",
+    "alt": "Glass shower enclosure with dark tile next to a speckled vanity top and sink"
+  },
+  "counter-island": {
+    "title": "Modern white kitchen interior",
+    "creator": "rawpixel",
+    "license": "CC0 1.0",
+    "page": "https://www.rawpixel.com/image/6042749/photo-image-public-domain-minimal-house",
+    "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwzNjkwNDI4NDk2MC1pbWFnZS1reWJlaWoxcS5qcGc.jpg",
+    "alt": "White kitchen with a long island countertop, ready for listing photos"
+  }
+}

@@ -1,0 +1,50 @@
+body { margin: 0; -webkit-text-size-adjust: 100%; }
+body, body .elementor-widget-heading .elementor-heading-title, body .elementor-widget-text-editor, body .elementor-button, .lsl-nav, .lsl-form { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.elementor-widget-text-editor p { margin: 0 0 .6em; line-height: 1.6; }
+.elementor-widget-text-editor ul { margin: 0; padding-left: 1.2em; line-height: 1.8; }
+.elementor-widget-image img { display: block; width: 100%; }
+.elementor-widget-text-editor a { color: #94480a; font-weight: 600; text-decoration: underline; display: inline-block; padding: 4px 0; }
+.lsl-skip { position: absolute; left: -999px; }
+.lsl-skip:focus { left: 8px; top: 8px; background: #fff; color: #12263a; padding: 8px 12px; z-index: 20; }
+
+.lsl-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
+.lsl-nav a { color: #fff; text-decoration: none; }
+.lsl-brand { font-weight: 800; font-size: 20px; letter-spacing: .01em; }
+.lsl-links { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; font-size: 15px; }
+.lsl-links a { padding: 8px 0; }
+.lsl-links a.lsl-cta { background: #b45309; border-radius: 6px; padding: 8px 14px; font-weight: 700; }
+.lsl-menu { display: none; }
+.lsl-menu summary { cursor: pointer; color: #fff; border: 1px solid #5b7186; border-radius: 6px; padding: 10px 14px; list-style: none; font-weight: 600; }
+.lsl-menu summary::-webkit-details-marker { display: none; }
+.lsl-menu nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 10; background: #12263a; padding: 8px 16px 16px; display: flex; flex-direction: column; border-radius: 0 0 10px 10px; }
+.lsl-menu nav a { padding: 12px 0; border-bottom: 1px solid #27415a; }
+
+.lsl-foot { color: #c7d3de; font-size: 14px; line-height: 1.8; text-align: center; }
+.lsl-foot a { color: #fff; display: inline-block; padding: 4px 6px; }
+
+.lsl-bar { display: none; }
+/* seven links and a button need about 1100 px; below that they would wrap to a second row */
+@media (max-width: 1099px) {
+  .lsl-links { display: none; }
+  .lsl-menu { display: block; }
+}
+@media (max-width: 767px) {
+  .lsl-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; gap: 8px; padding: 8px 10px; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,.15); font-family: system-ui, sans-serif; }
+  .lsl-bar a { flex: 1; text-align: center; padding: 13px 8px; border-radius: 6px; font-weight: 700; text-decoration: none; color: #12263a; border: 2px solid #12263a; }
+  .lsl-bar a.lsl-cta { background: #b45309; border-color: #b45309; color: #fff; }
+  body { padding-bottom: 68px; }
+}
+
+.lsl-form { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 6px 24px rgba(18,38,58,.12); color: #12263a; }
+.lsl-form fieldset { border: 0; margin: 0 0 14px; padding: 0; }
+.lsl-form legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.lsl-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lsl-types label { border: 2px solid #c9d3dd; border-radius: 8px; padding: 12px 8px; display: flex; gap: 6px; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; text-align: center; }
+.lsl-types label:has(input:checked) { border-color: #b45309; background: #fdf3e7; font-weight: 700; }
+.lsl-field { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+.lsl-field input, .lsl-field select, .lsl-field textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px; font: inherit; font-weight: 400; font-size: 16px; border: 1px solid #8a9aab; border-radius: 6px; background: #fff; color: #12263a; }
+.lsl-form button { width: 100%; background: #b45309; color: #fff; border: 0; border-radius: 8px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.lsl-hp { position: absolute; left: -999px; }
+.lsl-note { font-size: 13px; color: #51647a; margin: 10px 0 0; }
+.lsl-extra[hidden] { display: none; }
+@media (max-width: 480px) { .lsl-types { grid-template-columns: 1fr; } .lsl-types label { justify-content: flex-start; } }

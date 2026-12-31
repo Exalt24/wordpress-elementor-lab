@@ -1,0 +1,4 @@
+.pages.json
+photos/.cache/
+.wrangler/
+__pycache__/
