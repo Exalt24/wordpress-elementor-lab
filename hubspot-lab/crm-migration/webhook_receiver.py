@@ -94,6 +94,8 @@ class Handler(BaseHTTPRequestHandler):
         uri = (self.public_base or "http://" + self.headers.get("Host", "")) + self.path
         ok, why = check(self.secret, "POST", uri, body,self.headers.get("X-HubSpot-Signature-v3"), self.headers.get("X-HubSpot-Request-Timestamp"))
         if not ok:
+            # said in the host's log: a wrong secret looks the same as no calls at all without it
+            print("refused a call: %s" % why, flush=True)
             return self._reply(401, {"error": why})
         try:
             events = json.loads(body)
@@ -114,6 +116,7 @@ class Handler(BaseHTTPRequestHandler):
             self.seen.add(ev.get("eventId"))
             self.handled.append((ev.get("subscriptionType"), ev.get("objectId"), ev.get("propertyName"), ev.get("propertyValue")))
             new += 1
+        print("received %d new event(s)" % new, flush=True)
         self._reply(200, {"received": new})
 
     def _reply(self, code, body):
