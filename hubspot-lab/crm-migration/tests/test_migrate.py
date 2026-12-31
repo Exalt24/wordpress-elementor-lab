@@ -91,6 +91,8 @@ class Cleaning(unittest.TestCase):
     def test_name(self):
         self.assertEqual(migrate.clean_name("ANA"), "Ana")
         self.assertEqual(migrate.clean_name("Carla  dela Cruz"), "Carla Dela Cruz")
+        self.assertEqual(migrate.clean_name("SANTOS-CHECK"), "Santos-Check")
+        self.assertEqual(migrate.clean_name("Jean-luc"), "Jean-luc")
 
     def test_full_name_is_split_when_first_and_last_are_empty(self):
         rec, _ = migrate.clean_row({"full_name": "Carla  dela Cruz", "email": "c@example.com"}, "b")

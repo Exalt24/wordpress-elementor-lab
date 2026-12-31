@@ -28,7 +28,7 @@ EMAIL_RE = re.compile(r"^[^@\s,;]+@[^@\s,;]+\.[A-Za-z]{2,}$")
 
 def clean_name(value):
     value = re.sub(r"\s+", " ", (value or "").strip())
-    return " ".join(w.capitalize() if w.isupper() or w.islower() else w for w in value.split(" "))
+    return " ".join("-".join(p.capitalize() for p in w.split("-")) if w.isupper() or w.islower() else w for w in value.split(" "))
 
 
 def clean_email(value):
