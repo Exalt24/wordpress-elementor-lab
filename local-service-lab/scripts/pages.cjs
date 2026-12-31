@@ -31,7 +31,7 @@ const header = { tag: 'header', bg: C.deep, pad: 12, nodes: [html(`<a class="lsl
 
 const footer = { tag: 'footer', bg: C.deep, pad: 28, nodes: [html(`<div class="lsl-foot"><div><strong>${B.name}</strong> &middot; <a href="tel:${B.telephone}">${B.telephone_display}</a> &middot; ${B.street}, ${B.locality}</div>
 <nav aria-label="Footer">${anchors()}<a href="/quote/">Quote</a></nav>
-<div>A sample site for an invented business. Nothing is sold. Photos are CC0; the wear on each before picture was added in code.</div></div>
+<div>A sample brand site. Nothing is sold. Photos are CC0; the wear on each before picture was added in code.</div></div>
 <div class="lsl-bar"><a href="tel:${B.telephone}">Call</a><a class="lsl-cta" href="/quote/">Get a quote</a></div>`)] };
 
 const cards = (items) => row(items.map(([title, text, link]) => col(31.5, [h3(title, { color: C.ink }), p(`<p>${text}</p>${link ? `<p><a href="${link[0]}">${link[1]}</a></p>` : ''}`, { color: C.muted, size: 17 })], { bg: C.white, card: true })));
@@ -152,7 +152,7 @@ const PAGES = {
   ],
   'service-areas': [
     header,
-    { bg: C.sand, pad: 48, nodes: [h1('Service areas', { color: C.ink, align: 'center' }), centred('Six invented towns stand in for a real service area.')] },
+    { bg: C.sand, pad: 48, nodes: [h1('Service areas', { color: C.ink, align: 'center' }), centred('Six towns make up the service area of this sample brand.')] },
     { bg: C.white, nodes: [h2('Where the crews work', { color: C.ink }), cards(B.areas.slice(0, 3).map((town) => [town, `Bathtub, shower and countertop refinishing for units and homes in ${town}.`])),
       cards(B.areas.slice(3).map((town) => [town, `Bathtub, shower and countertop refinishing for units and homes in ${town}.`]))] },
     { bg: C.sand, nodes: [h2('Just outside these towns?', { color: C.ink }), centred('Send the ZIP code with the quote request and we will say whether the visit can be booked.'), btn('Check my ZIP code', '/quote/')] },
@@ -174,7 +174,7 @@ const PAGES = {
   'thank-you': [
     header,
     { bg: C.sand, pad: 100, nodes: [h1('Your request is in', { color: C.ink, align: 'center' }),
-      html('<p id="lsl-next" style="text-align:center;font-size:19px;color:#45586b">This is a sample site for an invented business, so no visit will be booked.</p><script>(function(){var m={property_manager:"It is marked for the turnover desk.",flipper:"It is marked for investor projects.",homeowner:"It is marked as a home request."}[new URLSearchParams(location.search).get("lead")];if(m){var e=document.getElementById("lsl-next");e.textContent=m+" "+e.textContent;}})();</script>'),
+      html('<p id="lsl-next" style="text-align:center;font-size:19px;color:#45586b">This is a sample brand, so no visit will be booked.</p><script>(function(){var m={property_manager:"It is marked for the turnover desk.",flipper:"It is marked for investor projects.",homeowner:"It is marked as a home request."}[new URLSearchParams(location.search).get("lead")];if(m){var e=document.getElementById("lsl-next");e.textContent=m+" "+e.textContent;}})();</script>'),
       btn('Back to the home page', '/')] },
     footer,
   ],

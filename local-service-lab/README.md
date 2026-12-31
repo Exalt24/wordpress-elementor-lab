@@ -1,6 +1,6 @@
 # Local service site in Elementor, with quote routing by lead type
 
-A ten page site for Quillstone Refinishing, an invented bathtub, shower and countertop refinishing company. The pages are built in free Elementor on WordPress, exported as static files and served by Cloudflare Pages, where the quote form is filed by lead type.
+A ten page site for Quillstone Refinishing, a sample bathtub, shower and countertop refinishing brand. The pages are built in free Elementor on WordPress, exported as static files and served by Cloudflare Pages, where the quote form is filed by lead type.
 
 Live: https://quillstone-refinishing.pages.dev
 
@@ -85,7 +85,7 @@ All photos are CC0. The Wikimedia Commons and StockSnap ones say so on their own
 
 ## Scope
 
-- The company, towns, address and phone number are invented, and nothing is sold. The wear on each "before" picture was painted onto the same photo in code.
+- Quillstone is a sample brand: its towns, street address and phone number are sample data, and nothing is sold. The wear on each "before" picture was painted onto the same photo in code.
 - Requests are stored in D1. No email or CRM notification is connected.
 - Only free Elementor widgets are used. The header, footer and quote form are HTML widgets.
 - The form has a honeypot field and no rate limit.
