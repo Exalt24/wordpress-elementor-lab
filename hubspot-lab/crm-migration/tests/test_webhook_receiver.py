@@ -118,6 +118,12 @@ class Receiver(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(why, "signature does not match")
 
+    def test_a_secret_that_is_not_a_uuid_is_warned_about_without_being_shown(self):
+        why = wr.secret_warning("placeholder")
+        self.assertIn("got 11 characters", why)
+        self.assertNotIn("placeholder", why)
+        self.assertEqual(wr.secret_warning("0f8fad5b-d9cb-469f-a165-70867728950e"), "")
+
     def test_missing_headers_are_refused(self):
         self.assertEqual(wr.check(SECRET, "POST", "u", "b", None, None), (False, "missing signature headers"))
 

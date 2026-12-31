@@ -17,6 +17,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -58,6 +59,13 @@ def tidy(hub, contact_id):
 def sign(secret, method, uri, body, timestamp):
     msg = (method + uri + body + str(timestamp)).encode()
     return base64.b64encode(hmac.new(secret.encode(), msg, hashlib.sha256).digest()).decode()
+
+
+def secret_warning(secret):
+    """HubSpot's client secret is a UUID. Anything else (a placeholder, the app id, a cut-off paste) refuses every real call."""
+    if re.fullmatch(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", secret):
+        return ""
+    return "HUBSPOT_CLIENT_SECRET is not shaped like a HubSpot client secret (36-character UUID, got %d characters), so every HubSpot call will be refused" % len(secret)
 
 
 def check(secret, method, uri, body, signature, timestamp, now_ms=None):
@@ -134,6 +142,8 @@ def main():
     token = os.environ.get("HUBSPOT_ACCESS_TOKEN") or os.environ.get("HUBSPOT_SERVICE_KEY")
     Handler.hub = migrate.Hub(token) if token else None
     port = int(os.environ.get("PORT", "8080"))
+    if secret_warning(Handler.secret):
+        print(secret_warning(Handler.secret), flush=True)
     HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 
